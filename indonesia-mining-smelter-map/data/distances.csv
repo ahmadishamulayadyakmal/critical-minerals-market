@@ -1,0 +1,41 @@
+site,site_type,province,nearest_port,distance_km
+PT Tsingshan Steel Indonesia,smelter,Central Sulawesi,IMIP Port,0.0
+PT Weda Bay Nickel,smelter,North Maluku,IWIP Port,0.0
+PT Obsidian Stainless Steel,smelter,Southeast Sulawesi,Kendari Port,18.7
+PT Gunbuster Nickel Indonesia,smelter,Central Sulawesi,Kolonodale Port,0.0
+PT Virtue Dragon Nickel Industry,smelter,Southeast Sulawesi,Kendari Port,18.7
+PT Halmahera Jaya Feronikel,smelter,North Maluku,Obi Island Port,0.0
+PT Hengjaya Nickel Industry and PT Ranger Nickel Industry,smelter,Central Sulawesi,IMIP Port,0.0
+PT Sulawesi Mining Investment,smelter,Central Sulawesi,IMIP Port,0.0
+PT Megah Surya Pertiwi,smelter,North Maluku,Obi Island Port,0.0
+PT Wanatiara Persada,smelter,North Maluku,Obi Island Port,0.0
+PT Antam Tbk,smelter,Southeast Sulawesi,Pomalaa Port,0.0
+PT Century Metalindo,smelter,Southeast Sulawesi,Pomalaa Port,0.0
+PT Central Omega Resources,smelter,Central Sulawesi,Kolonodale Port,0.0
+PT Fajar Bhakti Lintas Nusantara,smelter,North Maluku,IWIP Port,0.0
+PT Indonesia Guan Ching Nickel and Stainless Steel,smelter,Central Sulawesi,IMIP Port,0.0
+PT Huake Nickel Industry,smelter,North Maluku,IWIP Port,0.0
+Tsingshan Holding Group (matte),smelter,Central Sulawesi,IMIP Port,0.0
+PT Antam Tbk (matte),smelter,Southeast Sulawesi,Pomalaa Port,0.0
+PT Halmahera Persada Lygend,smelter,North Maluku,Obi Island Port,0.0
+PT Huayue Nickel Cobalt,smelter,Central Sulawesi,IMIP Port,0.0
+PT QMB New Energy Materials,smelter,Central Sulawesi,IMIP Port,0.0
+PT Huafei Nickel Cobalt,smelter,North Maluku,IWIP Port,0.0
+PT Obi Nickel Cobalt,smelter,North Maluku,Obi Island Port,0.0
+PT ESG New Energy Material,smelter,Central Sulawesi,IMIP Port,0.0
+PT Meiming New Energy Material,smelter,Central Sulawesi,IMIP Port,0.0
+Morowali laterite mines,mine,Central Sulawesi,IMIP Port,6.4
+North Morowali laterite mines,mine,Central Sulawesi,Kolonodale Port,0.0
+Pomalaa nickel mine,mine,Southeast Sulawesi,Pomalaa Port,0.0
+Tapunopaka nickel mine,mine,Southeast Sulawesi,Pomalaa Port,0.0
+Konawe-Morosi nickel mines,mine,Southeast Sulawesi,Kendari Port,18.7
+North Konawe nickel mines,mine,Southeast Sulawesi,Kendari Port,69.8
+Weda Bay nickel mine,mine,North Maluku,IWIP Port,0.0
+Obi Island nickel mines,mine,North Maluku,Obi Island Port,0.0
+Gebe Island nickel mine,mine,North Maluku,Gebe Island Port,0.0
+Buli nickel mine,mine,North Maluku,Buli Port,0.0
+Indonesia Morowali Industrial Park (IMIP),industrial park,Central Sulawesi,IMIP Port,0.0
+Indonesia Weda Bay Industrial Park (IWIP),industrial park,North Maluku,IWIP Port,0.0
+Virtue Dragon Industrial Park,industrial park,Southeast Sulawesi,Kendari Port,18.7
+Obi Island Industrial Park,industrial park,North Maluku,Obi Island Port,0.0
+North Morowali Industrial Area (Stardust Estate),industrial park,Central Sulawesi,Kolonodale Port,0.0

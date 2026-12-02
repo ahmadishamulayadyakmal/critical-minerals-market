@@ -1,0 +1,11 @@
+mine,operator,district,regency,province,place_key,ore_type,concession_area_ha,status,notes,source
+Morowali laterite mines,Sulawesi Mining Investment and other IUP holders,Bahodopi,Morowali,Central Sulawesi,bahodopi,Laterite (saprolite + limonite),47040,operating,SMI concession 47040 ha,Carnegie Endowment 2023
+North Morowali laterite mines,Multiple IUP holders,Kolonodale area,North Morowali,Central Sulawesi,kolonodale,Laterite,,operating,Feeds GNI and Central Omega smelters,USGS MYB 2023 (facility locations)
+Pomalaa nickel mine,PT Antam Tbk,Pomalaa,Kolaka,Southeast Sulawesi,pomalaa,Laterite (saprolite),7589,operating,Mine area ~7589 ha (2007 vintage); FeNi I-III plant on site,Antam reserves statement 2007; USGS MYB 2023
+Tapunopaka nickel mine,PT Antam Tbk,Kolaka,Kolaka,Southeast Sulawesi,pomalaa,Laterite (saprolite),,operating,Antam mine in Kolaka Regency; mapped at Pomalaa (district-level),Antam company reports via Mira Inform
+Konawe-Morosi nickel mines,Multiple IUP holders (supply VDNI/OSS),Morosi,Konawe,Southeast Sulawesi,morosi,Laterite,,operating,Mine area feeding the Morosi industrial park,USGS MYB 2023 (facility locations)
+North Konawe nickel mines,Multiple IUP holders,Wanggudu,North Konawe,Southeast Sulawesi,wanggudu,Laterite,,operating,Regency-level mining area (not a single named concession); mapped at the regency capital,Provincial mining presence; see SOURCES.md caveat
+Weda Bay nickel mine,PT Weda Bay Nickel,Weda,Central Halmahera,North Maluku,lelilef,Laterite,45065,operating,Concession 45065 ha; resources 634.9 Mt ore,Project Multatuli 2024 (Eramet concession data)
+Obi Island nickel mines,PT Harita Nickel (Trimegah Bangun Persada),Obi Island,South Halmahera,North Maluku,obi_island,Laterite,,operating,Feeds Harita Obi Island HPAL + RKEF complex,USGS MYB 2023
+Gebe Island nickel mine,PT Antam Tbk,Gebe Island,Central Halmahera,North Maluku,gebe_island,Laterite,,operating,Antam nickel mine for export (Gebe),Antam company reports
+Buli nickel mine,PT Antam Tbk,Buli (Maba),East Halmahera,North Maluku,buli,Laterite,,operating,Antam North Maluku nickel unit; Tanjung Buli / Gee Island area,Antam company reports
