@@ -1,0 +1,4 @@
+scenario,lfp_pct_2030,nmc_pct_2030,nca_pct_2030,description
+base,55,37,8,STEPS continuation: LFP keeps gaining slowly from 48% (2024) to 55% (2030)
+lfp_dominant,65,28,7,Cost wins: LFP takes two-thirds of the market on price and China-led supply
+high_nickel_nmc,40,52,8,Range/premium wins: NMC regains share in long-range and non-China markets; LFP retreats to 40%

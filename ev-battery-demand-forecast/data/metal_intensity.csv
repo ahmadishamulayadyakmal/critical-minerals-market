@@ -1,0 +1,4 @@
+chemistry,li_kg_per_kwh,ni_kg_per_kwh,co_kg_per_kwh,mn_kg_per_kwh,graphite_kg_per_kwh,source
+LFP,0.086,0.0,0.0,0.0,0.95,"Cathode stoichiometry (LiFePO4); ICCT/GREET family: ~86 g Li/kWh, no Ni/Co/Mn"
+NMC811,0.098,0.661,0.083,0.08,0.95,"Cathode stoichiometry (LiNi0.8Mn0.1Co0.1O2); ICCT/GREET: ~98 g Li, ~661 g Ni, ~83 g Co/kWh"
+NCA,0.1,0.78,0.13,0.0,0.95,Cathode stoichiometry (LiNi0.8Co0.15Al0.05O2); ICCT/GREET: ~0.13 kg Co/kWh; Ni ~0.78 kg/kWh

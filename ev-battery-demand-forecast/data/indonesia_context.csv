@@ -1,0 +1,5 @@
+indicator,year,value,unit,source
+mined_nickel,2024,2310000,t Ni content,USGS Minerals Yearbook / MCS 2026 (see indonesia-nickel-downstream)
+mhp_nickel,2024,290000,t Ni in MHP (HPAL),USGS Minerals Yearbook Indonesia chapter (see indonesia-nickel-downstream)
+refined_nickel_share,2024,45,% of world refined nickel,IEA Global Critical Minerals Outlook 2025 (see battery-supply-chain-map)
+hpal_capacity_ni,2024,210000,"t Ni/yr (3 plants, 2023)",USGS 2023 fleet (see indonesia-mining-smelter-map)
