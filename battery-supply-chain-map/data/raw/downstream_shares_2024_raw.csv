@@ -1,0 +1,11 @@
+stage,country_or_region,iso3,share_pct,value,value_unit,source,notes
+cell_manufacturing_capacity,China,CHN,85,3000,GWh nameplate capacity (global total is more than 3 TWh),IEA Global EV Outlook 2025 — Electric vehicle batteries chapter,"About 85% of global manufacturing capacity is in China; global capacity grew almost 30% in 2024 to more than 3 TWh — three times EV and storage demand; over 75% of capacity is owned by Chinese producers"
+cell_manufacturing_capacity,Rest of world,XXX,15,,GWh nameplate capacity,IEA Global EV Outlook 2025 — residual,100 minus China share
+cell_production,China,CHN,80,,,IEA Global EV Outlook 2025 — Electric vehicle batteries chapter,China produced 80% of the world's battery cells in 2024
+cell_production,Rest of world,XXX,20,,,IEA Global EV Outlook 2025 — residual,100 minus China share
+cathode_active_material,China,CHN,85,,,IEA Global Critical Minerals Outlook 2025 / Global EV Outlook 2025,"China ~85% of cathode active material capacity (IEA, as reported in published summaries of the 2025 outlooks); confidence medium — IEA does not publish a single country table for this stage"
+cathode_active_material,Rest of world,XXX,15,,,IEA Global Critical Minerals Outlook 2025 / Global EV Outlook 2025 — residual,100 minus China share
+anode_active_material,China,CHN,90,,,IEA Global Critical Minerals Outlook 2025 / Global EV Outlook 2025,More than 90% of anode active material; 90 is used as a conservative lower bound
+anode_active_material,Rest of world,XXX,10,,,IEA Global Critical Minerals Outlook 2025 / Global EV Outlook 2025 — residual,100 minus China share
+ev_battery_demand,China,CHN,60,950,GWh (global EV battery demand is over 950 GWh),IEA Global EV Outlook 2025 — Electric vehicle batteries chapter,"China's share of global battery demand 60% in 2024; EV battery demand grew to over 950 GWh, 25% more than in 2023; electric cars account for over 85% of EV battery demand; demand is projected to exceed 3 TWh by 2030 (STEPS)"
+ev_battery_demand,Rest of world,XXX,40,,,IEA Global EV Outlook 2025 — residual,100 minus China share

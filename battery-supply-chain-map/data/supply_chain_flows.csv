@@ -1,0 +1,13 @@
+flow_id,metal,from_stage,from_country,to_stage,to_country,description
+F01,lithium,mining,Australia,refining,China,Australian spodumene concentrate is shipped to China for chemical conversion into lithium carbonate/hydroxide.
+F02,lithium,mining,Chile,refining,Chile,Chilean brine is refined domestically into lithium carbonate; Chile is the second-largest lithium refiner after China.
+F03,lithium,refining,China,cell_manufacturing,China; South Korea; Japan,Chinese lithium chemicals feed cell plants in China and in South Korea and Japan.
+F04,cobalt,mining,Congo (Kinshasa),refining,China,Most Congolese cobalt is exported for refining; China is the world's leading refined-cobalt producer (USGS MCS 2025).
+F05,cobalt,refining,China,cell_manufacturing,China; South Korea; Japan,Chinese refined cobalt feeds cathode production and cell plants across East Asia.
+F06,nickel,mining,Indonesia,refining,Indonesia,The 2020 ore export ban moved refining onshore: Indonesia produced ~45% of refined nickel in 2024 (IEA 2025).
+F07,nickel,refining,Indonesia,cell_manufacturing,China; South Korea; Japan,Indonesian refined nickel (MHP/matte) is exported mainly to East Asian cell and cathode makers.
+F08,nickel,refining,China,cell_manufacturing,China,Chinese refined nickel feeds domestic cell manufacturing.
+F09,graphite,mining,China,refining,China,China mines ~79% of natural graphite and processes more than 90% of battery-grade graphite domestically.
+F10,graphite,mining,Mozambique; Madagascar,refining,China,African flake graphite is exported for processing; China is the leading recipient and processor.
+F11,battery cells,cell_manufacturing,China,ev_assembly,China; United States; European Union,Chinese-made cells are installed in EVs in China and exported for EV assembly in the US and EU.
+F12,battery cells,cell_manufacturing,South Korea; Japan,ev_assembly,United States; European Union,Korean and Japanese cells supply EV plants in the US and EU.

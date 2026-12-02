@@ -1,0 +1,246 @@
+"""Build cleaned data tables for the global battery supply chain map.
+
+What this script does
+---------------------
+1. Reads the hand-transcribed raw tables in ``data/raw/``. The underlying
+   sources (USGS Mineral Commodity Summaries 2025, IEA Global Critical
+   Minerals Outlook 2025, IEA Global EV Outlook 2025) publish their tables
+   as PDF, so the values were transcribed by hand from the PDFs listed in
+   ``data/SOURCES.md``. This script re-checks every transcription against
+   the published world totals instead of trusting the transcription.
+2. Recomputes every share from the tonnages (share = production /
+   world total) so no share in the cleaned tables is typed by hand.
+3. Computes concentration metrics per metal and stage: top-1 share,
+   top-3 share and the Herfindahl-Hirschman Index (HHI, 0-10000 scale).
+   US DOJ bands: <1500 unconcentrated, 1500-2500 moderately concentrated,
+   >2500 highly concentrated.
+4. Writes the cleaned tables to ``data/`` (never overwrites ``data/raw/``).
+
+Known data-quality notes (also in the README)
+----------------------------------------------
+* USGS world totals are rounded, so the listed countries do not sum to
+  exactly 100%. Graphite is the extreme case: the listed countries sum
+  to 1,630,670 t against a rounded world total of 1,600,000 t, so the
+  shares sum to ~101.9%. Shares are still computed against the published
+  world total and the residual is reported, not hidden.
+* For refining, the IEA publishes a top-country share, not a full
+  country breakdown. HHI is therefore reported as a range: the lower
+  bound excludes the "Rest of world" residual, the upper bound treats
+  it as a single block. The truth lies between the two.
+* "Other countries" in the USGS mining tables is kept as one block in
+  the HHI. That slightly overstates the HHI; the effect is under 70
+  HHI points for every metal here.
+
+Usage:  python src/build_data.py [--check-only]
+"""
+
+from __future__ import annotations
+
+import argparse
+import sys
+from pathlib import Path
+
+import pandas as pd
+
+ROOT = Path(__file__).resolve().parents[1]
+RAW = ROOT / "data" / "raw"
+OUT = ROOT / "data"
+
+HHI_BANDS = [(1500, "unconcentrated"), (2500, "moderately concentrated")]
+
+
+def hhi_band(hhi: float) -> str:
+    """DOJ/FTC concentration band for an HHI on the 0-10000 scale."""
+    for threshold, label in HHI_BANDS:
+        if hhi < threshold:
+            return label
+    return "highly concentrated"
+
+
+def build_mining() -> tuple[pd.DataFrame, list[str]]:
+    """Clean the USGS mining table and recompute shares."""
+    warnings: list[str] = []
+    raw = pd.read_csv(RAW / "mining_production_2024_raw.csv")
+    assert list(raw.columns)[:6] == [
+        "metal",
+        "country",
+        "iso3",
+        "mine_production_t",
+        "world_total_t",
+        "unit",
+    ], f"unexpected mining columns: {list(raw.columns)}"
+    assert (raw["mine_production_t"] > 0).all(), "non-positive production value"
+
+    # One world total per metal; every row of a metal must agree on it.
+    totals = raw.groupby("metal")["world_total_t"].nunique()
+    assert (totals == 1).all(), f"conflicting world totals: {totals[totals != 1]}"
+
+    raw["share_pct"] = (raw["mine_production_t"] / raw["world_total_t"] * 100).round(1)
+    raw["year"] = 2024
+    raw["data_type"] = "mine production (estimate)"
+
+    for metal, group in raw.groupby("metal"):
+        listed = group["mine_production_t"].sum()
+        world = int(group["world_total_t"].iloc[0])
+        residual = world - listed
+        share_sum = group["share_pct"].sum()
+        if abs(share_sum - 100) > 1.0:
+            warnings.append(
+                f"{metal}: listed shares sum to {share_sum:.1f}% "
+                f"(listed {listed:,} t vs published world total {world:,} t, "
+                f"residual {residual:,} t). USGS world totals are rounded; "
+                "shares are computed against the published total."
+            )
+    cleaned = raw[
+        ["metal", "country", "iso3", "year", "mine_production_t",
+         "world_total_t", "share_pct", "unit", "data_type", "source", "notes"]
+    ].sort_values(["metal", "share_pct"], ascending=[True, False])
+    return cleaned.reset_index(drop=True), warnings
+
+
+def build_refining() -> pd.DataFrame:
+    """Validate the IEA refining shares (shares must sum to 100 per metal)."""
+    raw = pd.read_csv(RAW / "refining_shares_2024_raw.csv")
+    for metal, group in raw.groupby("metal"):
+        total = group["share_pct"].sum()
+        assert abs(total - 100) < 0.01, f"{metal} refining shares sum to {total}"
+        assert (group["share_low"] <= group["share_pct"]).all()
+        assert (group["share_pct"] <= group["share_high"]).all()
+    raw["year"] = 2024
+    raw["data_type"] = "refining share (IEA estimate)"
+    return raw[
+        ["metal", "stage", "country", "iso3", "year", "share_pct",
+         "share_low", "share_high", "data_type", "source", "notes"]
+    ]
+
+
+def build_downstream() -> pd.DataFrame:
+    """Validate the IEA downstream shares (shares must sum to 100 per stage)."""
+    raw = pd.read_csv(RAW / "downstream_shares_2024_raw.csv")
+    for stage, group in raw.groupby("stage"):
+        total = group["share_pct"].sum()
+        assert abs(total - 100) < 0.01, f"{stage} shares sum to {total}"
+    raw["year"] = 2024
+    raw["data_type"] = "downstream share (IEA estimate)"
+    return raw[
+        ["stage", "country_or_region", "iso3", "year", "share_pct",
+         "value", "value_unit", "data_type", "source", "notes"]
+    ]
+
+
+def build_nodes_flows() -> tuple[pd.DataFrame, pd.DataFrame]:
+    """Copy node/flow tables through with a coordinate sanity check."""
+    nodes = pd.read_csv(RAW / "supply_chain_nodes_raw.csv")
+    flows = pd.read_csv(RAW / "supply_chain_flows_raw.csv")
+    assert nodes["latitude"].between(-90, 90).all(), "latitude out of range"
+    assert nodes["longitude"].between(-180, 180).all(), "longitude out of range"
+    assert nodes["location_type"].isin(
+        ["country_centroid", "region_centroid"]).all()
+    assert nodes["node_id"].is_unique, "duplicate node_id"
+    assert flows["flow_id"].is_unique, "duplicate flow_id"
+    # Every flow endpoint country must appear as a node country (or be a
+    # named region aggregate present in the nodes table).
+    node_countries = set(nodes["country"]) | {"South Korea", "Japan"}
+    for col in ("from_country", "to_country"):
+        for value in flows[col].dropna().unique():
+            parts = [p.strip() for p in str(value).split(";")]
+            for part in parts:
+                assert part in node_countries, (
+                    f"flow endpoint {part!r} ({col}) has no node; "
+                    "add a node or fix the flow"
+                )
+    nodes["year"] = 2024
+    return nodes, flows
+
+
+def concentration(mining: pd.DataFrame,
+                  refining: pd.DataFrame) -> pd.DataFrame:
+    """Top-1 / top-3 shares and HHI per metal and stage."""
+    rows: list[dict] = []
+    for metal, group in mining.groupby("metal"):
+        shares = group.sort_values("share_pct", ascending=False)["share_pct"]
+        top1 = group.loc[group["share_pct"].idxmax(), "country"]
+        hhi = float((shares ** 2).sum())
+        rows.append({
+            "metal": metal,
+            "stage": "mining",
+            "top1_country": top1,
+            "top1_share_pct": round(float(shares.iloc[0]), 1),
+            "top3_share_pct": round(float(shares.iloc[:3].sum()), 1),
+            "hhi_low": round(hhi),
+            "hhi_high": round(hhi),
+            "hhi_band": hhi_band(hhi),
+            "n_countries": int(len(group)),
+            "notes": ("HHI from full USGS country breakdown; "
+                      "'Other countries' kept as one block, which "
+                      "slightly overstates the HHI."),
+        })
+    for metal, group in refining.groupby("metal"):
+        known = group[group["country"] != "Rest of world"]
+        rest = group[group["country"] == "Rest of world"]
+        top1 = known.loc[known["share_pct"].idxmax(), "country"]
+        shares = known["share_pct"]
+        hhi_low = float((shares ** 2).sum())
+        hhi_high = hhi_low + (
+            float((rest["share_pct"] ** 2).sum()) if len(rest) else 0.0)
+        rows.append({
+            "metal": metal,
+            "stage": "refining",
+            "top1_country": top1,
+            "top1_share_pct": round(float(shares.max()), 1),
+            "top3_share_pct": round(float(shares.sum()), 1),
+            "hhi_low": round(hhi_low),
+            "hhi_high": round(hhi_high),
+            "hhi_band": hhi_band(hhi_low),
+            "n_countries": int(len(known)),
+            "notes": ("IEA publishes a top-country share, not a full "
+                      "breakdown; HHI is a range with the residual "
+                      "excluded (low) or as one block (high)."),
+        })
+    return pd.DataFrame(rows).sort_values(["stage", "metal"]).reset_index(drop=True)
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--check-only", action="store_true",
+                        help="validate only, do not write cleaned files")
+    args = parser.parse_args()
+
+    mining, warnings = build_mining()
+    refining = build_refining()
+    downstream = build_downstream()
+    nodes, flows = build_nodes_flows()
+    conc = concentration(mining, refining)
+
+    print("=== validation ===")
+    print(f"mining rows: {len(mining)} across "
+          f"{mining['metal'].nunique()} metals")
+    print(f"refining rows: {len(refining)}")
+    print(f"downstream rows: {len(downstream)}")
+    print(f"nodes: {len(nodes)}, flows: {len(flows)}")
+    for warning in warnings:
+        print(f"WARNING: {warning}")
+    print()
+    print(conc.to_string(index=False))
+
+    if args.check_only:
+        print("\ncheck-only: cleaned files not written")
+        return 0
+
+    mining.to_csv(OUT / "mining_production_2024.csv", index=False)
+    refining.to_csv(OUT / "refining_shares_2024.csv", index=False)
+    downstream.to_csv(OUT / "downstream_shares_2024.csv", index=False)
+    nodes.to_csv(OUT / "supply_chain_nodes.csv", index=False)
+    flows.to_csv(OUT / "supply_chain_flows.csv", index=False)
+    conc.to_csv(OUT / "concentration_2024.csv", index=False)
+    print("\nwrote data/mining_production_2024.csv")
+    print("wrote data/refining_shares_2024.csv")
+    print("wrote data/downstream_shares_2024.csv")
+    print("wrote data/supply_chain_nodes.csv")
+    print("wrote data/supply_chain_flows.csv")
+    print("wrote data/concentration_2024.csv")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

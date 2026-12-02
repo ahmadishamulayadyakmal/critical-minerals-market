@@ -1,0 +1,25 @@
+node_id,node_name,country,iso3,stage,metals,latitude,longitude,location_type,notes,year
+N01,Australia — lithium mining,Australia,AUS,mining,lithium,-25,133,country_centroid,Top lithium miner in 2024: 88000 t (36.7% of world). Hard-rock spodumene.,2024
+N02,Chile — lithium mining,Chile,CHL,mining,lithium,-32,-71,country_centroid,49000 t (20.4%). Brine operations.,2024
+N03,China — lithium mining,China,CHN,mining,lithium,35,104,country_centroid,41000 t (17.1%). Mineral and brine operations.,2024
+N04,Zimbabwe — lithium mining,Zimbabwe,ZWE,mining,lithium,-19,30,country_centroid,22000 t (9.2%).,2024
+N05,Argentina — lithium mining,Argentina,ARG,mining,lithium,-35,-65,country_centroid,18000 t (7.5%). Brine operations.,2024
+N06,Congo (Kinshasa) — cobalt mining,Congo (Kinshasa),COD,mining,cobalt,-2,23,country_centroid,220000 t (75.9% of world). Sediment-hosted copper-cobalt deposits.,2024
+N07,Indonesia — cobalt and nickel mining,Indonesia,IDN,mining,cobalt; nickel,-2,118,country_centroid,Cobalt 28000 t (9.7%); nickel 2200000 t (59.5%). Laterite ores.,2024
+N08,Philippines — nickel mining,Philippines,PHL,mining,nickel,13,122,country_centroid,330000 t (8.9%).,2024
+N09,Russia — nickel and cobalt mining,Russia,RUS,mining,nickel; cobalt,60,90,country_centroid,Nickel 210000 t (5.7%); cobalt 8700 t (3.0%).,2024
+N10,Madagascar — graphite mining,Madagascar,MDG,mining,graphite,-19,47,country_centroid,89000 t (5.6%).,2024
+N11,Mozambique — graphite mining,Mozambique,MOZ,mining,graphite,-19,35,country_centroid,75000 t (4.7%).,2024
+N12,Brazil — graphite mining,Brazil,BRA,mining,graphite,-10,-52,country_centroid,68000 t (4.3%).,2024
+N13,China — lithium refining,China,CHN,refining,lithium,35,104,country_centroid,~70% of global lithium chemical refining (IEA 2025).,2024
+N14,China — cobalt refining,China,CHN,refining,cobalt,35,104,country_centroid,~75% of global refined cobalt (IEA 2025); feedstock largely imported from Congo (Kinshasa) and Indonesia (USGS MCS 2025).,2024
+N15,China — graphite processing,China,CHN,refining,graphite,35,104,country_centroid,More than 90% of battery-grade graphite production (IEA 2025).,2024
+N16,China — nickel refining,China,CHN,refining,nickel,35,104,country_centroid,~35% of global refined nickel (IEA 2025).,2024
+N17,Indonesia — nickel refining,Indonesia,IDN,refining,nickel,-2,118,country_centroid,~45% of global refined nickel in 2024 (IEA 2025); built after the 2020 ore export ban. Most domestic processing capacity is Chinese-owned (IEA).,2024
+N18,Chile — lithium refining,Chile,CHL,refining,lithium,-32,-71,country_centroid,Brine lithium carbonate refining; published estimates put Chile's share of lithium refining around one-fifth to one-quarter of global output (second only to China).,2024
+N19,China — cell manufacturing,China,CHN,cell_manufacturing,lithium; cobalt; nickel; graphite,35,104,country_centroid,~85% of global cell manufacturing capacity and 80% of cell production in 2024 (IEA GEVO 2025).,2024
+N20,South Korea — cell manufacturing,South Korea,KOR,cell_manufacturing,lithium; cobalt; nickel; graphite,36,128,country_centroid,Cell manufacturing (LG Energy Solution Samsung SDI SK On). Share in Rest of world (15% of capacity).,2024
+N21,Japan — cell manufacturing,Japan,JPN,cell_manufacturing,lithium; cobalt; nickel; graphite,36,138,country_centroid,Cell manufacturing (Panasonic). Share in Rest of world (15% of capacity).,2024
+N22,United States — cell manufacturing and EV assembly,United States,USA,cell_manufacturing; ev_assembly,lithium; cobalt; nickel; graphite,39,-98,country_centroid,Cell manufacturing capacity grew ~50% in 2024 (IEA GEVO 2025); EV assembly. Share in Rest of world.,2024
+N23,European Union — cell manufacturing and EV assembly,European Union,EUR,cell_manufacturing; ev_assembly,lithium; cobalt; nickel; graphite,50,10,region_centroid,Regional aggregate — not a single plant location. EU cell capacity ~5% of global (IEA World Energy Outlook 2025); EV battery demand stalled in 2024 (IEA GEVO 2025).,2024
+N24,China — EV assembly,China,CHN,ev_assembly,lithium; cobalt; nickel; graphite,35,104,country_centroid,60% of global EV battery demand in 2024 (IEA GEVO 2025).,2024
