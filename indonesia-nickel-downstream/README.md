@@ -165,8 +165,9 @@ The notebook was executed against the cleaned data in this repository
   2023, 2024; Nickel chapter 2020) and USGS Mineral Commodity
   Summaries 2017, 2020, 2022, 2025, 2026. Trade values are BPS
   (Statistics Indonesia) data as reported by USGS. All sources are
-  public-domain U.S. government publications. Access date: 2 December
-  2026.
+  public-domain U.S. government publications. Access date: 3 December
+  2026 (monthly check script `src/refresh_data.py`, schedule in
+  `docs/REFRESH.md`).
 - **Latest data:** the latest complete year is 2024; 2025 figures are
   USGS estimates for mine production and price only. There is no
   2026 full-year data yet.

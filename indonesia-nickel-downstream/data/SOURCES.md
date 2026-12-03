@@ -4,7 +4,8 @@ All figures in `data/` are transcribed from the tables of the publications
 below. Nothing is modelled, interpolated, or estimated by this repository
 except the derived columns documented in `src/build_clean_data.py`
 (world share, year-on-year change, NPI grade, processed-nickel totals).
-Access date for every source: **2 December 2026**.
+Access date for every source: **3 December 2026** (first accessed
+2 December 2026; re-verified 3 December 2026 — see Refresh log).
 
 ## Primary sources
 
@@ -113,3 +114,21 @@ README — they are not USGS figures and are not in the CSVs.
 - No provincial breakdown of mine output: USGS reports national totals.
 - No employment, emissions, or ore-grade series: not published in a
   consistent annual form by the sources above.
+
+## Refresh log
+
+- **2026-12-03** — Monthly check (`python src/refresh_data.py`, see
+  `docs/REFRESH.md`): no newer edition exists. MCS 2026 (Feb 2026) is
+  still the latest Mineral Commodity Summaries, and the Minerals
+  Yearbook Indonesia chapter 2024 (production table data through
+  28 Jan 2026) is still the latest Indonesia chapter — confirmed
+  against the live USGS Indonesia centre page and the MCS 2026 Nickel
+  chapter PDF, both read via the browser fetch (direct requests from
+  this VM are blocked by USGS Cloudflare protection, HTTP 403, so the
+  refresh script reports the probes as UNVERIFIABLE). The live
+  Indonesia production table matches every 2024 value in `data/`
+  (mined nickel 2,310,000 t; NPI Ni 1,600,000 t; MHP Ni 290,000 t;
+  ferronickel Ni 20,103 t; raw steel 17,000,000 t; mined cobalt
+  35,000 t). The next editions (MCS 2027, Yearbook Indonesia 2025)
+  are not expected before early 2027. Re-running the build reproduced
+  every `data/*.csv` byte for byte; `src/validate_data.py` passes.
