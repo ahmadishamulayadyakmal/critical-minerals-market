@@ -1,4 +1,6 @@
-scenario,lfp_pct_2030,nmc_pct_2030,nca_pct_2030,description
-base,55,37,8,STEPS continuation: LFP keeps gaining slowly from 48% (2024) to 55% (2030)
-lfp_dominant,65,28,7,Cost wins: LFP takes two-thirds of the market on price and China-led supply
-high_nickel_nmc,40,52,8,Range/premium wins: NMC regains share in long-range and non-China markets; LFP retreats to 40%
+scenario,lfp_pct_2030,nmc_pct_2030,nca_pct_2030,lmfp_pct_2030,naion_pct_2030,description
+base,55,37,8,0,0,STEPS continuation: LFP keeps gaining slowly from 48% (2024) to 55% (2030)
+lfp_dominant,65,28,7,0,0,Cost wins: LFP takes two-thirds of the market on price and China-led supply
+high_nickel_nmc,40,52,8,0,0,Range/premium wins: NMC regains share in long-range and non-China markets; LFP retreats to 40%
+sodium_lmfp,48,32,5,10,5,"Diversified phosphate + sodium: LMFP takes mid-range share from NMC, sodium-ion takes entry-level share from LFP (5% Na-ion)"
+sodium_lmfp_high,42,30,5,13,10,"Sodium-ion at the IEA <10% ceiling and LMFP at 13%: the low-nickel, low-lithium edge case for 2030"

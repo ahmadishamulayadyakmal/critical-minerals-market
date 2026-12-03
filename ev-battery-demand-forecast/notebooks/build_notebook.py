@@ -152,8 +152,10 @@ needs it.
 piv = md[md.year == 2030].pivot(index="scenario", columns="metal",
                                 values="tonnes")
 print(piv[["li", "ni", "co"]].round(0).to_string())
-spread = piv["ni"].max() - piv["ni"].min()
-print(f"Nickel spread across scenarios in 2030: {spread:,.0f} t")
+orig = ["base", "lfp_dominant", "high_nickel_nmc"]
+spread = piv.loc[orig, "ni"].max() - piv.loc[orig, "ni"].min()
+print(f"Nickel spread across the original three scenarios in 2030: "
+      f"{spread:,.0f} t")
 assert abs(spread - 499320.0) < 1.0
 
 fig, axes = plt.subplots(1, 2, figsize=(10, 4))
@@ -185,6 +187,79 @@ assert abs(s.loc["high_nickel_nmc", "ni_2030_vs_indonesia_mhp_2024_x"] - 4.20) <
 print("All headline numbers re-checked against outputs/summary.csv")
 """),
         md("""
+## 6. Recycling: a 2040s story, not a 2030 one
+
+In 2030, secondary supply meets only a small share of demand — 2% of
+lithium, 3% of nickel, 5% of cobalt in the central case — because the
+EV fleet is too young: the IEA finds manufacturing scrap is still
+two-thirds of available battery recycling feedstock in 2030, and
+end-of-life EV batteries only take over from 2030. The 2030 shares
+are repo assumptions bounded by the IEA's 2040 anchors (Li ~7%,
+Ni ~7%, Co ~12%); the IEA publishes no 2030 share. By 2050 the IEA
+expects recycling to meet 20–30% of lithium, nickel and cobalt
+demand. See `data/SOURCES.md` §5.
+"""),
+        code("""
+rec = pd.read_csv(OUT / "recycling_2030.csv")
+base_rec = rec[rec.scenario == "base"].set_index("metal")
+print(base_rec[["total_demand_t", "secondary_share_central_pct",
+                "secondary_t_central", "primary_t_central"]].round(1)
+      .to_string())
+assert abs(base_rec.loc["ni", "primary_t_central"] - 893282.7) < 1.0
+assert abs(base_rec.loc["li", "secondary_t_central"] - 5493.6) < 1.0
+# Primary + secondary must equal total demand, every row.
+assert ((rec["primary_t_central"] + rec["secondary_t_central"]
+         - rec["total_demand_t"]).abs() < 1.0).all()
+print("Recycling central case: Ni primary 893,283 t of 920,910 t total")
+"""),
+        md("""
+## 7. Sodium-ion and LMFP: the chemistries that cut lithium too
+
+Two new scenarios add LMFP (lithium manganese iron phosphate —
+LFP with manganese in place of some iron, 15–20% denser, still zero
+nickel/cobalt) and sodium-ion (no lithium at all). The IEA expects
+sodium-ion below 10% of EV batteries by 2030; LMFP shares are repo
+assumptions (no published forecast found). The high case has the
+lowest nickel (711,900 t) and the lowest lithium (241,590 t) of any
+scenario — the only one that moves lithium materially — but it
+trades nickel for manganese (214,740 t). Sodium-ion is modelled on
+the nickel-free archetype; layered-oxide variants contain nickel.
+"""),
+        code("""
+piv5 = md[md.year == 2030].pivot(index="scenario", columns="metal",
+                                 values="tonnes")
+print(piv5.loc[["sodium_lmfp", "sodium_lmfp_high"],
+               ["li", "ni", "co", "mn"]].round(0).to_string())
+assert abs(piv5.loc["sodium_lmfp_high", "ni"] - 711900.0) < 1.0
+assert abs(piv5.loc["sodium_lmfp_high", "li"] - 241590.0) < 1.0
+assert abs(piv5.loc["sodium_lmfp", "mn"] - 186600.0) < 1.0
+print("Sodium-ion + LMFP (high): lowest Ni and lowest Li of all five "
+      "scenarios")
+"""),
+        md("""
+## 8. Regional split: the nickel is not where the batteries are
+
+China builds 49% of 2030 EV batteries but needs only 18% of the
+nickel in this lens (its batteries are mostly LFP); Europe builds
+18% of the batteries and needs 36% of the nickel (mostly NMC/NCA).
+Regional shares are IEA-anchored (China just under 50%, US under
+10% by 2030); regional chemistry mixes are repo assumptions
+calibrated to IEA observations. The regional lens implies global
+nickel demand of 662,292 t — below the global base scenario — so
+treat it as a cross-check, not a revision.
+"""),
+        code("""
+reg = pd.read_csv(OUT / "regional_2030.csv")
+print(reg[["region", "gwh_2030", "ni_t_2030", "li_t_2030"]].round(1)
+      .to_string(index=False))
+regions = reg[reg.region != "Implied global (regional lens)"]
+assert abs(regions["gwh_2030"].sum() - 3000.0) < 1.0
+assert abs(reg.loc[reg.region == "Implied global (regional lens)",
+                   "ni_t_2030"].iloc[0] - 662292.0) < 1.0
+print("China 1,470 GWh but only 116,600 t Ni; Europe 540 GWh and "
+      "236,509 t Ni")
+"""),
+        md("""
 ## Limitations
 
 - Scenario model, not a statistical forecast: the IEA STEPS endpoints
@@ -192,8 +267,12 @@ print("All headline numbers re-checked against outputs/summary.csv")
 - Metal intensities are active-material minima (lower bound).
 - The 2024 chemistry mix is a model base mix calibrated to the IEA's
   "nearly half" LFP observation; the NMC/NCA split is an assumption.
-- No recycling, sodium-ion or LMFP — all would lower primary demand,
-  so these numbers are an upper bound on primary-demand growth.
+- Recycling 2030 shares are repo assumptions bounded by IEA 2040
+  anchors (no IEA 2030 share exists); LMFP shares are repo
+  assumptions (no published forecast found); regional mixes are repo
+  assumptions calibrated to IEA observations.
+- Sodium-ion is modelled on the nickel-free archetype; layered-oxide
+  variants contain nickel, so this is the low-nickel edge.
 - MHP is not all battery-grade; the Indonesia comparison is about
   scale, not a supply contract.
 """),

@@ -64,3 +64,16 @@ job or auto-publishes. Each monthly run:
 3 December 2026 — GEVO 2026 (May 2026) 2025 figures added; STEPS
 anchor kept at 3,000 GWh; USGS MCS 2026 2025 estimates noted, not
 swapped in. See the vintage log at the top of `data/SOURCES.md`.
+
+## Upgrade — 3 December 2026 (same day, separate change)
+
+Recycling, sodium-ion/LMFP scenarios and a regional split were added
+on top of the refreshed data (see the vintage log and `SOURCES.md`
+§5–§7). The anchor and the first three scenarios are untouched, so
+their 2030 numbers are unchanged. New inputs are labelled in their
+CSVs: `repo_assumption` where the repo assumes a share the IEA does
+not publish (2030 recycling shares, LMFP shares, regional mixes),
+`iea_observed_2024_anchor_2030` where an IEA observation anchors a
+2030 value. The monthly check above still applies; in particular,
+watch for an IEA 2030 recycling share (none exists yet) and for any
+published LMFP share forecast.

@@ -37,9 +37,19 @@ Design notes
   cathode stoichiometry (ICCT / Argonne GREET family of numbers):
   1 kWh of NMC811 needs ~98 g Li, ~661 g Ni, ~83 g Co; 1 kWh of LFP
   needs ~86 g Li and no Ni or Co; NCA ~100 g Li, ~780 g Ni, ~130 g Co.
-  Real cells hold somewhat more (electrolyte lithium, foils, losses),
-  so implied metal demand here is a LOWER BOUND and is comparable
-  across scenarios because the same intensities are used everywhere.
+  LMFP (LiMn0.6Fe0.4PO4, 155 mAh/g at 3.7 V) is derived the same way:
+  ~77 g Li and ~366 g Mn per kWh, no Ni/Co (see data/SOURCES.md §6).
+  Sodium-ion is modelled on the nickel-free archetype (Prussian-blue /
+  polyanionic cathode, hard-carbon anode): no Li, Ni, Co, Mn or
+  graphite. Real cells hold somewhat more (electrolyte lithium, foils,
+  losses), so implied metal demand here is a LOWER BOUND and is
+  comparable across scenarios because the same intensities are used
+  everywhere.
+* Recycling (§5 of SOURCES.md) and the regional split (§7) are
+  scenario overlays computed in src/forecast.py from the tables built
+  here; the 2030 secondary-supply shares are explicit repo
+  assumptions bounded by the IEA's 2040 anchors, not IEA 2030
+  figures (the IEA publishes no 2030 share for battery metals).
 * Lithium is reported as ELEMENTAL lithium (t Li). LCE (lithium
   carbonate equivalent) = t Li x 5.323. The IMF PLITH series is
   lithium METAL, 99% -- a different product from lithium carbonate.
@@ -192,30 +202,189 @@ def main():
              "mn_kg_per_kwh": 0.0, "graphite_kg_per_kwh": 0.95,
              "source": "Cathode stoichiometry (LiNi0.8Co0.15Al0.05O2); "
                        "ICCT/GREET: ~0.13 kg Co/kWh; Ni ~0.78 kg/kWh"},
+            # LMFP: LiMn0.6Fe0.4PO4, M = 157.21 g/mol -> 44.1 g Li and
+            # 209.7 g Mn per kg cathode; at 155 mAh/g x 3.7 V = 573.5
+            # Wh/kg cathode -> 0.077 kg Li and 0.366 kg Mn per kWh.
+            # Zero Ni/Co (same olivine family as LFP). See SOURCES.md §6.
+            {"chemistry": "LMFP", "li_kg_per_kwh": 0.077,
+             "ni_kg_per_kwh": 0.0, "co_kg_per_kwh": 0.0,
+             "mn_kg_per_kwh": 0.366, "graphite_kg_per_kwh": 0.95,
+             "source": "Stoichiometric derivation, same method as LFP: "
+                       "LiMn0.6Fe0.4PO4, 155 mAh/g at 3.7 V -> ~77 g Li, "
+                       "~366 g Mn/kWh, no Ni/Co; see SOURCES.md §6"},
+            # Sodium-ion: modelled on the nickel-free archetype
+            # (Prussian-blue / polyanionic cathode, hard-carbon anode):
+            # no lithium, nickel, cobalt or manganese, and no graphite
+            # (hard carbon replaces graphite). Layered-oxide sodium-ion
+            # variants do contain nickel -- see SOURCES.md §6.
+            {"chemistry": "Sodium-ion", "li_kg_per_kwh": 0.0,
+             "ni_kg_per_kwh": 0.0, "co_kg_per_kwh": 0.0,
+             "mn_kg_per_kwh": 0.0, "graphite_kg_per_kwh": 0.0,
+             "source": "Nickel-free sodium-ion archetype (IEA GEVO "
+                       "2026): no Li/Ni/Co/Mn; hard-carbon anode, no "
+                       "graphite; see SOURCES.md §6"},
         ],
     )
 
     # --- 6. Scenario definitions: 2030 chemistry mix --------------------
-    # Explicit scenario assumptions (not observations). All three share
+    # Explicit scenario assumptions (not observations). All five share
     # the same STEPS total demand path; only the mix differs.
+    # The first three scenarios keep LMFP and sodium-ion at 0, so their
+    # published 2030 metal numbers are unchanged by this upgrade.
     write_csv(
         "scenarios_2030.csv",
         ["scenario", "lfp_pct_2030", "nmc_pct_2030", "nca_pct_2030",
-         "description"],
+         "lmfp_pct_2030", "naion_pct_2030", "description"],
         [
             {"scenario": "base", "lfp_pct_2030": 55,
              "nmc_pct_2030": 37, "nca_pct_2030": 8,
+             "lmfp_pct_2030": 0, "naion_pct_2030": 0,
              "description": "STEPS continuation: LFP keeps gaining "
                             "slowly from 48% (2024) to 55% (2030)"},
             {"scenario": "lfp_dominant", "lfp_pct_2030": 65,
              "nmc_pct_2030": 28, "nca_pct_2030": 7,
+             "lmfp_pct_2030": 0, "naion_pct_2030": 0,
              "description": "Cost wins: LFP takes two-thirds of the "
                             "market on price and China-led supply"},
             {"scenario": "high_nickel_nmc", "lfp_pct_2030": 40,
              "nmc_pct_2030": 52, "nca_pct_2030": 8,
+             "lmfp_pct_2030": 0, "naion_pct_2030": 0,
              "description": "Range/premium wins: NMC regains share in "
                             "long-range and non-China markets; LFP "
                             "retreats to 40%"},
+            # Sodium-ion + LMFP variants (see SOURCES.md §6). Sodium-ion
+            # at 5% (moderate) and 10% (the IEA's "<10% of EV batteries
+            # by 2030" ceiling, used as the upper bound); LMFP at 10%
+            # and 13% are repo assumptions -- no published LMFP share
+            # forecast was found. Both take share mainly from NMC/LFP.
+            {"scenario": "sodium_lmfp", "lfp_pct_2030": 48,
+             "nmc_pct_2030": 32, "nca_pct_2030": 5,
+             "lmfp_pct_2030": 10, "naion_pct_2030": 5,
+             "description": "Diversified phosphate + sodium: LMFP takes "
+                            "mid-range share from NMC, sodium-ion takes "
+                            "entry-level share from LFP (5% Na-ion)"},
+            {"scenario": "sodium_lmfp_high", "lfp_pct_2030": 42,
+             "nmc_pct_2030": 30, "nca_pct_2030": 5,
+             "lmfp_pct_2030": 13, "naion_pct_2030": 10,
+             "description": "Sodium-ion at the IEA <10% ceiling and "
+                            "LMFP at 13%: the low-nickel, low-lithium "
+                            "edge case for 2030"},
+        ],
+    )
+
+    # --- 6a. Recycling assumptions: secondary share of 2030 demand -----
+    # REPO ASSUMPTIONS, not IEA 2030 figures: the IEA publishes no
+    # 2030 secondary-supply share for battery metals. The central
+    # shares sit below the IEA's 2040 STEPS/APS anchors (Li ~7%, Ni
+    # ~7%, Co ~12% of global demand) and are consistent with the IEA
+    # finding that lithium's secondary share FALLS 0.5 pp from 2024 to
+    # 2030 (demand grows faster than recycling volumes). See
+    # SOURCES.md §5. Primary demand = total x (1 - secondary share).
+    write_csv(
+        "recycling_assumptions.csv",
+        ["metal", "secondary_share_2030_central_pct",
+         "secondary_share_2030_low_pct",
+         "secondary_share_2030_high_pct",
+         "iea_secondary_share_2040_pct", "status", "note"],
+        [
+            {"metal": "li", "secondary_share_2030_central_pct": 2,
+             "secondary_share_2030_low_pct": 1,
+             "secondary_share_2030_high_pct": 4,
+             "iea_secondary_share_2040_pct": 7,
+             "status": "repo_assumption",
+             "note": "Central 2% is below the IEA 2040 anchor (~7%) and "
+                     "consistent with the IEA finding that Li secondary "
+                     "share falls 0.5 pp 2024-2030; range 1-4%"},
+            {"metal": "ni", "secondary_share_2030_central_pct": 3,
+             "secondary_share_2030_low_pct": 2,
+             "secondary_share_2030_high_pct": 5,
+             "iea_secondary_share_2040_pct": 7,
+             "status": "repo_assumption",
+             "note": "Central 3%, below the IEA 2040 anchor (~7%); "
+                     "range 2-5%. Battery-nickel recycling only; "
+                     "stainless-steel scrap excluded, as in the IEA"},
+            {"metal": "co", "secondary_share_2030_central_pct": 5,
+             "secondary_share_2030_low_pct": 3,
+             "secondary_share_2030_high_pct": 8,
+             "iea_secondary_share_2040_pct": 12,
+             "status": "repo_assumption",
+             "note": "Central 5%, below the IEA 2040 anchor (~12%); "
+                     "range 3-8%. Cobalt has the highest secondary "
+                     "share (highest value, falling Co content)"},
+        ],
+    )
+
+    # --- 6b. Regional split: share of global EV battery demand ---------
+    # 2024 shares are IEA observations (GEVO 2025): China 60%, US
+    # ~13%, EMDE ex-China ~5%; the EU share (~14%) and the residual
+    # are repo estimates calibrated so the four regions sum to 100%.
+    # 2030 shares are anchored on the IEA STEPS text (GEVO 2025):
+    # China "just under 50%", US "less than 10%", EMDE ex-China
+    # doubling to 10% (inside Rest of world); the EU share (18%) is a
+    # repo assumption ("EU and other advanced economies grow").
+    # 2025 observed (GEVO 2026): China 60%, EU almost 15%, US 10%.
+    write_csv(
+        "regional_shares.csv",
+        ["region", "share_2024_pct", "share_2030_pct", "status", "note"],
+        [
+            {"region": "China", "share_2024_pct": 60,
+             "share_2030_pct": 49, "status": "iea_observed_2024_anchor_2030",
+             "note": "IEA GEVO 2025: 60% of demand in 2024, just under "
+                     "50% by 2030 (modelled as 49%); 60% again in 2025 "
+                     "(GEVO 2026)"},
+            {"region": "Europe", "share_2024_pct": 14,
+             "share_2030_pct": 18, "status": "repo_estimate",
+             "note": "2024 ~14%: US (~13%) nearly matched the EU in 2024 "
+                     "(IEA); 2025 almost 15% (GEVO 2026). 2030 18% is a "
+                     "repo assumption: IEA says the EU and other advanced "
+                     "economies grow their share"},
+            {"region": "United States", "share_2024_pct": 13,
+             "share_2030_pct": 9, "status": "iea_observed_2024_anchor_2030",
+             "note": "IEA GEVO 2025: ~13% in 2024, less than 10% by 2030 "
+                     "(modelled as 9%); 10% in 2025 (GEVO 2026)"},
+            {"region": "Rest of world", "share_2024_pct": 13,
+             "share_2030_pct": 24, "status": "repo_residual",
+             "note": "Residual so the four regions sum to 100%. Includes "
+                     "UK, Japan, Korea and EMDE ex-China, which the IEA "
+                     "says doubles from ~5% (2024) to 10% (2030)"},
+        ],
+    )
+
+    # --- 6c. Regional chemistry mix in 2030 ----------------------------
+    # REPO ASSUMPTIONS calibrated to IEA observations. Anchors: China
+    # LFP ~75% of domestic demand in 2024 (IEA; 80% in Nov-Dec 2024);
+    # US LFP below 10% in 2024 and falling in 2025 (IEA); EU LFP over
+    # 10% in 2024 and 2025 (IEA); outside China ~80% of batteries used
+    # nickel-containing chemistries in 2024 (IEA). NCA is concentrated
+    # in the US/EU; LMFP and sodium-ion are assumed to deploy first in
+    # China, then elsewhere. The implied global 2030 mix from these
+    # regional mixes is reported in outputs/regional_2030.csv as a
+    # cross-check against the global scenarios.
+    write_csv(
+        "regional_mix_2030.csv",
+        ["region", "lfp_pct", "nmc_pct", "nca_pct", "lmfp_pct",
+         "naion_pct", "status", "note"],
+        [
+            {"region": "China", "lfp_pct": 70, "nmc_pct": 12,
+             "nca_pct": 0, "lmfp_pct": 11, "naion_pct": 7,
+             "status": "repo_assumption",
+             "note": "Calibrated to IEA: LFP ~75% of China's domestic "
+                     "demand in 2024; LMFP/Na-ion deploy first in China"},
+            {"region": "Europe", "lfp_pct": 25, "nmc_pct": 58,
+             "nca_pct": 7, "lmfp_pct": 7, "naion_pct": 3,
+             "status": "repo_assumption",
+             "note": "Calibrated to IEA: EU LFP over 10% in 2024/2025, "
+                     "NMC still the most widely used chemistry in Europe"},
+            {"region": "United States", "lfp_pct": 10, "nmc_pct": 72,
+             "nca_pct": 10, "lmfp_pct": 5, "naion_pct": 3,
+             "status": "repo_assumption",
+             "note": "Calibrated to IEA: US LFP below 10% in 2024 and "
+                     "falling in 2025; NMC the most widely used in the US"},
+            {"region": "Rest of world", "lfp_pct": 55, "nmc_pct": 30,
+             "nca_pct": 3, "lmfp_pct": 7, "naion_pct": 5,
+             "status": "repo_assumption",
+             "note": "Calibrated to IEA: LFP powered two-thirds of "
+                     "electric car sales in EMDE ex-China in 2025"},
         ],
     )
 
@@ -245,10 +414,19 @@ def main():
 
     # --- cross-checks ----------------------------------------------------
     assert sum([48, 44, 8]) == 100
-    for row in [{"lfp": 55, "nmc": 37, "nca": 8},
-                {"lfp": 65, "nmc": 28, "nca": 7},
-                {"lfp": 40, "nmc": 52, "nca": 8}]:
+    for row in [{"lfp": 55, "nmc": 37, "nca": 8, "lmfp": 0, "naion": 0},
+                {"lfp": 65, "nmc": 28, "nca": 7, "lmfp": 0, "naion": 0},
+                {"lfp": 40, "nmc": 52, "nca": 8, "lmfp": 0, "naion": 0},
+                {"lfp": 48, "nmc": 32, "nca": 5, "lmfp": 10, "naion": 5},
+                {"lfp": 42, "nmc": 30, "nca": 5, "lmfp": 13, "naion": 10}]:
         assert sum(row.values()) == 100, row
+    for row in [{"lfp": 70, "nmc": 12, "nca": 0, "lmfp": 11, "naion": 7},
+                {"lfp": 25, "nmc": 58, "nca": 7, "lmfp": 7, "naion": 3},
+                {"lfp": 10, "nmc": 72, "nca": 10, "lmfp": 5, "naion": 3},
+                {"lfp": 55, "nmc": 30, "nca": 3, "lmfp": 7, "naion": 5}]:
+        assert sum(row.values()) == 100, row
+    assert sum([60, 14, 13, 13]) == 100  # regional shares 2024
+    assert sum([49, 18, 9, 24]) == 100   # regional shares 2030
     print("all cross-checks passed")
 
 
