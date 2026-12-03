@@ -35,6 +35,17 @@ def main():
     check("EV sales 2024 (m)",
           float(sales.loc[sales.year == 2024, "ev_sales_million"].iloc[0]),
           17.10)
+    check("EV sales 2025 (m)",
+          float(sales.loc[sales.year == 2025, "ev_sales_million"].iloc[0]),
+          20.00)
+    check("EV sales 2025 share (%)",
+          float(sales.loc[sales.year == 2025, "sales_share_pct"].iloc[0]),
+          25.0)
+    # The 2025 BEV/PHEV split is not published in the open GEVO 2026
+    # summary: the cells must be blank, never guessed.
+    check("BEV 2025 blank (unpublished split)",
+          str(sales.loc[sales.year == 2025, "bev_million"].iloc[0]).strip()
+          in ("", "nan"), True)
     check("BEV 2024 (m)",
           float(sales.loc[sales.year == 2024, "bev_million"].iloc[0]), 11.0)
 
@@ -42,11 +53,28 @@ def main():
     check("EV battery demand 2024 (GWh)",
           float(demand.loc[demand.year == 2024,
                            "ev_battery_demand_gwh"].iloc[0]), 950.0)
+    check("EV battery demand 2025 (GWh, reported)",
+          float(demand.loc[demand.year == 2025,
+                           "ev_battery_demand_gwh"].iloc[0]), 1200.0)
+    lfp_hist = pd.read_csv(DATA / "lfp_share_history.csv")
+    check("LFP share 2025 (%)",
+          float(lfp_hist.loc[lfp_hist.year == 2025,
+                             "lfp_share_pct"].iloc[0]), 55.0)
 
     fc = pd.read_csv(OUT / "scenario_forecast.csv")
     check("Total demand 2030 (GWh)",
           float(fc.loc[(fc.scenario == "base") & (fc.year == 2030),
                        "total_gwh"].iloc[0]), 3000.0)
+    # Model-vs-reported 2025 check (IEA GEVO 2026: 1,200 GWh reported).
+    # The model must stay within 5% of the reported figure; the gap is
+    # recorded in README/SOURCES, not closed by re-fitting the anchor.
+    model_2025 = float(fc.loc[(fc.scenario == "base") & (fc.year == 2025),
+                              "total_gwh"].iloc[0])
+    gap_pct = (1200.0 - model_2025) / 1200.0 * 100
+    print(f"INFO  model 2025 {model_2025:.1f} GWh vs reported 1,200 GWh "
+          f"(gap {gap_pct:.1f}%)")
+    if not (0.0 < gap_pct < 5.0):
+        failures.append(f"model 2025 gap vs reported: {gap_pct:.1f}%")
     cagr = (3000 / 950) ** (1 / 6) - 1
     check("Implied CAGR (%)", round(cagr * 100, 1), 21.1, tol=0.05)
 

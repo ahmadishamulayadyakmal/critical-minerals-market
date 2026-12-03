@@ -13,19 +13,26 @@ needs lithium. The question is not whether EVs need metals, but
 
 ## The setup
 
-- **History (IEA Global EV Outlook 2025):** global electric car sales
-  rose from 0.52 million in 2015 to **17.1 million in 2024** (over 20%
-  of all car sales). EV battery demand passed **950 GWh in 2024**
-  (+25% vs 2023), and total energy-sector battery demand hit 1 TWh.
+- **History (IEA Global EV Outlook 2025/2026):** global electric car
+  sales rose from 0.52 million in 2015 to **17.1 million in 2024**
+  (over 20% of all car sales) and **exceeded 20 million in 2025**
+  (25% of all car sales). EV battery demand passed **950 GWh in 2024**
+  (+25% vs 2023), reached **1.2 TWh in 2025** (+almost 30%), and total
+  energy-sector battery demand hit 1 TWh in 2024.
 - **The 2030 anchor (IEA STEPS):** EV battery demand reaches **more
-  than 3 TWh in 2030**, up from about 1 TWh in 2024. This repo models
-  that as exactly 3,000 GWh — a floor, not a ceiling — reached at a
-  constant 21.1%/yr from 950 GWh in 2024.
-- **The chemistry split in 2024:** LFP made up nearly half of the
-  global EV battery market (model base mix: LFP 48%, NMC 44%, NCA 8%),
+  than 3 TWh in 2030** (GEVO 2025; GEVO 2026 says "almost 3 TWh" —
+  the anchor is kept at exactly 3,000 GWh, see `data/SOURCES.md`),
+  up from about 1 TWh in 2024. This repo models that as exactly 3,000
+  GWh — a floor, not a ceiling — reached at a constant 21.1%/yr from
+  950 GWh in 2024.
+- **The chemistry split:** LFP made up nearly half of the global EV
+  battery market in 2024 (model base mix: LFP 48%, NMC 44%, NCA 8%),
   ~75% of China's domestic demand, under 10% in the US, and over 10%
-  in the EU. LFP is almost 30% cheaper per kWh than NMC, but its packs
-  are about one-fifth less energy-dense by mass.
+  in the EU — and **over 55% globally in 2025** (IEA GEVO 2026). That
+  already exceeds the base scenario's 2030 mix (55% LFP), so the base
+  scenario is now conservative on LFP; the LFP-dominant scenario
+  (65% by 2030) is closer to the observed trajectory. The scenario
+  mixes are kept unchanged so the 2030 numbers stay comparable.
 
 ## Scenarios — same 3,000 GWh in 2030, different chemistry
 
@@ -119,20 +126,24 @@ streamlit run app/app.py     # dashboard: pick a scenario, see the metals
   numbers here are an upper bound on *primary* demand growth.
 - **Indonesia's MHP is not all battery-grade, and not all of it stays
   in batteries.** The comparison is about scale, not a supply contract.
-- **Post-publication check:** IEA Global EV Outlook 2026 later
-  reported 2025 EV battery deployment of 1.2 TWh, close to this
-  model's 2025 value of 1,151 GWh (within ~4%). The model was built
-  from GEVO 2025 anchors only; the 2026 figure was not an input.
+- **2025 check against reported data:** IEA Global EV Outlook 2026
+  reported 2025 EV battery deployment of 1.2 TWh, against this
+  model's 2025 value of 1,151 GWh — the model runs **4.1% below**
+  the reported figure. The model was built from GEVO 2025 anchors
+  only; the 2026 figure was not an input, and the anchor was not
+  re-fitted to close the gap (see `data/SOURCES.md` vintage log).
+  LFP's 2025 share (over 55%) already exceeds the base scenario's
+  2030 mix — see "The setup" above.
 
 ## Data
 
 | File | Contents |
 |---|---|
-| `data/ev_sales.csv` | Global electric car sales (BEV + PHEV) 2015–2024, IEA |
-| `data/battery_demand.csv` | EV battery demand, anchor years 2020/2023/2024, IEA |
+| `data/ev_sales.csv` | Global electric car sales (BEV + PHEV) 2015–2025, IEA (2025 BEV/PHEV split not published — blank) |
+| `data/battery_demand.csv` | EV battery demand, anchor years 2020/2023/2024/2025, IEA (2025: 1,200 GWh reported) |
 | `data/steps_anchors.csv` | STEPS endpoints: 950 GWh (2024), 3,000 GWh (2030) |
 | `data/chemistry_shares.csv` | 2024 base mix (model assumption, calibrated to IEA) |
-| `data/lfp_share_history.csv` | LFP share 2020/2022/2024 (approximate, IEA) |
+| `data/lfp_share_history.csv` | LFP share 2020/2022/2024/2025 (approximate, IEA; 2025 over 55%) |
 | `data/metal_intensity.csv` | Metal per kWh by chemistry (kg/kWh) |
 | `data/scenarios_2030.csv` | The three 2030 chemistry mixes |
 | `data/indonesia_context.csv` | Indonesia mined Ni, MHP Ni, refined share, HPAL capacity |

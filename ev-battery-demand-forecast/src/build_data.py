@@ -9,16 +9,23 @@ which reads these CSVs. Run from the repo root:
 
 Design notes
 ------------
-* EV car sales 2015-2024 are the IEA Global EV Outlook series
+* EV car sales 2015-2025 are the IEA Global EV Outlook series
   (BEV + PHEV), as published in the IEA data explorer and mirrored by
   YCharts. 2024 total is 17.1m ("exceeded 17 million", IEA GEVO 2025);
   the BEV split (11.0m) is the IEA series, PHEV is total minus BEV.
-* EV battery demand history has ANCHOR YEARS ONLY (2020, 2023, 2024).
-  The IEA publishes the series as narrative anchors, not a full annual
-  table in the open text: 2024 ">950 GWh, +25% vs 2023" (so 2023 ~760),
-  and 2025 deployment of 1.2 TWh being "more than seven times" the
-  2020 level (so 2020 ~170 GWh). Those two derived anchors are labelled
-  as estimates in the CSV.
+  2025: sales exceeded 20 million, 25% of all car sales (IEA GEVO
+  2026); the BEV/PHEV split for 2025 is not published in the open
+  GEVO 2026 summary, so those two cells are left blank, not guessed.
+* EV battery demand history has ANCHOR YEARS ONLY (2020, 2023, 2024,
+  2025). The IEA publishes the series as narrative anchors, not a full
+  annual table in the open text: 2024 ">950 GWh, +25% vs 2023" (so
+  2023 ~760), and 2025 deployment of 1.2 TWh being "more than seven
+  times" the 2020 level (so 2020 ~170 GWh). The 2020 and 2023 anchors
+  are labelled as estimates in the CSV; 2025 (1,200 GWh) is reported
+  (IEA GEVO 2026). The 2030 STEPS anchor is kept at exactly 3,000 GWh:
+  GEVO 2025 said "more than 3 TWh" and GEVO 2026 says "almost 3 TWh"
+  under STEPS — 3,000 GWh sits between the two wordings and is kept
+  unchanged so the scenarios stay comparable; see data/SOURCES.md.
 * Chemistry shares: only the 2024 LFP share is an IEA observation
   ("nearly half" of the global EV battery market). The 2024 base mix
   (LFP 48 / NMC 44 / NCA 8) is a MODEL base mix calibrated to that
@@ -63,7 +70,9 @@ def main():
     RAW.mkdir(parents=True, exist_ok=True)
 
     # --- 1. EV car sales, IEA Global EV Outlook (BEV + PHEV) -----------
-    # BEV series is the IEA series; PHEV = total - BEV.
+    # BEV series is the IEA series; PHEV = total - BEV. The 2025 BEV
+    # split is not published in the open GEVO 2026 summary, so BEV/PHEV
+    # are left blank for 2025 rather than guessed.
     sales = [
         # year, total_m, bev_m, share_pct, note
         (2015, 0.52, 0.33, 0.68, ""),
@@ -76,14 +85,19 @@ def main():
         (2022, 10.20, 7.30, 15.0, ""),
         (2023, 13.70, 9.50, 18.0, ""),
         (2024, 17.10, 11.00, 20.0, "IEA: exceeded 17m; share over 20%"),
+        (2025, 20.00, None, 25.0,
+         "IEA GEVO 2026: exceeded 20m; 25% of all car sales; "
+         "BEV/PHEV split not published in the open summary"),
     ]
     write_csv(
         "ev_sales.csv",
         ["year", "ev_sales_million", "bev_million", "phev_million",
          "sales_share_pct", "note"],
-        [{"year": y, "ev_sales_million": t, "bev_million": b,
-          "phev_million": round(t - b, 2), "sales_share_pct": s,
-          "note": n} for y, t, b, s, n in sales],
+        [{"year": y, "ev_sales_million": t,
+          "bev_million": b if b is not None else "",
+          "phev_million": round(t - b, 2) if b is not None else "",
+          "sales_share_pct": s, "note": n}
+         for y, t, b, s, n in sales],
     )
     # sanity: PHEV share in 2024 ~36% is consistent with the ~35-37%
     # PHEV share reported in industry sales trackers for 2024.
@@ -98,6 +112,9 @@ def main():
          "Derived: 2024 >950 GWh was +25% vs 2023 (IEA GEVO 2025)"),
         (2024, 950, "reported_floor",
          "IEA GEVO 2025: demand for EV batteries grew to over 950 GWh"),
+        (2025, 1200, "reported",
+         "IEA GEVO 2026: EV battery deployment reached 1.2 TWh in 2025, "
+         "+almost 30% vs 2024, >7x the 2020 level"),
     ]
     write_csv(
         "battery_demand.csv",
@@ -114,7 +131,9 @@ def main():
             {"year": 2024, "ev_battery_demand_gwh": 950,
              "source": "IEA GEVO 2025: over 950 GWh"},
             {"year": 2030, "ev_battery_demand_gwh": 3000,
-             "source": "IEA GEVO 2025 STEPS: more than 3 TWh in 2030"},
+             "source": "IEA GEVO 2025 STEPS: more than 3 TWh in 2030; "
+                       "GEVO 2026 puts 2030 at almost 3 TWh under STEPS — "
+                       "anchor kept at 3,000 GWh, see SOURCES.md vintage log"},
         ],
     )
 
@@ -145,6 +164,9 @@ def main():
             {"year": 2024, "lfp_share_pct": 48, "status": "model_base_mix",
              "note": "IEA GEVO 2025: nearly half of global EV battery "
                      "market in 2024"},
+            {"year": 2025, "lfp_share_pct": 55, "status": "reported_floor",
+             "note": "IEA GEVO 2026: LFP over 55% of global EV battery "
+                     "deployment in 2025, up from nearly 50% in 2024"},
         ],
     )
 

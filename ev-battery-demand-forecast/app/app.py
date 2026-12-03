@@ -22,7 +22,7 @@ st.markdown(
     "EV battery demand triples to 3,000 GWh by 2030 (IEA STEPS) — but "
     "which chemistry wins decides how much nickel the world needs: "
     "719,000–1,218,000 t in 2030. Lithium barely moves. "
-    "Sources: IEA Global EV Outlook 2025; ICCT/GREET intensities; USGS. "
+    "Sources: IEA Global EV Outlook 2025/2026; ICCT/GREET intensities; USGS. "
     "Full citations in `data/SOURCES.md`."
 )
 

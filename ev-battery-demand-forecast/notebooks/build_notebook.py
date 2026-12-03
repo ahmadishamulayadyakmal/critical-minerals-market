@@ -68,27 +68,36 @@ print(demand.to_string(index=False))
 ## 1. History: sales exploded, batteries followed
 
 Electric car sales went from 0.52 million in 2015 to 17.1 million in
-2024 — a 33x rise in nine years. EV battery demand passed 950 GWh in
-2024 (+25% vs 2023) and total energy-sector battery demand hit 1 TWh.
+2024 — a 33x rise in nine years — and exceeded 20 million in 2025
+(25% of all car sales). EV battery demand passed 950 GWh in 2024
+(+25% vs 2023), reached 1.2 TWh in 2025 (+almost 30%), and total
+energy-sector battery demand hit 1 TWh in 2024. The model's 2025
+value (1,151 GWh) runs 4.1% below the reported 1.2 TWh — recorded,
+not re-fitted (see `data/SOURCES.md`).
 """),
         code("""
 fig, ax = plt.subplots(figsize=(9, 4))
-ax.bar(sales["year"], sales["bev_million"], label="BEV")
-ax.bar(sales["year"], sales["phev_million"],
-       bottom=sales["bev_million"], label="PHEV")
+split = sales.dropna(subset=["bev_million", "phev_million"])
+ax.bar(split["year"], split["bev_million"], label="BEV")
+ax.bar(split["year"], split["phev_million"],
+       bottom=split["bev_million"], label="PHEV")
 ax.set_ylabel("Electric car sales (million)")
-ax.set_title("Global electric car sales, 2015-2024 (IEA GEVO 2025)")
+ax.set_title("Global electric car sales, 2015-2024 (IEA GEVO 2025; "
+             "2025 BEV/PHEV split not published)")
 ax.legend()
 plt.tight_layout()
 plt.show()
 print("2024 sales share of all cars: over 20% (IEA)")
+print("2025 sales: exceeded 20m, 25% of all cars (IEA GEVO 2026)")
 """),
         md("""
-## 2. Chemistry: LFP went from a niche to nearly half the market
+## 2. Chemistry: LFP went from a niche to the majority
 
 LFP was under 10% of EV batteries in 2020 and ~30% in 2022. By 2024
 it made up nearly half of the global EV battery market — ~75% of
-China's domestic demand, under 10% in the US, over 10% in the EU.
+China's domestic demand, under 10% in the US, over 10% in the EU —
+and over 55% globally in 2025, already above this repo's base
+scenario 2030 mix (55%).
 LFP is almost 30% cheaper per kWh than NMC, but about one-fifth less
 energy-dense by mass. That trade-off is the whole story of this repo.
 """),

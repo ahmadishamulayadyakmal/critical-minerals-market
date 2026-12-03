@@ -2,3 +2,4 @@ year,ev_battery_demand_gwh,status,note
 2020,170,estimate,Derived: 2025 deployment 1.2 TWh is >7x the 2020 level (IEA)
 2023,760,estimate,Derived: 2024 >950 GWh was +25% vs 2023 (IEA GEVO 2025)
 2024,950,reported_floor,IEA GEVO 2025: demand for EV batteries grew to over 950 GWh
+2025,1200,reported,"IEA GEVO 2026: EV battery deployment reached 1.2 TWh in 2025, +almost 30% vs 2024, >7x the 2020 level"
