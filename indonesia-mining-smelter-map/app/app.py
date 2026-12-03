@@ -2,8 +2,8 @@
 
 Run with:  streamlit run app/app.py
 
-Data: USGS Minerals Yearbook 2023, Indonesia chapter (Table 1 production,
-Table 2 facilities) plus post-2023 HPAL reporting. See data/SOURCES.md.
+Data: USGS Minerals Yearbook 2024, Indonesia chapter (Table 1 production,
+Table 2 facilities) plus post-2024 HPAL reporting. See data/SOURCES.md.
 
 Map points are district-town, village, or island-centroid geocodes from
 OpenStreetMap Nominatim — they are not mine, smelter, or factory
@@ -38,7 +38,7 @@ def load_data():
         "mines": pd.read_csv(DATA / "mines.csv"),
         "parks": pd.read_csv(DATA / "parks.csv"),
         "ports": pd.read_csv(DATA / "ports.csv"),
-        "production": pd.read_csv(DATA / "production_2019_2023.csv"),
+        "production": pd.read_csv(DATA / "production_2019_2024.csv"),
         "fleet": pd.read_csv(DATA / "fleet_summary.csv"),
         "province": pd.read_csv(DATA / "province_summary.csv"),
         "distances": pd.read_csv(DATA / "distances.csv"),
@@ -98,7 +98,8 @@ def main():
         "Where Indonesia's nickel is mined and processed — Central Sulawesi, "
         "Southeast Sulawesi, and North Maluku. Points are district-town, "
         "village, or island-centroid geocodes (OpenStreetMap Nominatim), "
-        "not plant-gate locations. Fleet data: USGS Minerals Yearbook 2023."
+        "not plant-gate locations. Fleet data: USGS Minerals Yearbook 2024; "
+        "fleet counts remain the 2023 vintage (MYB 2024 publishes no new ones)."
     )
     d = load_data()
     smelters, mines, parks = d["smelters"], d["mines"], d["parks"]
@@ -143,9 +144,9 @@ def main():
     )
     st.plotly_chart(fig, width="stretch")
 
-    st.subheader("Production, 2019–2023 (tonnes of nickel content, USGS)")
+    st.subheader("Production, 2019–2024 (tonnes of nickel content, USGS)")
     prod = d["production"].set_index("product")[
-        ["2019", "2020", "2021", "2022", "2023"]]
+        ["2019", "2020", "2021", "2022", "2023", "2024"]]
     st.dataframe(prod, width="stretch")
     fig2 = px.line(prod.T.reset_index().melt(
         id_vars="index", var_name="product", value_name="tonnes"),

@@ -3,9 +3,10 @@
 Run from the repository root:  python src/build_data.py
 
 What it does:
-- reads the hand-transcribed raw tables (USGS Minerals Yearbook 2023,
-  Indonesia chapter, Table 1 production and Table 2 facilities, via the
-  Teramine summary that reproduces them; plus post-2023 HPAL reporting)
+- reads the hand-transcribed raw tables (USGS Minerals Yearbook 2024,
+  Indonesia chapter, Table 1 production and Table 2 facilities;
+  2019 production from the MYB 2023 edition, whose 2020-2023 values
+  are identical in MYB 2024; plus post-2024 HPAL reporting)
 - joins every site to its Nominatim/OSM geocode (district town, village or
   island centroid — never a plant gate coordinate; see data/SOURCES.md)
 - computes, for every mine, smelter and park, the nearest listed port and
@@ -84,7 +85,7 @@ def main():
 
     facilities = pd.read_csv(RAW / "facilities.csv")
     facilities = attach_coords(facilities, geo, "facility")
-    assert len(facilities) == 25, f"expected 25 facilities, got {len(facilities)}"
+    assert len(facilities) == 24, f"expected 24 facilities, got {len(facilities)}"
     assert facilities["route"].isin(["RKEF", "HPAL", "matte"]).all()
     # USGS 2023 anchor: the three HPAL plants operating in 2023 sum to
     # 210,000 t/yr of nickel in MHP (100k + 60k + 50k).
@@ -93,10 +94,17 @@ def main():
         & (facilities["status"] == "operating_2023")
     ]["capacity_t_ni_per_year"].sum()
     assert hpal_2023 == 210000, f"HPAL 2023 Ni capacity {hpal_2023} != 210000"
+    # USGS 2024 anchor: adding Huafei (120,000 t/yr, confirmed at IWIP
+    # by MYB 2024) takes the four-plant vintage to 330,000 t/yr.
+    hpal_2024 = facilities[
+        (facilities["route"] == "HPAL")
+        & (facilities["status"].isin(["operating_2023", "operating_2024"]))
+    ]["capacity_t_ni_per_year"].sum()
+    assert hpal_2024 == 330000, f"HPAL 2024 Ni capacity {hpal_2024} != 330000"
 
     mines = attach_coords(pd.read_csv(RAW / "mines.csv"), geo, "mine")
     parks = attach_coords(pd.read_csv(RAW / "parks.csv"), geo, "park")
-    production = pd.read_csv(RAW / "production_2019_2023.csv")
+    production = pd.read_csv(RAW / "production_2019_2024.csv")
     fleet = pd.read_csv(RAW / "fleet_2023.csv")
 
     # Distances to the nearest port (straight-line haversine).
@@ -140,7 +148,7 @@ def main():
     mines.to_csv(DATA / "mines.csv", index=False)
     parks.to_csv(DATA / "parks.csv", index=False)
     ports.to_csv(DATA / "ports.csv", index=False)
-    production.to_csv(DATA / "production_2019_2023.csv", index=False)
+    production.to_csv(DATA / "production_2019_2024.csv", index=False)
     fleet.to_csv(DATA / "fleet_summary.csv", index=False)
     province_summary.to_csv(DATA / "province_summary.csv", index=False)
     distances.to_csv(DATA / "distances.csv", index=False)

@@ -1,0 +1,8 @@
+product,unit,2019,2020,2021,2022,2023,2024,notes,source
+Mined nickel,t Ni content,853000,767000,1069000,1579000,2030000,2310000,2024 estimate,USGS MYB 2024 Table 1; 2019 from MYB 2023 Table 1 (2020-2023 identical in both editions)
+Nickel pig iron,t Ni content,380000,600000,850000,1100000,1390000,1600000,"2024 estimate; gross weight ~11,000,000 t",USGS MYB 2024 Table 1; 2019 from MYB 2023 Table 1 (2020-2023 identical in both editions)
+Nickel matte,t Ni content,71025,72237,100000,210000,265000,250000,2021-2024 USGS estimates,USGS MYB 2024 Table 1; 2019 from MYB 2023 Table 1 (2020-2023 identical in both editions)
+Mixed hydroxide precipitate,t Ni content,0,0,0,90000,180000,290000,2022-2024 USGS estimates,USGS MYB 2024 Table 1; 2019 from MYB 2023 Table 1 (2020-2023 identical in both editions)
+Ferronickel,t Ni content,25713,25970,25818,24334,21473,20103,"2024 estimate; gross weight ~101,000 t",USGS MYB 2024 Table 1; 2019 from MYB 2023 Table 1 (2020-2023 identical in both editions)
+Mined cobalt,t Co content,1100,1100,2700,9600,19000,35000,2024 estimate,USGS MYB 2024 Table 1; 2019 from MYB 2023 Table 1 (2020-2023 identical in both editions)
+Cobalt sulfate,t Co content,0,0,0,0,1533,2900,Refinery production; 2024 estimate; new row in MYB 2024,USGS MYB 2024 Table 1
