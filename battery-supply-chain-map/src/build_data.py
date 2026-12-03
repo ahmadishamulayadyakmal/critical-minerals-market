@@ -3,8 +3,8 @@
 What this script does
 ---------------------
 1. Reads the hand-transcribed raw tables in ``data/raw/``. The underlying
-   sources (USGS Mineral Commodity Summaries 2025, IEA Global Critical
-   Minerals Outlook 2025, IEA Global EV Outlook 2025) publish their tables
+   sources (USGS Mineral Commodity Summaries 2026, IEA Global Critical
+   Minerals Outlook 2026, IEA Global EV Outlook 2026) publish their tables
    as PDF, so the values were transcribed by hand from the PDFs listed in
    ``data/SOURCES.md``. This script re-checks every transcription against
    the published world totals instead of trusting the transcription.
@@ -19,10 +19,13 @@ What this script does
 Known data-quality notes (also in the README)
 ----------------------------------------------
 * USGS world totals are rounded, so the listed countries do not sum to
-  exactly 100%. Graphite is the extreme case: the listed countries sum
-  to 1,630,670 t against a rounded world total of 1,600,000 t, so the
-  shares sum to ~101.9%. Shares are still computed against the published
-  world total and the residual is reported, not hidden.
+  exactly 100%. Cobalt is the extreme case in 2025: the listed countries
+  sum to 314,600 t against a rounded world total of 310,000 t, so the
+  shares sum to ~101.5%. Graphite is the opposite case: the listed
+  countries sum to 1,752,880 t against a world total of 1,800,000 t
+  (~97.4%) — the residual is unlisted production, not missing data.
+  Shares are still computed against the published world total and the
+  residual is reported, not hidden.
 * For refining, the IEA publishes a top-country share, not a full
   country breakdown. HHI is therefore reported as a range: the lower
   bound excludes the "Rest of world" residual, the upper bound treats
@@ -60,7 +63,7 @@ def hhi_band(hhi: float) -> str:
 def build_mining() -> tuple[pd.DataFrame, list[str]]:
     """Clean the USGS mining table and recompute shares."""
     warnings: list[str] = []
-    raw = pd.read_csv(RAW / "mining_production_2024_raw.csv")
+    raw = pd.read_csv(RAW / "mining_production_2025_raw.csv")
     assert list(raw.columns)[:6] == [
         "metal",
         "country",
@@ -76,7 +79,7 @@ def build_mining() -> tuple[pd.DataFrame, list[str]]:
     assert (totals == 1).all(), f"conflicting world totals: {totals[totals != 1]}"
 
     raw["share_pct"] = (raw["mine_production_t"] / raw["world_total_t"] * 100).round(1)
-    raw["year"] = 2024
+    raw["year"] = 2025
     raw["data_type"] = "mine production (estimate)"
 
     for metal, group in raw.groupby("metal"):
@@ -100,13 +103,13 @@ def build_mining() -> tuple[pd.DataFrame, list[str]]:
 
 def build_refining() -> pd.DataFrame:
     """Validate the IEA refining shares (shares must sum to 100 per metal)."""
-    raw = pd.read_csv(RAW / "refining_shares_2024_raw.csv")
+    raw = pd.read_csv(RAW / "refining_shares_2025_raw.csv")
     for metal, group in raw.groupby("metal"):
         total = group["share_pct"].sum()
         assert abs(total - 100) < 0.01, f"{metal} refining shares sum to {total}"
         assert (group["share_low"] <= group["share_pct"]).all()
         assert (group["share_pct"] <= group["share_high"]).all()
-    raw["year"] = 2024
+    raw["year"] = 2025
     raw["data_type"] = "refining share (IEA estimate)"
     return raw[
         ["metal", "stage", "country", "iso3", "year", "share_pct",
@@ -116,11 +119,11 @@ def build_refining() -> pd.DataFrame:
 
 def build_downstream() -> pd.DataFrame:
     """Validate the IEA downstream shares (shares must sum to 100 per stage)."""
-    raw = pd.read_csv(RAW / "downstream_shares_2024_raw.csv")
+    raw = pd.read_csv(RAW / "downstream_shares_2025_raw.csv")
     for stage, group in raw.groupby("stage"):
         total = group["share_pct"].sum()
         assert abs(total - 100) < 0.01, f"{stage} shares sum to {total}"
-    raw["year"] = 2024
+    raw["year"] = 2025
     raw["data_type"] = "downstream share (IEA estimate)"
     return raw[
         ["stage", "country_or_region", "iso3", "year", "share_pct",
@@ -149,7 +152,7 @@ def build_nodes_flows() -> tuple[pd.DataFrame, pd.DataFrame]:
                     f"flow endpoint {part!r} ({col}) has no node; "
                     "add a node or fix the flow"
                 )
-    nodes["year"] = 2024
+    nodes["year"] = 2025
     return nodes, flows
 
 
@@ -193,9 +196,9 @@ def concentration(mining: pd.DataFrame,
             "hhi_high": round(hhi_high),
             "hhi_band": hhi_band(hhi_low),
             "n_countries": int(len(known)),
-            "notes": ("IEA publishes a top-country share, not a full "
-                      "breakdown; HHI is a range with the residual "
-                      "excluded (low) or as one block (high)."),
+            "notes": ("IEA GCMO 2026 Annex publishes a country breakdown "
+                      "for the top refiners; HHI is a range with the "
+                      "residual excluded (low) or as one block (high)."),
         })
     return pd.DataFrame(rows).sort_values(["stage", "metal"]).reset_index(drop=True)
 
@@ -227,18 +230,18 @@ def main() -> int:
         print("\ncheck-only: cleaned files not written")
         return 0
 
-    mining.to_csv(OUT / "mining_production_2024.csv", index=False)
-    refining.to_csv(OUT / "refining_shares_2024.csv", index=False)
-    downstream.to_csv(OUT / "downstream_shares_2024.csv", index=False)
+    mining.to_csv(OUT / "mining_production_2025.csv", index=False)
+    refining.to_csv(OUT / "refining_shares_2025.csv", index=False)
+    downstream.to_csv(OUT / "downstream_shares_2025.csv", index=False)
     nodes.to_csv(OUT / "supply_chain_nodes.csv", index=False)
     flows.to_csv(OUT / "supply_chain_flows.csv", index=False)
-    conc.to_csv(OUT / "concentration_2024.csv", index=False)
-    print("\nwrote data/mining_production_2024.csv")
-    print("wrote data/refining_shares_2024.csv")
-    print("wrote data/downstream_shares_2024.csv")
+    conc.to_csv(OUT / "concentration_2025.csv", index=False)
+    print("\nwrote data/mining_production_2025.csv")
+    print("wrote data/refining_shares_2025.csv")
+    print("wrote data/downstream_shares_2025.csv")
     print("wrote data/supply_chain_nodes.csv")
     print("wrote data/supply_chain_flows.csv")
-    print("wrote data/concentration_2024.csv")
+    print("wrote data/concentration_2025.csv")
     return 0
 
 

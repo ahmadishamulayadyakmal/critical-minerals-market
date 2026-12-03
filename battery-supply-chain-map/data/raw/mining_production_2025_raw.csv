@@ -1,0 +1,51 @@
+metal,country,iso3,mine_production_t,world_total_t,unit,source,notes
+lithium,Argentina,ARG,23000,290000,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate; world total excludes US production (withheld)
+lithium,Australia,AUS,92000,290000,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Brazil,BRA,12000,290000,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Canada,CAN,5600,290000,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Chile,CHL,56000,290000,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,China,CHN,62000,290000,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Mali,MLI,9400,290000,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate; first full year after two new operations started in 2024
+lithium,Portugal,PRT,380,290000,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Zimbabwe,ZWE,28000,290000,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+cobalt,United States,USA,300,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Australia,AUS,3700,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Canada,CAN,3500,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,China,CHN,2000,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Congo (Kinshasa),COD,230000,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate; USGS text: DRC ~73% of world mine production
+cobalt,Cuba,CUB,2000,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Indonesia,IDN,44000,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate; USGS text: Indonesia ~14%
+cobalt,Madagascar,MDG,3900,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Papua New Guinea,PNG,2800,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Philippines,PHL,3700,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Russia,RUS,7700,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Turkey,TUR,1900,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Other countries,XXX,9100,310000,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+nickel,United States,USA,10000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Australia,AUS,45000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Brazil,BRA,70000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Canada,CAN,140000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,China,CHN,120000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Indonesia,IDN,2600000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,New Caledonia,NCL,140000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate; overseas territory of France
+nickel,Philippines,PHL,270000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Russia,RUS,200000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Other countries,XXX,290000,3900000,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+graphite,Austria,AUT,200,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Brazil,BRA,65000,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Canada,CAN,8000,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,China,CHN,1400000,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate; USGS text: China ~82% of world production
+graphite,Germany,DEU,140,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,India,IND,17000,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,"Korea, North",PRK,8000,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,"Korea, Republic of",KOR,500,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Madagascar,MDG,80000,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Mexico,MEX,740,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Mozambique,MOZ,60000,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Norway,NOR,6600,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Russia,RUS,25000,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Sri Lanka,LKA,3200,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Tanzania,TZA,75000,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Turkey,TUR,2200,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Ukraine,UKR,800,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Vietnam,VNM,500,1800000,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate

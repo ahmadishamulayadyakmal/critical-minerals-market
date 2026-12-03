@@ -6,52 +6,66 @@ which countries hold the leverage at each stage?
 
 This project maps the global lithium-ion battery supply chain for four
 metals (lithium, cobalt, nickel, natural graphite) using open data for
-2024, and measures concentration at each stage with top-country shares
+2025, and measures concentration at each stage with top-country shares
 and the Herfindahl-Hirschman Index (HHI).
 
-## Key findings (all figures 2024)
+The 2024 vintage is retained in `data/` (`*_2024.csv`) for comparison;
+the 2025 files are the current vintage. What changed between vintages
+is logged in [`data/SOURCES.md`](data/SOURCES.md) — including
+revisions to the 2024 figures themselves in the newer USGS edition.
+
+## Key findings (all figures 2025)
 
 **1. Mining is concentrated in one country per metal — except lithium.**
-Congo (Kinshasa) mined 75.9% of the world's cobalt (220,000 of 290,000 t),
-Indonesia mined 59.5% of nickel (2.2 of 3.7 Mt), and China mined 79.4% of
-natural graphite (1.27 of 1.6 Mt). Lithium is the exception: Australia
-leads with 36.7% (88,000 of 240,000 t), followed by Chile (20.4%) and
-China (17.1%). Source: USGS Mineral Commodity Summaries 2025.
+Congo (Kinshasa) mined 74.2% of the world's cobalt (230,000 of 310,000 t),
+Indonesia mined 66.7% of nickel (2.6 of 3.9 Mt), and China mined 77.8% of
+natural graphite (1.4 of 1.8 Mt). Lithium is the exception: Australia
+leads with 31.7% (92,000 of 290,000 t), followed by China (21.4%) and
+Chile (19.3%). Lithium is also the fastest-moving market: world output
+rose 31% in 2025 to 290,000 t as new capacity in Argentina, Mali and
+Zimbabwe came online. Source: USGS Mineral Commodity Summaries 2026.
 
 **2. Refining is the chokepoint — more concentrated than mining.**
-China refines about 70% of lithium chemicals, about 75% of cobalt, and
-more than 90% of battery-grade graphite. The IEA calls China the leading
-refiner for 19 of 20 strategic minerals, at an average share of about
-70%. Source: IEA Global Critical Minerals Outlook 2025.
+China refines about 74% of lithium chemicals (75% per the IEA text),
+about 76% of cobalt, and 94.4% of battery-grade graphite. The IEA's
+2026 Annex now publishes a country breakdown for the top refiners, so
+these are computed shares, not single top-country estimates as in the
+2024 vintage. Across energy minerals, the average top-refiner share
+reached a record of about 72% in 2025. Source: IEA Global Critical
+Minerals Outlook 2026.
 
 **3. Nickel is the exception that proves the rule — and it is Indonesia.**
 After the 2020 ore export ban, Indonesia became the world's largest
-nickel refiner with about 45% of global refined output in 2024 (up from
-16% in 2017), ahead of China at about 35%. Indonesia also drove about
-90% of refined nickel supply growth from 2020 to 2024. The caveat: the
-IEA estimates Indonesian companies own only about 10% of domestic nickel
-processing capacity. Sources: IEA Global Critical Minerals Outlook 2025
-for the 45% share; IEA estimate on ownership as reported in 2026 IEA
-coverage of Southeast Asian nickel.
+nickel refiner with 45.1% of global refined output in 2025, ahead of
+China at 31.1%. Indonesia's mined share rose further, to two-thirds of
+world output. The caveat is ownership, not geography: Chinese firms
+hold major positions in Indonesian nickel processing, and the IEA notes
+that virtually all refined-nickel supply growth in 2023–2025 came from
+the dominant supplier. Sources: IEA Global Critical Minerals Outlook
+2026 for the 45.1% share and the ownership note. The 2024-vintage
+estimate that Indonesian companies own only about 10% of domestic
+capacity is not repeated in the 2026 Outlook and is not carried here.
 
 **4. Concentration is rising, not falling.**
-The top three refining countries' share of key energy minerals rose from
-about 82% in 2020 to 86% in 2024. On the HHI scale (US DOJ bands:
-<1500 unconcentrated, 1500–2500 moderate, >2500 highly concentrated),
-cobalt mining scores 5,878, graphite mining 6,385, nickel mining 3,776,
-and lithium mining 2,218 (moderate — the only mining stage below the
-"highly concentrated" line). Refining HHI ranges are 4,900–5,800 for
-lithium, 5,625–6,250 for cobalt, 8,100–8,200 for graphite, and
-3,250–3,650 for nickel. Sources: USGS MCS 2025; IEA GCMO 2025; HHI
-computed in `notebooks/01_supply_chain_mapping.ipynb`.
+On the HHI scale (US DOJ bands: <1500 unconcentrated, 1500–2500
+moderate, >2500 highly concentrated), cobalt mining scores 5,730,
+graphite mining 6,117, nickel mining 4,618, and lithium mining 2,023
+(moderate — the only mining stage below the "highly concentrated" line).
+Refining HHI ranges are 5,767–5,789 for lithium, 5,847–6,090 for cobalt,
+8,920–8,927 for graphite, and 3,013–3,429 for nickel. The ranges are
+narrower than in the 2024 vintage because the IEA Annex now itemises
+the second and third refiners. Sources: USGS MCS 2026; IEA GCMO 2026;
+HHI computed in `notebooks/01_supply_chain_mapping.ipynb`.
 
 **5. Cells are where concentration turns into market power.**
-Global battery-cell manufacturing capacity passed 3 TWh in 2024, about
-85% of it in China and over 75% owned by Chinese producers; China
-produced 80% of the world's battery cells. EV battery demand passed
-950 GWh in 2024 (+25% vs 2023), 60% of it in China, and the IEA
-projects demand above 3 TWh by 2030 under its Stated Policies Scenario.
-Source: IEA Global EV Outlook 2025.
+Global battery-cell manufacturing capacity passed 4 TWh in 2025, over
+80% of it in China (the EU and US hold 6–7% each); China produced 80%
+of the world's battery cells. EV battery demand reached 1.2 TWh in 2025
+(+~30% vs 2024), 60% of it in China, and the IEA projects demand of
+almost 3 TWh by 2030 under both its Current Policies and Stated Policies
+scenarios. Cathode tells the same story by chemistry: China produced
+98% of LFP cathode materials and two-thirds of nickel-based cathode
+material in 2025. Source: IEA Global EV Outlook 2026.
 
 **The short version:** the chain is mined in a few countries, refined
 mostly in one, and built into cells mostly in the same one. The risk is
@@ -62,13 +76,14 @@ cell manufacturing.
 
 | Path | Contents |
 | --- | --- |
-| `data/` | Cleaned CSVs: mining production, refining shares, downstream shares, supply-chain nodes and flows, concentration metrics |
-| `data/raw/` | Hand-transcribed source tables, exactly as published, with source per row |
-| `data/SOURCES.md` | Exact source, URL, and access date for every file |
+| `data/` | Cleaned CSVs: mining production, refining shares, downstream shares, supply-chain nodes and flows, concentration metrics — `*_2025.csv` is the current vintage; `*_2024.csv` files are retained for comparison |
+| `data/raw/` | Hand-transcribed source tables, exactly as published, with source per row (`*_2025_raw.csv` current; `*_2024_raw.csv` retained) |
+| `data/SOURCES.md` | Exact source, URL, and access date for every file; revision log |
 | `src/build_data.py` | Validates the transcriptions, recomputes all shares, computes HHI, writes `data/` |
 | `notebooks/01_supply_chain_mapping.ipynb` | Executed analysis: cleaning, concentration, charts |
 | `app/app.py` | Interactive Streamlit app: map, stage/metal filters, flow view |
 | `outputs/` | Charts generated by the notebook |
+| `src/refresh_data.py` | Monthly edition-availability check (see `docs/REFRESH.md`) |
 
 ## How to run
 
@@ -102,26 +117,30 @@ Requires Python 3.10+ and the packages in `requirements.txt`
 
 ## Data sources and limitations
 
-- **Mining:** USGS Mineral Commodity Summaries 2025 (January 2025),
-  data year 2024 (estimates). See `data/SOURCES.md` for the chapter PDFs.
-- **Refining and downstream:** IEA Global Critical Minerals Outlook 2025
-  and IEA Global EV Outlook 2025 (both May 2025), data year 2024.
+- **Mining:** USGS Mineral Commodity Summaries 2026 (February 2026),
+  data year 2025 (estimates). See `data/SOURCES.md` for the chapter PDFs.
+- **Refining and downstream:** IEA Global Critical Minerals Outlook 2026
+  and IEA Global EV Outlook 2026 (both May 2026), data year 2025.
 - **No plant-level coordinates.** Map points are approximate country
   centroids (integer degrees), labelled `country_centroid` in
   `data/supply_chain_nodes.csv`. They are not mine, refinery, or factory
   locations.
 - **No bilateral trade volumes.** Flows are qualitative (direction only).
-- **Refining shares are IEA estimates, not a census.** The IEA publishes
-  a top-country share, not a full country breakdown, so refining HHI is
-  reported as a range (residual excluded vs residual as one block).
+- **Refining shares are IEA estimates, not a census.** The GCMO 2026
+  Annex publishes a country breakdown for the top refiners, so refining
+  HHI is still reported as a range (residual excluded vs residual as one
+  block), but the range is now narrow; the country shares themselves are
+  computed from the Annex tonnages in `data/raw/`.
 - **USGS world totals are rounded**, so listed-country shares sum to
-  98–102% depending on the metal. Shares are computed against the
-  published world total; the residual is reported, not hidden.
-- **Cathode (~85% China) and anode (>90% China) shares** are IEA figures
-  as reported in published summaries of the 2025 outlooks; the IEA does
-  not publish a single country table for these stages, so they are
-  marked medium confidence in the notebook.
-- All figures are 2024 observed/estimated values, except the IEA 2030
+  97–102% depending on the metal (cobalt 101.4%, graphite 97.1% in
+  2025). Shares are computed against the published world total; the
+  residual is reported, not hidden.
+- **Cathode shares are by chemistry in 2025** (LFP 98% China,
+  nickel-based two-thirds China) — the IEA does not publish a single
+  blended cathode share for 2025, so the 2024 blended ~85% figure is
+  not carried forward. Anode (>90% China) is an IEA figure as reported
+  in the 2026 outlooks.
+- All figures are 2025 observed/estimated values, except the IEA 2030
   demand projection quoted above, which is labelled as a projection.
 
 ## License

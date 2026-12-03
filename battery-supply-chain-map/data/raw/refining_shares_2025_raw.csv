@@ -1,0 +1,15 @@
+metal,stage,country,iso3,share_pct,share_low,share_high,source,notes
+lithium,refining,China,CHN,74.0,74,75,IEA Global Critical Minerals Outlook 2026 (May 2026),"China 235 kt of 319 kt lithium chemicals (Annex, Lithium supply); IEA text: China's share rose from 70% in 2024 to 75% in 2025, so 74 is used with range 74-75"
+lithium,refining,Chile,CHL,16.3,16.3,16.3,IEA Global Critical Minerals Outlook 2026 (May 2026),Chile 52 kt of 319 kt lithium chemicals (Annex)
+lithium,refining,Argentina,ARG,5.0,5.0,5.0,IEA Global Critical Minerals Outlook 2026 (May 2026),Argentina 16 kt of 319 kt lithium chemicals (Annex)
+lithium,refining,Rest of world,XXX,4.7,4.7,4.7,IEA Global Critical Minerals Outlook 2026 (May 2026),"Residual: Australia 6 kt, Germany 3 kt, United States 1 kt, unlisted 5 kt (Annex); 100 minus listed shares"
+cobalt,refining,China,CHN,76.0,75,76,IEA Global Critical Minerals Outlook 2026 (May 2026),"China 180 kt of 238 kt refined cobalt (Annex, Cobalt supply); IEA text: more than 75% in 2025, so 76 is used with range 75-76"
+cobalt,refining,Finland,FIN,8.4,8.4,8.4,IEA Global Critical Minerals Outlook 2026 (May 2026),Finland 20 kt of 238 kt refined cobalt (Annex)
+cobalt,refining,Rest of world,XXX,15.6,15.6,15.6,IEA Global Critical Minerals Outlook 2026 (May 2026),"Residual: Japan 6 kt, Indonesia 6 kt, Canada 6 kt, Norway 3 kt, unlisted 17 kt (Annex); 100 minus listed shares"
+nickel,refining,Indonesia,IDN,45.1,45,46,IEA Global Critical Minerals Outlook 2026 (May 2026),"Indonesia 1,681 kt of 3,729 kt refined nickel (Annex, Nickel supply); IEA text: just under half of refined output"
+nickel,refining,China,CHN,31.1,31.1,31.1,IEA Global Critical Minerals Outlook 2026 (May 2026),"China 1,160 kt of 3,729 kt refined nickel (Annex)"
+nickel,refining,Canada,CAN,3.4,3.4,3.4,IEA Global Critical Minerals Outlook 2026 (May 2026),"Canada 125 kt of 3,729 kt refined nickel (Annex)"
+nickel,refining,Rest of world,XXX,20.4,20.4,20.4,IEA Global Critical Minerals Outlook 2026 (May 2026),"Residual: Russia 123 kt, Japan 108 kt, Norway 100 kt, Brazil 64 kt, unlisted 367 kt (Annex); 100 minus listed shares"
+graphite,refining,China,CHN,94.4,94,95,IEA Global Critical Minerals Outlook 2026 (May 2026),"China 2,139 kt of 2,266 kt refined battery-grade graphite supply (Annex, Graphite supply); IEA text: 94% in 2025, falling to 91% by 2035"
+graphite,refining,Japan,JPN,3.0,3.0,3.0,IEA Global Critical Minerals Outlook 2026 (May 2026),"Japan 68 kt of 2,266 kt refined battery-grade graphite supply (Annex)"
+graphite,refining,Rest of world,XXX,2.6,2.6,2.6,IEA Global Critical Minerals Outlook 2026 (May 2026),"Residual: Indonesia 32 kt, United States 13 kt, Korea 5 kt, Germany 5 kt, unlisted 3 kt (Annex); 100 minus listed shares"

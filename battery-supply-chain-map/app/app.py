@@ -1,9 +1,9 @@
-"""Interactive map of the global battery supply chain (2024 data).
+"""Interactive map of the global battery supply chain (2025 data).
 
 Run with:  streamlit run app/app.py
 
-Data: USGS Mineral Commodity Summaries 2025 (mining) and IEA Global
-Critical Minerals Outlook 2025 / Global EV Outlook 2025 (refining,
+Data: USGS Mineral Commodity Summaries 2026 (mining) and IEA Global
+Critical Minerals Outlook 2026 / Global EV Outlook 2026 (refining,
 cells, demand). See data/SOURCES.md.
 
 Map points are approximate country centroids for visualisation only —
@@ -34,10 +34,10 @@ STAGE_COLOURS = {
 def load_data():
     """Load the cleaned tables built by src/build_data.py."""
     return {
-        "mining": pd.read_csv(DATA / "mining_production_2024.csv"),
-        "refining": pd.read_csv(DATA / "refining_shares_2024.csv"),
-        "downstream": pd.read_csv(DATA / "downstream_shares_2024.csv"),
-        "conc": pd.read_csv(DATA / "concentration_2024.csv"),
+        "mining": pd.read_csv(DATA / "mining_production_2025.csv"),
+        "refining": pd.read_csv(DATA / "refining_shares_2025.csv"),
+        "downstream": pd.read_csv(DATA / "downstream_shares_2025.csv"),
+        "conc": pd.read_csv(DATA / "concentration_2025.csv"),
         "nodes": pd.read_csv(DATA / "supply_chain_nodes.csv"),
         "flows": pd.read_csv(DATA / "supply_chain_flows.csv"),
     }
@@ -113,9 +113,10 @@ def main():
     st.write(
         "Where does geographic concentration create the biggest supply risk "
         "— at the mine, at the refinery, or at the cell plant? "
-        "All figures are for **2024** (USGS Mineral Commodity Summaries "
-        "2025; IEA Global Critical Minerals Outlook 2025 and Global EV "
-        "Outlook 2025)."
+        "All figures are for **2025** (USGS Mineral Commodity Summaries "
+        "2026; IEA Global Critical Minerals Outlook 2026 and Global EV "
+        "Outlook 2026). The 2024 vintage files are retained in `data/` "
+        "for comparison."
     )
 
     data = load_data()
@@ -144,12 +145,12 @@ def main():
     st.subheader("Share by country")
     if stage == "mining":
         sub = mining[mining["metal"] == metal]
-        fig = choropleth(sub, f"{metal} mine production share by country, 2024")
+        fig = choropleth(sub, f"{metal} mine production share by country, 2025")
     else:
         sub = refining[refining["metal"] == metal]
         fig = choropleth(
-            sub, f"{metal} refining share by country, 2024 "
-                 "(IEA top-country estimates; Rest of world not mapped)")
+            sub, f"{metal} refining share by country, 2025 "
+                 "(IEA Annex breakdown; Rest of world not mapped)")
     st.plotly_chart(fig, width="stretch")
 
     # --- Marker map ---------------------------------------------------------
@@ -174,8 +175,9 @@ def main():
     )
     st.caption("HHI bands (US DOJ): <1500 unconcentrated, 1500–2500 "
                "moderately concentrated, >2500 highly concentrated. "
-               "Refining HHI is a range because the IEA publishes "
-               "top-country shares, not a full breakdown.")
+               "Refining HHI is a range because the residual is treated "
+               "two ways (excluded vs as one block); the GCMO 2026 Annex "
+               "country breakdown narrows the range versus the 2024 vintage.")
 
 
 if __name__ == "__main__":
