@@ -50,7 +50,15 @@ browser fetch read all four MCS 2026 chapter PDFs directly, while
    share-sum case, refining breakdown availability).
 3. Update the node/flow notes in `data/raw/supply_chain_nodes_raw.csv`
    and `data/raw/supply_chain_flows_raw.csv` to the new year's
-   figures where they cite a number.
+   figures where they cite a number. Facility nodes keep their
+   documented coordinates unless a source publishes a correction;
+   trade volumes are re-pulled from the UN Comtrade preview API for
+   the new year and logged in `data/raw/comtrade_YYYY_queries.csv`
+   (reporter of record first, mirror where the exporter does not
+   report reliably; `src/build_data.py` recomputes each documented
+   flow from the audit table). Never guess a coordinate or a volume:
+   a node or flow that cannot be documented stays country-level /
+   qualitative, with the reason recorded per row.
 4. Run the build and check the warnings — a share sum outside
    99–101% is expected for USGS rounding, but read the warning: a
    bigger gap means a transcription error.

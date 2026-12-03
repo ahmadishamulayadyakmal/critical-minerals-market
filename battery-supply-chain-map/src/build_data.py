@@ -30,9 +30,19 @@ Known data-quality notes (also in the README)
   country breakdown. HHI is therefore reported as a range: the lower
   bound excludes the "Rest of world" residual, the upper bound treats
   it as a single block. The truth lies between the two.
-* "Other countries" in the USGS mining tables is kept as one block in
-  the HHI. That slightly overstates the HHI; the effect is under 70
-  HHI points for every metal here.
+* Map nodes are either documented facility locations
+  (``location_type = facility``, with a named facility and a published
+  source for the coordinates) or country/region centroids
+  (``documentation_status = country_level``) where no facility
+  location could be documented. A facility node must name its source;
+  a country-level node must say so explicitly.
+* Bilateral trade volumes in the flows table come from UN Comtrade
+  (``data/raw/comtrade_2025_queries.csv`` is the audit trail of every
+  query). A flow marked ``documented`` must have a positive tonnage
+  and value for 2025, an HS code, and a named reporter; the tonnage
+  must match the audit table. Domestic flows carry no trade volume
+  by definition; qualitative flows carry none because no volume
+  could be documented — the reason is recorded per flow.
 
 Usage:  python src/build_data.py [--check-only]
 """
@@ -132,14 +142,33 @@ def build_downstream() -> pd.DataFrame:
 
 
 def build_nodes_flows() -> tuple[pd.DataFrame, pd.DataFrame]:
-    """Copy node/flow tables through with a coordinate sanity check."""
+    """Copy node/flow tables through with coordinate and volume checks."""
     nodes = pd.read_csv(RAW / "supply_chain_nodes_raw.csv")
     flows = pd.read_csv(RAW / "supply_chain_flows_raw.csv")
     assert nodes["latitude"].between(-90, 90).all(), "latitude out of range"
     assert nodes["longitude"].between(-180, 180).all(), "longitude out of range"
     assert nodes["location_type"].isin(
-        ["country_centroid", "region_centroid"]).all()
+        ["facility", "country_centroid", "region_centroid"]).all(), (
+        f"unexpected location_type: "
+        f"{sorted(nodes['location_type'].unique())}")
     assert nodes["node_id"].is_unique, "duplicate node_id"
+    # Documentation status must agree with the location type, and every
+    # facility node must name the facility and the source of its
+    # coordinates. No coordinates are used without a published source.
+    assert nodes["documentation_status"].isin(
+        ["documented", "country_level"]).all()
+    for node in nodes.itertuples():
+        if node.location_type == "facility":
+            assert node.documentation_status == "documented", (
+                f"{node.node_id}: facility node must be documented")
+            assert isinstance(node.facility, str) and node.facility.strip(), (
+                f"{node.node_id}: facility node must name the facility")
+            assert isinstance(node.location_source, str) \
+                and node.location_source.strip(), (
+                f"{node.node_id}: facility node must cite its source")
+        else:
+            assert node.documentation_status == "country_level", (
+                f"{node.node_id}: centroid node must be country_level")
     assert flows["flow_id"].is_unique, "duplicate flow_id"
     # Every flow endpoint country must appear as a node country (or be a
     # named region aggregate present in the nodes table).
@@ -152,8 +181,73 @@ def build_nodes_flows() -> tuple[pd.DataFrame, pd.DataFrame]:
                     f"flow endpoint {part!r} ({col}) has no node; "
                     "add a node or fix the flow"
                 )
+    # Trade volumes: a documented flow must have a positive 2025 tonnage
+    # and value, an HS code and a named reporter; domestic and qualitative
+    # flows must carry no volume at all (and must say why in trade_notes).
+    assert flows["volume_status"].isin(
+        ["documented", "domestic", "qualitative"]).all()
+    for flow in flows.itertuples():
+        if flow.volume_status == "documented":
+            assert pd.notna(flow.trade_volume_t) \
+                and float(flow.trade_volume_t) > 0, (
+                f"{flow.flow_id}: documented flow needs a tonnage")
+            assert pd.notna(flow.trade_value_usd) \
+                and float(flow.trade_value_usd) > 0, (
+                f"{flow.flow_id}: documented flow needs a value")
+            assert int(flow.trade_year) == 2025, (
+                f"{flow.flow_id}: trade year must be 2025")
+            assert pd.notna(flow.trade_hs_code) \
+                and str(flow.trade_hs_code).strip(), (
+                f"{flow.flow_id}: documented flow needs an HS code")
+            assert pd.notna(flow.trade_reporter) \
+                and str(flow.trade_reporter).strip(), (
+                f"{flow.flow_id}: documented flow needs a reporter")
+        else:
+            assert pd.isna(flow.trade_volume_t), (
+                f"{flow.flow_id}: {flow.volume_status} flow must not "
+                "carry a tonnage")
+            assert pd.isna(flow.trade_value_usd), (
+                f"{flow.flow_id}: {flow.volume_status} flow must not "
+                "carry a value")
+        assert isinstance(flow.trade_notes, str) and flow.trade_notes.strip(), (
+            f"{flow.flow_id}: every flow needs a trade note")
+    _check_volumes_against_comtrade(flows)
+    # Keep integer columns integer in the cleaned files (pandas reads
+    # them as float because the domestic/qualitative rows are empty).
+    for col in ("trade_volume_t", "trade_value_usd", "trade_year",
+                "trade_hs_code"):
+        flows[col] = flows[col].astype("Int64")
     nodes["year"] = 2025
     return nodes, flows
+
+
+def _check_volumes_against_comtrade(flows: pd.DataFrame) -> None:
+    """Recompute each documented flow volume from the Comtrade audit table.
+
+    The audit table (``data/raw/comtrade_2025_queries.csv``) records every
+    Comtrade query with its net weight in kg. Each documented flow must
+    equal the sum of the queries it cites, converted to tonnes.
+    """
+    audit = pd.read_csv(RAW / "comtrade_2025_queries.csv")
+    expected = {
+        # flow_id: (query_ids whose net weights sum to the flow volume)
+        "F01": ["Q01"],
+        "F07": ["Q14"],
+        "F10": ["Q12", "Q13"],
+        "F11": ["Q15", "Q16"],
+    }
+    for flow in flows[flows["volume_status"] == "documented"].itertuples():
+        assert flow.flow_id in expected, (
+            f"{flow.flow_id}: documented flow has no Comtrade audit entry")
+        total_t = audit[audit["query_id"].isin(expected[flow.flow_id])][
+            "net_weight_kg"].sum() / 1000
+        assert abs(total_t - float(flow.trade_volume_t)) < 1.0, (
+            f"{flow.flow_id}: flow volume {flow.trade_volume_t} t does not "
+            f"match Comtrade audit table ({total_t:,.0f} t)")
+        total_usd = audit[audit["query_id"].isin(expected[flow.flow_id])][
+            "value_usd"].sum()
+        assert abs(total_usd - float(flow.trade_value_usd)) < 1.0, (
+            f"{flow.flow_id}: flow value does not match Comtrade audit table")
 
 
 def concentration(mining: pd.DataFrame,
@@ -221,6 +315,14 @@ def main() -> int:
     print(f"refining rows: {len(refining)}")
     print(f"downstream rows: {len(downstream)}")
     print(f"nodes: {len(nodes)}, flows: {len(flows)}")
+    n_doc = int((nodes["documentation_status"] == "documented").sum())
+    print(f"documented facility nodes: {n_doc} of {len(nodes)} "
+          f"({len(nodes) - n_doc} remain country/region level)")
+    n_vol = int((flows["volume_status"] == "documented").sum())
+    print(f"flows with Comtrade volumes: {n_vol} of {len(flows)} "
+          f"({int((flows['volume_status'] == 'domestic').sum())} domestic, "
+          f"{int((flows['volume_status'] == 'qualitative').sum())} "
+          f"qualitative)")
     for warning in warnings:
         print(f"WARNING: {warning}")
     print()

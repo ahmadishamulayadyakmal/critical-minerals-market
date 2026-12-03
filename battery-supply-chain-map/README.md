@@ -67,6 +67,27 @@ scenarios. Cathode tells the same story by chemistry: China produced
 98% of LFP cathode materials and two-thirds of nickel-based cathode
 material in 2025. Source: IEA Global EV Outlook 2026.
 
+**6. The physical flows match the concentration story — where they can
+be measured.** Australia shipped 3,955,745 t of spodumene concentrate
+to China in 2025 ($2.79bn); Indonesia shipped 188,584 t of nickel
+matte to China ($1.80bn); China exported 1,596,998 t of lithium-ion
+batteries to the US and Germany ($25.28bn). African graphite is the
+small flow: China imported only 5,132 t from Mozambique and Madagascar
+combined in 2025, after the Balama mine suspension. Source: UN
+Comtrade 2025 (HS 253090 / 750110 / 850760 / 250410); every query is
+logged in `data/raw/comtrade_2025_queries.csv`. The cobalt flow — the
+chain's biggest single-country dependency — has no documented bilateral
+volume: the DRC→China hydroxide split is not identifiable in the
+openly accessible Comtrade preview.
+
+**7. The map now shows real places, not just countries.** 14 of 24
+nodes sit on documented facility locations — Greenbushes, Salar de
+Atacama, Bikita, Olaroz, Tenke Fungurume, Weda Bay, Rio Tuba, Talnakh,
+Molo, Balama, IMIP Morowali, Giga Nevada and Giga Shanghai — each with
+a published source in `data/SOURCES.md`. The other 10 stay at
+country/region level, mostly because Chinese refining and cell plants
+have documented street addresses but no published coordinates.
+
 **The short version:** the chain is mined in a few countries, refined
 mostly in one, and built into cells mostly in the same one. The risk is
 not geology — reserves are spread out — it is midstream processing and
@@ -77,7 +98,7 @@ cell manufacturing.
 | Path | Contents |
 | --- | --- |
 | `data/` | Cleaned CSVs: mining production, refining shares, downstream shares, supply-chain nodes and flows, concentration metrics — `*_2025.csv` is the current vintage; `*_2024.csv` files are retained for comparison |
-| `data/raw/` | Hand-transcribed source tables, exactly as published, with source per row (`*_2025_raw.csv` current; `*_2024_raw.csv` retained) |
+| `data/raw/` | Hand-transcribed source tables, exactly as published, with source per row (`*_2025_raw.csv` current; `*_2024_raw.csv` retained); `comtrade_2025_queries.csv` is the audit trail of every UN Comtrade query behind the flow volumes |
 | `data/SOURCES.md` | Exact source, URL, and access date for every file; revision log |
 | `src/build_data.py` | Validates the transcriptions, recomputes all shares, computes HHI, writes `data/` |
 | `notebooks/01_supply_chain_mapping.ipynb` | Executed analysis: cleaning, concentration, charts |
@@ -91,9 +112,9 @@ cell manufacturing.
 # 1. Rebuild the cleaned tables from the raw transcriptions (validates everything)
 python src/build_data.py
 
-# 2. Re-run the notebook
+# 2. Re-run the notebook (halts on any cell error)
 jupyter nbconvert --to notebook --execute notebooks/01_supply_chain_mapping.ipynb \
-    --output 01_supply_chain_mapping.ipynb --allow-errors=False
+    --output 01_supply_chain_mapping.ipynb
 
 # 3. Launch the interactive map
 pip install -r app/requirements.txt
@@ -106,12 +127,17 @@ Requires Python 3.10+ and the packages in `requirements.txt`
 ## How the map works
 
 - **Choropleth:** country share of mine production or refining, by metal.
-- **Points:** one marker per country-stage, coloured by stage. Markers sit
-  on approximate country centroids — they show *which country*, not
-  *where the plant is*.
+- **Points:** one marker per country-stage, coloured by stage. 14 of
+  24 markers sit on documented facility locations (larger markers —
+  mines, refineries, gigafactories, each with a published source in
+  `data/SOURCES.md`); the other 10 are approximate country/region
+  centroids, labelled as such in the marker popup.
 - **Flow view:** a Sankey diagram of the chain (mining → refining →
-  cell manufacturing → EV assembly) per metal, built from the qualitative
-  flows in `data/supply_chain_flows.csv`.
+  cell manufacturing → EV assembly) per metal. Link weights are equal
+  (direction only) — the four flows with UN Comtrade 2025 volumes
+  (lithium ore Australia→China, nickel matte Indonesia→China, graphite
+  Mozambique/Madagascar→China, batteries China→US/Germany) show their
+  tonnages as labels; the rest are qualitative or domestic.
 - **Concentration table:** top-1 share, top-3 share, and HHI per metal
   and stage.
 
@@ -121,11 +147,20 @@ Requires Python 3.10+ and the packages in `requirements.txt`
   data year 2025 (estimates). See `data/SOURCES.md` for the chapter PDFs.
 - **Refining and downstream:** IEA Global Critical Minerals Outlook 2026
   and IEA Global EV Outlook 2026 (both May 2026), data year 2025.
-- **No plant-level coordinates.** Map points are approximate country
-  centroids (integer degrees), labelled `country_centroid` in
-  `data/supply_chain_nodes.csv`. They are not mine, refinery, or factory
-  locations.
-- **No bilateral trade volumes.** Flows are qualitative (direction only).
+- **Map points are documented where possible, centroids otherwise.**
+  14 of 24 nodes are documented facility locations with a published
+  source per node (`documentation_status = documented` in
+  `data/supply_chain_nodes.csv`); the other 10 are country/region
+  centroids (`country_level`), mostly Chinese refining and cell plants
+  whose street addresses are documented but whose coordinates are not
+  published. No coordinate was guessed.
+- **Trade volumes cover 4 of 12 flows** (UN Comtrade 2025, gross
+  weights; reporter of record used throughout — see
+  `data/SOURCES.md` for the discrepancies between the two sides'
+  records). Four flows are domestic (no cross-border trade exists) and
+  four remain qualitative, including the DRC→China cobalt flow, whose
+  bilateral volume is not identifiable in the openly accessible
+  Comtrade preview.
 - **Refining shares are IEA estimates, not a census.** The GCMO 2026
   Annex publishes a country breakdown for the top refiners, so refining
   HHI is still reported as a range (residual excluded vs residual as one

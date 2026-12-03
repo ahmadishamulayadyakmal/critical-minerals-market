@@ -4,10 +4,12 @@ Run with:  streamlit run app/app.py
 
 Data: USGS Mineral Commodity Summaries 2026 (mining) and IEA Global
 Critical Minerals Outlook 2026 / Global EV Outlook 2026 (refining,
-cells, demand). See data/SOURCES.md.
+cells, demand); UN Comtrade 2025 (bilateral trade volumes). See
+data/SOURCES.md.
 
-Map points are approximate country centroids for visualisation only —
-they are not mine, refinery, or factory locations.
+Map points: 14 of 24 nodes sit on documented facility locations
+(mines, refineries, gigafactories) with a published source per node;
+the other 10 are country/region centroids, labelled as such.
 """
 
 from pathlib import Path
@@ -56,19 +58,29 @@ def choropleth(df, title):
 
 
 def folium_map(nodes):
-    """Marker map on approximate country centroids."""
+    """Marker map: documented facility locations where available,
+    country/region centroids otherwise (labelled per node)."""
     m = folium.Map(location=[20, 10], zoom_start=2, tiles="CartoDB positron")
     for node in nodes.itertuples():
         colour = STAGE_COLOURS.get(str(node.stage).split(";")[0].strip(), "gray")
+        if node.documentation_status == "documented":
+            loc_line = (f"Documented facility: {node.facility}<br>"
+                        f"Source: see data/SOURCES.md")
+            radius = 9
+        else:
+            loc_line = ("Country/region-level point — NOT a plant or mine "
+                        "location (no facility coordinates documented).")
+            radius = 6
         popup = (
             f"<b>{node.node_name}</b><br>"
             f"Stage: {node.stage}<br>"
             f"Metals: {node.metals}<br>"
+            f"{loc_line}<br>"
             f"{node.notes}"
         )
         folium.CircleMarker(
             location=[node.latitude, node.longitude],
-            radius=8, color=colour, fill=True, fill_color=colour,
+            radius=radius, color=colour, fill=True, fill_color=colour,
             fill_opacity=0.7, popup=folium.Popup(popup, max_width=320),
             tooltip=node.node_name,
         ).add_to(m)
@@ -76,7 +88,8 @@ def folium_map(nodes):
 
 
 def sankey(metal, flows):
-    """Qualitative flow diagram (equal weights — direction only, no volumes)."""
+    """Flow diagram: equal weights (direction only) with documented
+    2025 trade volumes shown as link labels where available."""
     stages = [("mining", "Mining"), ("refining", "Refining"),
               ("cell_manufacturing", "Cell manufacturing"),
               ("ev_assembly", "EV assembly")]
@@ -93,14 +106,19 @@ def sankey(metal, flows):
             sources.append(index[(metal, flow.from_stage)])
             targets.append(index[(metal, flow.to_stage)])
         values.append(1)
-        link_labels.append(f"{flow.from_country} → {flow.to_country}")
+        label = f"{flow.from_country} → {flow.to_country}"
+        if flow.volume_status == "documented":
+            label += (f" — {flow.trade_volume_t:,.0f} t "
+                      f"(UN Comtrade 2025, HS {int(flow.trade_hs_code)})")
+        link_labels.append(label)
     fig = go.Figure(go.Sankey(
         node={"label": labels, "pad": 12, "thickness": 14},
         link={"source": sources, "target": targets, "value": values,
               "label": link_labels},
     ))
     fig.update_layout(
-        title=f"{metal} supply chain — qualitative flow (equal weights, direction only)",
+        title=f"{metal} supply chain — direction only (equal weights); "
+              "volumes labelled where documented (UN Comtrade 2025)",
         height=380,
     )
     return fig
@@ -115,7 +133,8 @@ def main():
         "— at the mine, at the refinery, or at the cell plant? "
         "All figures are for **2025** (USGS Mineral Commodity Summaries "
         "2026; IEA Global Critical Minerals Outlook 2026 and Global EV "
-        "Outlook 2026). The 2024 vintage files are retained in `data/` "
+        "Outlook 2026; bilateral trade volumes from UN Comtrade 2025). "
+        "The 2024 vintage files are retained in `data/` "
         "for comparison."
     )
 
@@ -127,9 +146,10 @@ def main():
         "Metal", ["lithium", "cobalt", "nickel", "graphite"])
     stage = st.sidebar.radio("Stage", ["mining", "refining"])
     st.sidebar.markdown(
-        "**About the map points:** markers sit on approximate country "
-        "centroids. They show *which country* holds a stage of the chain, "
-        "not where a plant is. See `data/SOURCES.md`."
+        "**About the map points:** 14 of 24 markers sit on documented "
+        "facility locations (mines, refineries, gigafactories — larger "
+        "markers); the rest are country/region centroids and are labelled "
+        "as such in the marker popup. See `data/SOURCES.md`."
     )
 
     # --- Concentration headline -------------------------------------------
@@ -156,15 +176,22 @@ def main():
     # --- Marker map ---------------------------------------------------------
     st.subheader("Supply-chain nodes")
     metal_nodes = nodes[nodes["metals"].str.contains(metal, na=False)]
-    st.write(f"{len(metal_nodes)} nodes for {metal} (country centroids).")
+    n_doc = int((metal_nodes["documentation_status"] == "documented").sum())
+    st.write(f"{len(metal_nodes)} nodes for {metal} ({n_doc} documented "
+             f"facility locations, {len(metal_nodes) - n_doc} "
+             "country/region level).")
     components.html(folium_map(metal_nodes).get_root().render(),
                     height=480, scrolling=False)
 
     # --- Flow view ------------------------------------------------------------
     st.subheader("Flow view")
     st.plotly_chart(sankey(metal, flows), width="stretch")
-    st.caption("Flows are qualitative — the sources do not publish bilateral "
-               "tonnages at this level, so every link has equal weight.")
+    st.caption("Link weights are equal (direction only) — documented "
+               "volumes are gross weights in different units (ore vs "
+               "matte vs finished batteries), so they are labelled, not "
+               "scaled. 4 of 12 flows have UN Comtrade 2025 volumes; 4 "
+               "are domestic and 4 remain qualitative — see "
+               "`data/supply_chain_flows.csv`.")
 
     # --- Concentration table --------------------------------------------------
     st.subheader("Concentration by metal and stage")
