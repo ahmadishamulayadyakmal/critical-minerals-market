@@ -117,7 +117,7 @@ lower bound — the IEA publishes top-country shares only. Manganese now
 has a published refining share (IEA GCMO 2026), so it uses the full
 weights like the other metals; in the 2024 vintage its score was
 reweighted 0.70 mining + 0.30 reserves and flagged in
-`data/risk_index_2024.csv`.
+`data/risk_index_2024.csv`. The 59.5% Indonesia nickel share in that file is as first published (MCS 2025); the revised figure is in `../data/README.md`.
 
 | Metal | Mining HHI | Refining HHI (lower bound) | Reserve HHI | Risk score | Band |
 |---|---|---|---|---|---|

@@ -1,5 +1,5 @@
 metal,year,mining_hhi,mining_top1_country,mining_top1_share_pct,mining_top3_share_pct,refining_hhi_lower_bound,refining_top1_country,refining_top1_share_pct,reserve_hhi,reserve_top1_country,reserve_top1_share_pct,risk_score_0_100,risk_band,refining_note
-lithium,2024,2215,Australia,36.7,74.2,4900,China,70.0,1927,Chile,31.0,31.0,Moderate,lower bound (only top-country shares published by IEA)
+lithium,2024,2215,Australia,36.7,74.2,4900,China,70.0,1927,Chile,31.0,31.0,Moderate,lower bound (only top-country shares published by IEA); Indonesia nickel 59.5% as first published (MCS 2025)
 cobalt,2024,5872,Congo (Kinshasa),75.9,88.5,5625,China,75.0,3338,Congo (Kinshasa),54.5,52.8,High,lower bound (only top-country shares published by IEA)
 nickel,2024,3772,Indonesia,59.5,76.5,3250,Indonesia,45.0,2430,Indonesia,42.3,33.2,Moderate,lower bound (only top-country shares published by IEA)
 graphite,2024,6381,China,79.4,89.6,8100,China,90.0,1686,China,27.9,60.4,Critical,lower bound (only top-country shares published by IEA)
