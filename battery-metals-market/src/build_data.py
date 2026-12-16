@@ -63,7 +63,15 @@ Risk index (transparent, documented in README.md and data/SOURCES.md):
 Run: python -m src.build_data  (from the repo root)
 """
 
+import sys
+from pathlib import Path
+
 import pandas as pd
+
+# Mine production, refining shares and annual prices live in the repository-level
+# canonical tables (<repo>/data); this chapter keeps reserves and the risk index.
+sys.path.insert(0, str(Path(__file__).resolve().parents[2] / "data"))
+import canonical  # noqa: E402
 
 RAW = "data/raw"
 OUT = "data"
@@ -87,10 +95,10 @@ def band(score):
 
 
 def main():
-    prod = pd.read_csv(f"{RAW}/mine_production_2025_raw.csv")
+    prod = canonical.mine_production(2025)
     res = pd.read_csv(f"{RAW}/reserves_2025_raw.csv")
-    prices = pd.read_csv(f"{RAW}/annual_prices_raw.csv")
-    refining = pd.read_csv(f"{RAW}/refining_shares_2025_raw.csv")
+    prices = canonical.annual_prices()[["metal", "series", "year", "price", "unit", "source", "notes"]]
+    refining = canonical.refining_shares(2025)
 
     # Column-shape checks: an unquoted comma in a notes/source field
     # silently shifts every column, so fail loudly instead.
@@ -237,14 +245,9 @@ def main():
 
     risk = pd.DataFrame(rows)
 
-    prod.to_csv(f"{OUT}/mine_production_2025.csv", index=False)
     res.to_csv(f"{OUT}/reserves_2025.csv", index=False)
-    prices.to_csv(f"{OUT}/annual_prices.csv", index=False)
-    refining.to_csv(f"{OUT}/refining_shares_2025.csv", index=False)
     risk.to_csv(f"{OUT}/risk_index_2025.csv", index=False)
-    print("wrote data/mine_production_2025.csv, data/reserves_2025.csv, "
-          "data/annual_prices.csv, data/refining_shares_2025.csv, "
-          "data/risk_index_2025.csv")
+    print("wrote data/reserves_2025.csv, data/risk_index_2025.csv")
 
 
 if __name__ == "__main__":

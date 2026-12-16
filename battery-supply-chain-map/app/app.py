@@ -12,6 +12,7 @@ Map points: 14 of 24 nodes sit on documented facility locations
 the other 10 are country/region centroids, labelled as such.
 """
 
+import sys
 from pathlib import Path
 
 import folium
@@ -23,6 +24,8 @@ import streamlit.components.v1 as components
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT.parent / "data"))  # repository-level canonical tables
+import canonical  # noqa: E402
 
 STAGE_COLOURS = {
     "mining": "green",
@@ -36,8 +39,8 @@ STAGE_COLOURS = {
 def load_data():
     """Load the cleaned tables built by src/build_data.py."""
     return {
-        "mining": pd.read_csv(DATA / "mining_production_2025.csv"),
-        "refining": pd.read_csv(DATA / "refining_shares_2025.csv"),
+        "mining": canonical.mining_with_year(2025),
+        "refining": canonical.refining_with_year(2025),
         "downstream": pd.read_csv(DATA / "downstream_shares_2025.csv"),
         "conc": pd.read_csv(DATA / "concentration_2025.csv"),
         "nodes": pd.read_csv(DATA / "supply_chain_nodes.csv"),

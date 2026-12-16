@@ -14,7 +14,7 @@ What it checks (all read-only, light CPU, no GPU):
 - IEA Global Critical Minerals Outlook / Global EV Outlook: whether a
   newer edition than the current one is listed on the IEA report pages.
 - IMF PCPS: whether a month newer than the last row of
-  data/prices_monthly.csv has been published (SDMX API, same call as
+  the repository-level data/prices_monthly.csv has been published (SDMX API, same call as
   src/download_data.py).
 
 Run monthly (see docs/REFRESH.md):
@@ -108,7 +108,10 @@ def check_iea(slug, current_year, label):
 
 def check_imf():
     """Check whether the IMF PCPS has a month newer than our last row."""
-    monthly = pd.read_csv(DATA / "prices_monthly.csv", parse_dates=["date"])
+    sys.path.insert(0, str(ROOT.parent / "data"))
+    import canonical
+
+    monthly = canonical.prices_monthly()
     last = monthly["date"].max()
     try:
         sys.path.insert(0, str(ROOT / "src"))

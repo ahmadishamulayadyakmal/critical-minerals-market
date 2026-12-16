@@ -56,6 +56,10 @@ from pathlib import Path
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+# Mining and refining tables come from the repository-level canonical tables.
+sys.path.insert(0, str(ROOT.parent / "data"))
+import canonical  # noqa: E402
+
 RAW = ROOT / "data" / "raw"
 OUT = ROOT / "data"
 
@@ -73,7 +77,7 @@ def hhi_band(hhi: float) -> str:
 def build_mining() -> tuple[pd.DataFrame, list[str]]:
     """Clean the USGS mining table and recompute shares."""
     warnings: list[str] = []
-    raw = pd.read_csv(RAW / "mining_production_2025_raw.csv")
+    raw = canonical.mine_production(2025)
     assert list(raw.columns)[:6] == [
         "metal",
         "country",
@@ -113,7 +117,7 @@ def build_mining() -> tuple[pd.DataFrame, list[str]]:
 
 def build_refining() -> pd.DataFrame:
     """Validate the IEA refining shares (shares must sum to 100 per metal)."""
-    raw = pd.read_csv(RAW / "refining_shares_2025_raw.csv")
+    raw = canonical.refining_shares(2025)
     for metal, group in raw.groupby("metal"):
         total = group["share_pct"].sum()
         assert abs(total - 100) < 0.01, f"{metal} refining shares sum to {total}"
@@ -332,14 +336,10 @@ def main() -> int:
         print("\ncheck-only: cleaned files not written")
         return 0
 
-    mining.to_csv(OUT / "mining_production_2025.csv", index=False)
-    refining.to_csv(OUT / "refining_shares_2025.csv", index=False)
     downstream.to_csv(OUT / "downstream_shares_2025.csv", index=False)
     nodes.to_csv(OUT / "supply_chain_nodes.csv", index=False)
     flows.to_csv(OUT / "supply_chain_flows.csv", index=False)
     conc.to_csv(OUT / "concentration_2025.csv", index=False)
-    print("\nwrote data/mining_production_2025.csv")
-    print("wrote data/refining_shares_2025.csv")
     print("wrote data/downstream_shares_2025.csv")
     print("wrote data/supply_chain_nodes.csv")
     print("wrote data/supply_chain_flows.csv")

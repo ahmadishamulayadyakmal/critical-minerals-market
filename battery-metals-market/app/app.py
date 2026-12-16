@@ -6,6 +6,7 @@ See data/SOURCES.md. Lithium: IMF PLITH is lithium METAL 99%, not
 lithium carbonate — labelled as such everywhere in this app.
 """
 
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -13,6 +14,8 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT.parent / "data"))  # repository-level canonical tables
+import canonical  # noqa: E402
 
 st.set_page_config(page_title="Battery Metals Market Monitor", layout="wide")
 st.title("Battery Metals Market Monitor")
@@ -24,12 +27,13 @@ st.markdown(
     "Full citations in `data/SOURCES.md`."
 )
 
-prod = pd.read_csv(DATA / "mine_production_2025.csv")
+prod = canonical.mine_production(2025)
+prod["share_pct"] = prod["mine_production_t"] / prod["world_total_t"] * 100
 res = pd.read_csv(DATA / "reserves_2025.csv")
 risk = pd.read_csv(DATA / "risk_index_2025.csv")
-monthly = pd.read_csv(DATA / "prices_monthly.csv", parse_dates=["date"])
-annual = pd.read_csv(DATA / "annual_prices.csv")
-refining = pd.read_csv(DATA / "refining_shares_2025.csv")
+monthly = canonical.prices_monthly()
+annual = canonical.annual_prices()
+refining = canonical.refining_shares(2025)
 
 METALS = ["nickel", "lithium", "cobalt", "graphite", "manganese"]
 metal = st.sidebar.selectbox("Metal", METALS, format_func=lambda m: m.capitalize())

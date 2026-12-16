@@ -25,7 +25,7 @@ graphite come from USGS MCS 2026 instead (see
 data/raw/annual_prices_raw.csv); manganese's annual price is in USD
 per metric ton unit, first published in MCS 2026.
 
-Output: data/prices_monthly.csv, monthly, window 2015-01 to 2026-10.
+Output: ../data/inputs/bmm__prices_monthly.csv (input of ../data/build_canonical.py), monthly, window 2015-01 to 2026-10.
 Run: python -m src.download_data  (from the repo root)
 """
 
@@ -92,7 +92,7 @@ def main():
         )
 
     out = pd.concat(frames, ignore_index=True).sort_values(["commodity", "date"])
-    out.to_csv("data/prices_monthly.csv", index=False)
+    out.to_csv("../data/inputs/bmm__prices_monthly.csv", index=False)
     print(f"prices_monthly.csv n={len(out)}")
 
 

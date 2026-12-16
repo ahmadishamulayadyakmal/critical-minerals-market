@@ -43,12 +43,12 @@ Zimbabwe and China.
 |---|---|---|
 | Manganese sulphate | China | **~95%** |
 | Natural graphite (battery-grade) | China | **~94%** |
-| Cobalt | China | **~75%** |
-| Lithium chemicals | China | **~75%** |
-| Nickel | Indonesia | **~46%** (China ~32%) |
+| Cobalt | China | **~76%** |
+| Lithium chemicals | China | **~74%** |
+| Nickel | Indonesia | **~45%** (China ~31%) |
 
 Source: IEA Global Critical Minerals Outlook 2026. Nickel is the
-exception: Indonesia's share of refined nickel rose to ~46% in 2025
+exception: Indonesia's share of refined nickel rose to ~45% in 2025
 after the 2020 ore export ban. The IEA reports the average top-refiner
 share across strategic minerals reached 72% in 2025 (up from 70% in
 2023), and China is the leading refiner for 19 of 20 strategic minerals
@@ -119,16 +119,16 @@ reweighted 0.70 mining + 0.30 reserves and flagged in
 
 | Metal | Mining HHI | Refining HHI (lower bound) | Reserve HHI | Risk score | Band |
 |---|---|---|---|---|---|
-| Natural graphite | 6,114 | 8,836 | 1,833 | **62.1** | **Critical** |
-| Cobalt | 5,729 | 5,625 | 2,857 | **51.2** | **High** |
+| Natural graphite | 6,114 | 8,920 | 1,833 | **62.4** | **Critical** |
+| Cobalt | 5,729 | 5,847 | 2,857 | **52.0** | **High** |
 | Manganese | 2,322 | 9,025 | 2,474 | **47.0** | **High** |
-| Nickel | 4,614 | 3,140 | 2,538 | **36.8** | Moderate |
-| Lithium | 2,024 | 5,625 | 1,637 | **32.1** | Moderate |
+| Nickel | 4,614 | 3,013 | 2,538 | **36.4** | Moderate |
+| Lithium | 2,024 | 5,767 | 1,637 | **32.6** | Moderate |
 
 Graphite is the only Critical metal: China dominates mining, refining
 and (jointly with Brazil) reserves. Cobalt is High on every stage at
 once — DRC mines 74.2% and holds 50.0% of reserves, while China refines
-~75%. Manganese jumps from Low (22.9) in 2024 to High (47.0) in 2025 —
+~76%. Manganese jumps from Low (22.9) in 2024 to High (47.0) in 2025 —
 not because mining changed much, but because the IEA now publishes a
 manganese refining share and China holds ~95% of it.
 
@@ -146,10 +146,10 @@ This repo contains **two different lithium prices — do not mix them up**:
 
 - **Lithium metal, 99%** — IMF PCPS indicator `PLITH`, Shanghai Metals
   Market assessment, monthly, Jan 2015–Oct 2026
-  (`data/prices_monthly.csv`). Used for direction, volatility and
+  (`../data/prices_monthly.csv`). Used for direction, volatility and
   co-movement only.
 - **Lithium carbonate, battery-grade** — US annual average, 2020–2025
-  (`data/annual_prices.csv`), price assessments by Benchmark Mineral
+  (`../data/annual_prices.csv`), price assessments by Benchmark Mineral
   Intelligence via USGS MCS 2026.
 
 Lithium metal is a further refining step beyond the chemicals and trades
@@ -166,9 +166,10 @@ China benchmark sits behind CEIC/SMM/Benchmark paywalls).
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
-# Reproduce the data (IMF prices are downloaded live; USGS/IEA tables
-# are transcribed in data/raw/ and validated by the build script)
-.venv/bin/python -m src.download_data
+# Reproduce the data (from this folder). Mine production, refining shares and
+# prices are read from the repository-level ../data; this folder builds reserves
+# and the risk index. IMF prices are downloaded by
+# ../commodity-price-forecasting/src/download_data.py
 .venv/bin/python -m src.build_data
 
 # Notebook (executed, 16 cells, 0 errors)
@@ -185,11 +186,11 @@ python -m venv .venv && .venv/bin/pip install -r requirements.txt
 
 ## Files
 
-- `data/mine_production_2025.csv` — 2025 mine production by country (59 rows)
+- `../data/mine_production.csv` — 2025 mine production by country (59 rows)
 - `data/reserves_2025.csv` — 2025 reserves by country (62 rows)
-- `data/prices_monthly.csv` — IMF monthly prices, Jan 2015–Oct 2026 (284 rows)
-- `data/annual_prices.csv` — USGS annual benchmark prices, 2020–2025 (29 rows)
-- `data/refining_shares_2025.csv` — IEA refining shares (11 rows)
+- `../data/prices_monthly.csv` — IMF monthly prices, Jan 2015–Oct 2026 (284 rows)
+- `../data/annual_prices.csv` — USGS annual benchmark prices, nickel 2015–2025, others 2020–2025 (34 rows)
+- `../data/refining_shares.csv` — IEA refining shares, 2024 and 2025 vintages (25 rows)
 - `data/risk_index_2025.csv` — HHI per stage + composite risk score
 - `data/raw/` — the transcribed USGS/IEA tables, one source per row
 - `data/SOURCES.md` — exact source, URL and access date per file
@@ -218,7 +219,7 @@ vintage; the current tables are the `*_2025.csv` files.
 - Refining HHI is a lower bound; the IEA publishes top-country shares,
   not a full breakdown. The refining shares are read from IEA chapter
   text and charts, so they carry a stated range (see
-  `data/raw/refining_shares_2025_raw.csv`).
+  `../data/refining_shares.csv`).
 - Mine production is measured whatever the end use: only part of nickel
   and manganese output goes to batteries — stainless and alloy steel
   account for more than 85% of US nickel consumption (USGS) — while
