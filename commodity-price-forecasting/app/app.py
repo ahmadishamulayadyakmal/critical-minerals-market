@@ -7,16 +7,19 @@ Reads only local files (data/*.csv, outputs/*.csv). No network access.
 """
 
 import os
+import sys
 
 import pandas as pd
 import streamlit as st
 
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
+sys.path.insert(0, os.path.join(ROOT, "..", "data"))  # repository-level canonical tables
+import canonical  # noqa: E402
 
 COMMODITIES = {
-    "nickel": ("Nickel (LME benchmark)", "data/nickel_lme_monthly.csv",
+    "nickel": ("Nickel (LME benchmark)", "canonical:nickel",
                "USD per metric tonne"),
-    "lithium_metal": ("Lithium metal, 99% (SMM via IMF)", "data/lithium_metal_monthly.csv",
+    "lithium_metal": ("Lithium metal, 99% (SMM via IMF)", "canonical:lithium_metal",
                       "USD per metric tonne"),
     "iron_ore": ("Iron ore, 62% Fe CFR China", "data/iron_ore_monthly.csv",
                  "USD per dry metric tonne"),
@@ -26,6 +29,9 @@ MODELS = ["naive", "arima", "ets", "gbm", "gbm_drivers", "ensemble"]
 
 @st.cache_data
 def load_csv(path):
+    if path.startswith("canonical:"):
+        m = canonical.prices_monthly()
+        return m[m["commodity"] == path.split(":")[1]].reset_index(drop=True)
     df = pd.read_csv(os.path.join(ROOT, path))
     if "date" in df.columns:
         df["date"] = pd.to_datetime(df["date"])

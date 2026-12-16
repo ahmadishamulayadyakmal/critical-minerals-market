@@ -63,8 +63,8 @@ FRED_DXY = "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DTWEXBGS"
 
 # indicator -> (commodity, unit, file)
 IMF_SERIES = {
-    "PLITH": ("lithium_metal", "USD per metric tonne", "lithium_metal_monthly.csv"),
-    "PNICK": ("nickel", "USD per metric tonne", "nickel_lme_monthly.csv"),
+    "PLITH": ("lithium_metal", "USD per metric tonne", "../data/inputs/cpf__lithium_metal_monthly.csv"),
+    "PNICK": ("nickel", "USD per metric tonne", "../data/inputs/cpf__nickel_lme_monthly.csv"),
     "PIORECR": ("iron_ore", "USD per dry metric tonne", "iron_ore_monthly.csv"),
     "POILBRE": ("brent_crude", "USD per barrel", "brent_monthly.csv"),
     "PCOPP": ("copper", "USD per metric tonne", "copper_monthly.csv"),
@@ -230,7 +230,7 @@ def write_indonesia_nickel():
     df = pd.DataFrame(
         INDONESIA_NICKEL,
         columns=["year", "production_t", "estimated", "source_edition"])
-    df.to_csv("data/indonesia_nickel_annual.csv", index=False)
+    df.to_csv("../data/inputs/cpf__indonesia_nickel_annual.csv", index=False)
     print(f"indonesia_nickel_annual.csv n={len(df)} "
           f"{df['year'].min()}..{df['year'].max()} (transcribed from USGS "
           f"MCS nickel chapters; 2025 estimated)")
@@ -249,7 +249,7 @@ def main():
         df["commodity"] = name
         df["unit"] = unit
         df = df[["date", "price", "commodity", "unit"]]
-        df.to_csv(f"data/{fname}", index=False)
+        df.to_csv(fname if fname.startswith("..") else f"data/{fname}", index=False)
         print(f"{name:14s} {fname:28s} n={len(df)} "
               f"full range {full_range[0]}..{full_range[1]} "
               f"window {df['date'].min().date()}..{df['date'].max().date()}")

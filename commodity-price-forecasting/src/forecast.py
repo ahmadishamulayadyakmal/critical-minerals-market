@@ -64,6 +64,7 @@ Run: python -m src.forecast  (from the repo root)
 
 import itertools
 import os
+import sys
 import warnings
 
 import numpy as np
@@ -74,6 +75,11 @@ from statsmodels.tsa.arima.model import ARIMA
 from statsmodels.tsa.holtwinters import ExponentialSmoothing
 
 warnings.filterwarnings("ignore")
+
+# Nickel and lithium-metal monthly prices and the Indonesia mined-nickel series
+# come from the repository-level canonical tables (<repo>/data).
+sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "data"))
+import canonical  # noqa: E402
 
 # Expanding-window backtest: (train end, test start, test end).
 WINDOWS = [
@@ -86,8 +92,8 @@ HORIZON = 12
 Z80 = 1.2815515655446004  # 90th percentile of N(0, 1): 80% interval
 
 COMMODITIES = {
-    "nickel": ("data/nickel_lme_monthly.csv", "USD per metric tonne"),
-    "lithium_metal": ("data/lithium_metal_monthly.csv", "USD per metric tonne"),
+    "nickel": ("canonical:nickel", "USD per metric tonne"),
+    "lithium_metal": ("canonical:lithium_metal", "USD per metric tonne"),
     "iron_ore": ("data/iron_ore_monthly.csv", "USD per dry metric tonne"),
 }
 MODELS = ("naive", "arima", "ets", "gbm", "gbm_drivers", "ensemble")
@@ -96,7 +102,11 @@ MODELS = ("naive", "arima", "ets", "gbm", "gbm_drivers", "ensemble")
 def load_series():
     series = {}
     for name, (path, _unit) in COMMODITIES.items():
-        df = pd.read_csv(path, parse_dates=["date"]).set_index("date")["price"]
+        if path.startswith("canonical:"):
+            m = canonical.prices_monthly()
+            df = m[m["commodity"] == path.split(":")[1]].set_index("date")["price"]
+        else:
+            df = pd.read_csv(path, parse_dates=["date"]).set_index("date")["price"]
         df.index = pd.DatetimeIndex(df.index)
         series[name] = df.sort_index()
     return series
@@ -537,12 +547,8 @@ def indonesia_annual_analysis(series):
     a correlation on six changes cannot support a strong claim.
     Returns a DataFrame or None if the file is missing.
     """
-    path = "data/indonesia_nickel_annual.csv"
-    if not os.path.exists(path):
-        print("WARNING: indonesia_nickel_annual.csv missing; annual "
-              "Indonesia analysis skipped.")
-        return None
-    indo = pd.read_csv(path)
+    indo = canonical.indonesia_mine_production().rename(
+        columns={"indonesia_mine_t": "production_t", "is_estimate": "estimated"})
     nickel = series["nickel"]
     annual_price = nickel.resample("YE").mean()
     annual_price.index = annual_price.index.year

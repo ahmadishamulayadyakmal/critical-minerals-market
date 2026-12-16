@@ -279,9 +279,9 @@ jupyter nbconvert --to notebook --execute --inplace \
 README.md
 requirements.txt
 data/
-  nickel_lme_monthly.csv  lithium_metal_monthly.csv  iron_ore_monthly.csv
+  iron_ore_monthly.csv  (nickel and lithium-metal monthly: ../data/prices_monthly.csv)
   brent_monthly.csv  copper_monthly.csv  dollar_index_monthly.csv
-  china_steel_monthly.csv  indonesia_nickel_annual.csv
+  china_steel_monthly.csv  (Indonesia mined nickel: ../data/indonesia_nickel_production.csv)
   drivers_monthly.csv  SOURCES.md
 src/
   download_data.py    # IMF PCPS (SDMX-CSV) + FRED + worldsteel -> data/*.csv

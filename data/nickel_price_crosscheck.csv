@@ -1,0 +1,12 @@
+year,imf_pnick_annual_mean_usd_per_t,usgs_lme_cash_usd_per_t,usgs_vintage,diff_pct,canonical_series,note
+2015,11862.63,11831.0,USGS Mineral Commodity Summaries 2017,-0.27,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2016,9595.18,9594.0,USGS Mineral Commodity Summaries 2017,-0.01,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2017,10409.63,10403.0,USGS Mineral Commodity Summaries 2022,-0.06,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2018,13114.06,13114.0,USGS Mineral Commodity Summaries 2022,-0.0,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2019,13913.91,13903.0,USGS Mineral Commodity Summaries 2022,-0.08,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2020,13790.43,13772.0,USGS Mineral Commodity Summaries 2025,-0.13,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2021,18467.05,18476.0,USGS Mineral Commodity Summaries 2026,0.05,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2022,25867.26,25815.0,USGS Mineral Commodity Summaries 2026,-0.2,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2023,21528.67,21495.0,USGS Mineral Commodity Summaries 2026,-0.16,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2024,16815.97,16812.0,USGS Mineral Commodity Summaries 2026,-0.02,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"
+2025,15161.33,15000.0,USGS Mineral Commodity Summaries 2026,-1.06,IMF PNICK monthly (data/prices_monthly.csv),"USGS annual value is a cross-check, not a second series"

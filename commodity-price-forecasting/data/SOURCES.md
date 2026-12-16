@@ -24,8 +24,8 @@ Example URL (nickel):
 
 | File | IMF indicator | What it is | Unit |
 |---|---|---|---|
-| `nickel_lme_monthly.csv` | `PNICK` | Nickel, LME-based benchmark | USD per metric tonne |
-| `lithium_metal_monthly.csv` | `PLITH` | Lithium **metal**, 99% battery grade, Shanghai Metals Market assessment | USD per metric tonne |
+| `../data/prices_monthly.csv` (commodity `nickel`; moved from `nickel_lme_monthly.csv`) | `PNICK` | Nickel, LME-based benchmark | USD per metric tonne |
+| `../data/prices_monthly.csv` (commodity `lithium_metal`; moved from `lithium_metal_monthly.csv`) | `PLITH` | Lithium **metal**, 99% battery grade, Shanghai Metals Market assessment | USD per metric tonne |
 | `iron_ore_monthly.csv` | `PIORECR` | Iron ore, 62% Fe, CFR China | USD per dry metric tonne |
 | `brent_monthly.csv` | `POILBRE` | Brent crude oil | USD per barrel |
 | `copper_monthly.csv` | `PCOPP` | Copper, LME grade A | USD per metric tonne |
@@ -110,7 +110,7 @@ Oct 2026 China 70.8 Mt, Sep 2026 73.6 Mt, Jan 2026 75.3 Mt.
 
 | File | Source | What it is | Unit |
 |---|---|---|---|
-| `indonesia_nickel_annual.csv` | U.S. Geological Survey, Mineral Commodity Summaries (MCS), nickel chapter | Indonesia mined-nickel production, nickel content, annual, 2019–2025 (2025 estimated) | Metric tons per year |
+| `../data/inputs/cpf__indonesia_nickel_annual.csv` (first-print MCS values per edition, kept as `../data/indonesia_nickel_vintage_history.csv`; the analysis reads the canonical `../data/indonesia_nickel_production.csv`) | U.S. Geological Survey, Mineral Commodity Summaries (MCS), nickel chapter | Indonesia mined-nickel production, nickel content, annual, 2019–2025 (2025 estimated) | Metric tons per year |
 
 No monthly series exists in the open: USGS publishes this annually,
 and the monthly figure sits behind CEIC/SMM paywalls. The file is

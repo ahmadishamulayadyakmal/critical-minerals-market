@@ -135,7 +135,8 @@ def repo_window():
     """Latest month currently stored in data/*.csv (all files agree)."""
     latest = {}
     for indicator, fname in FILES.items():
-        df = pd.read_csv(ROOT / "data" / fname, parse_dates=["date"])
+        df = pd.read_csv((ROOT / fname) if fname.startswith("..") else (ROOT / "data" / fname),
+                         parse_dates=["date"])
         latest[indicator] = df["date"].max()
     dxy = pd.read_csv(ROOT / "data" / "dollar_index_monthly.csv",
                       parse_dates=["date"])
