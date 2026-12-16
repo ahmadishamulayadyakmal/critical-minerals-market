@@ -175,7 +175,7 @@ Three independent checks, all on the same data, point the same way:
    a month, the signal vanishes (see check 2).
 
 **Indonesia nickel output** tells the same story at annual frequency:
-mined production rose every year from 771,000 t (2020) to 2,600,000 t
+mined production rose every year from 767,000 t (2020, latest Minerals Yearbook; the MCS 2022 first print said 771,000 t, see `../data/indonesia_nickel_vintage_history.csv`) to 2,600,000 t
 (2025e) while the annual mean nickel price fell from 2022 onward.
 The correlation of annual log changes is 0.56, but on n = 6 annual
 changes it is driven by 2021–22, when price and output rose

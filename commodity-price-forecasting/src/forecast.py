@@ -549,6 +549,8 @@ def indonesia_annual_analysis(series):
     """
     indo = canonical.indonesia_mine_production().rename(
         columns={"indonesia_mine_t": "production_t", "is_estimate": "estimated"})
+    # Keep the original 2019-2025 analysis window (the canonical table starts in 2015).
+    indo = indo[indo["year"] >= 2019]
     nickel = series["nickel"]
     annual_price = nickel.resample("YE").mean()
     annual_price.index = annual_price.index.year
