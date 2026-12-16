@@ -82,7 +82,9 @@ in the USGS 2024 vintage** (Obi 100,000; Huafei 120,000; Huayue 60,000;
 QMB 50,000), rising to **390,000 t/yr** with the published post-2024
 addition (ESG 60,000). The three 2023 plants alone sum to 210,000 t/yr.
 Two further HPAL plants (Obi Nickel Cobalt, Meiming) are operating
-with capacities not published in the sources read.
+with capacities not published in the sources read. These three bases (210,000 / 330,000 /
+390,000 t/yr) are the rows of the canonical table `../data/indonesia_hpal.csv`; use those names, not
+"HPAL capacity" alone.
 
 ### 4. Obi Island is the only place that completes the battery chain in-country
 

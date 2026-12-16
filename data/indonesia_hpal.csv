@@ -1,0 +1,4 @@
+basis,as_of_year,plants,plants_with_capacity,capacity_t_ni_per_year,capacity_unknown_for,vintage,note
+operating_2023,2023,3,3,210000.0,none,USGS Minerals Yearbook 2023 fleet count (3 plants),"nominal capacity, not throughput; plants without a published capacity are not in the sum"
+operating_2024,2024,4,4,330000.0,none,USGS Minerals Yearbook 2024 facility table (4 plants),"nominal capacity, not throughput; plants without a published capacity are not in the sum"
+mapped_operating_through_2025,2025,7,5,390000.0,PT Obi Nickel Cobalt; PT Meiming New Energy Material,USGS Minerals Yearbook 2024 plus 3 post-2024 additions listed in indonesia-mining-smelter-map/data/SOURCES.md,"nominal capacity, not throughput; plants without a published capacity are not in the sum"
