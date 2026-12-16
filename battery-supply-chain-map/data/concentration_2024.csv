@@ -1,0 +1,9 @@
+metal,stage,top1_country,top1_share_pct,top3_share_pct,hhi_low,hhi_high,hhi_band,n_countries,notes
+cobalt,mining,Congo (Kinshasa),75.9,88.6,5878,5878,highly concentrated,13,"HHI from full USGS country breakdown; 'Other countries' kept as one block, which slightly overstates the HHI."
+graphite,mining,China,79.4,89.7,6385,6385,highly concentrated,18,"HHI from full USGS country breakdown; 'Other countries' kept as one block, which slightly overstates the HHI."
+lithium,mining,Australia,36.7,74.2,2218,2218,moderately concentrated,9,"HHI from full USGS country breakdown; 'Other countries' kept as one block, which slightly overstates the HHI."
+nickel,mining,Indonesia,59.5,76.5,3776,3776,highly concentrated,10,"HHI from full USGS country breakdown; 'Other countries' kept as one block, which slightly overstates the HHI."
+cobalt,refining,China,75.0,75.0,5625,6250,highly concentrated,1,"IEA publishes a top-country share, not a full breakdown; HHI is a range with the residual excluded (low) or as one block (high)."
+graphite,refining,China,90.0,90.0,8100,8200,highly concentrated,1,"IEA publishes a top-country share, not a full breakdown; HHI is a range with the residual excluded (low) or as one block (high)."
+lithium,refining,China,70.0,70.0,4900,5800,highly concentrated,1,"IEA publishes a top-country share, not a full breakdown; HHI is a range with the residual excluded (low) or as one block (high)."
+nickel,refining,Indonesia,45.0,80.0,3250,3650,highly concentrated,2,"IEA publishes a top-country share, not a full breakdown; HHI is a range with the residual excluded (low) or as one block (high)."

@@ -1,0 +1,10 @@
+metal,stage,country,iso3,share_pct,share_low,share_high,source,notes
+lithium,refining,China,CHN,70,65,70,IEA Global Critical Minerals Outlook 2025 (May 2025),China share of lithium chemical refining; published estimates cluster 65-70%
+lithium,refining,Rest of world,XXX,30,30,35,IEA Global Critical Minerals Outlook 2025 (May 2025) — residual,100 minus China share
+cobalt,refining,China,CHN,75,70,80,IEA Global Critical Minerals Outlook 2025 (May 2025),China share of refined cobalt; published estimates cluster 70-80%; USGS MCS 2025 confirms China is the world's leading refined-cobalt producer
+cobalt,refining,Rest of world,XXX,25,20,30,IEA Global Critical Minerals Outlook 2025 (May 2025) — residual,100 minus China share
+nickel,refining,Indonesia,IDN,45,40,45,IEA Global Critical Minerals Outlook 2025 (May 2025),"Indonesia ~45% of global refined nickel output in 2024, up from 16% in 2017; driven by the 2020 ore export ban"
+nickel,refining,China,CHN,35,30,35,IEA Global Critical Minerals Outlook 2025 (May 2025),China share of refined nickel; published estimates cluster 30-35%
+nickel,refining,Rest of world,XXX,20,20,30,IEA Global Critical Minerals Outlook 2025 (May 2025) — residual,100 minus Indonesia and China shares
+graphite,refining,China,CHN,90,90,95,IEA Global Critical Minerals Outlook 2025 (May 2025),More than 90% of battery-grade graphite production; 90 is used as a conservative lower bound
+graphite,refining,Rest of world,XXX,10,5,10,IEA Global Critical Minerals Outlook 2025 (May 2025) — residual,100 minus China share

@@ -1,0 +1,51 @@
+metal,country,iso3,year,mine_production_t,world_total_t,share_pct,unit,data_type,source,notes
+cobalt,Congo (Kinshasa),COD,2024,220000,290000,75.9,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate; USGS text: DRC ~76% of world mine production
+cobalt,Indonesia,IDN,2024,28000,290000,9.7,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate; USGS text: Indonesia ~10%
+cobalt,Russia,RUS,2024,8700,290000,3.0,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Other countries,XXX,2024,6200,290000,2.1,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Canada,CAN,2024,4500,290000,1.6,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Philippines,PHL,2024,3800,290000,1.3,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Australia,AUS,2024,3600,290000,1.2,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Cuba,CUB,2024,3500,290000,1.2,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Papua New Guinea,PNG,2024,2800,290000,1.0,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Madagascar,MDG,2024,2600,290000,0.9,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Turkey,TUR,2024,2700,290000,0.9,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,New Caledonia,NCL,2024,1500,290000,0.5,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate; overseas territory of France
+cobalt,United States,USA,2024,300,290000,0.1,t Co content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+graphite,China,CHN,2024,1270000,1600000,79.4,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate; USGS text: China ~78% of world production
+graphite,Madagascar,MDG,2024,89000,1600000,5.6,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Mozambique,MOZ,2024,75000,1600000,4.7,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Brazil,BRA,2024,68000,1600000,4.2,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,India,IND,2024,27800,1600000,1.7,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Tanzania,TZA,2024,25000,1600000,1.6,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Canada,CAN,2024,20000,1600000,1.2,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Russia,RUS,2024,20000,1600000,1.2,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Korea Republic of,KOR,2024,9600,1600000,0.6,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Korea North,PRK,2024,8100,1600000,0.5,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Norway,NOR,2024,7000,1600000,0.4,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Sri Lanka,LKA,2024,3300,1600000,0.2,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Turkey,TUR,2024,3100,1600000,0.2,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Mexico,MEX,2024,900,1600000,0.1,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Ukraine,UKR,2024,1200,1600000,0.1,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Vietnam,VNM,2024,2000,1600000,0.1,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Austria,AUT,2024,500,1600000,0.0,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Germany,DEU,2024,170,1600000,0.0,t natural graphite,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+lithium,Australia,AUS,2024,88000,240000,36.7,t Li content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Chile,CHL,2024,49000,240000,20.4,t Li content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,China,CHN,2024,41000,240000,17.1,t Li content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Zimbabwe,ZWE,2024,22000,240000,9.2,t Li content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Argentina,ARG,2024,18000,240000,7.5,t Li content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate; world total excludes US production (withheld)
+lithium,Brazil,BRA,2024,10000,240000,4.2,t Li content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Canada,CAN,2024,4300,240000,1.8,t Li content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Namibia,NAM,2024,2700,240000,1.1,t Li content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Portugal,PRT,2024,380,240000,0.2,t Li content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+nickel,Indonesia,IDN,2024,2200000,3700000,59.5,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Philippines,PHL,2024,330000,3700000,8.9,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Other countries,XXX,2024,300000,3700000,8.1,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Russia,RUS,2024,210000,3700000,5.7,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Canada,CAN,2024,190000,3700000,5.1,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,China,CHN,2024,120000,3700000,3.2,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Australia,AUS,2024,110000,3700000,3.0,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,New Caledonia,NCL,2024,110000,3700000,3.0,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate; overseas territory of France
+nickel,Brazil,BRA,2024,77000,3700000,2.1,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,United States,USA,2024,8000,3700000,0.2,t Ni content,mine production (estimate),USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
