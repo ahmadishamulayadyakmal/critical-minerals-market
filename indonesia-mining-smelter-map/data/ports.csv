@@ -1,0 +1,10 @@
+port,location,regency,province,place_key,serves,source,latitude,longitude,precision
+IMIP Port,Fatufia (Bahodopi),Morowali,Central Sulawesi,fatufia,IMIP smelters and tenants,Wikipedia (Morowali Industrial Park),-2.8203756,122.174148,village
+IWIP Port,Lelilef (Weda),Central Halmahera,North Maluku,lelilef,IWIP smelters and Weda Bay mine,SMM field trip 2025,0.5342304,127.8582358,village
+Pomalaa Port,Pomalaa,Kolaka,Southeast Sulawesi,pomalaa,"Antam mine + FeNi plant; ore and ferronickel loading, 6 m draft",Antam company report via Market Publishers,-4.05,121.6,district town
+Kendari Port,Kendari,Kendari City,Southeast Sulawesi,kendari,Konawe / North Konawe mines (nearest major port),OpenStreetMap,-3.9918068,122.5180066,city
+Buli Port,Buli,East Halmahera,North Maluku,buli,Antam Buli mine,Antam company reports,0.9664127,128.2996873,district town
+Gebe Island Port,Gebe Island,Central Halmahera,North Maluku,gebe_island,Antam Gebe Island mine (ore export),Antam company reports,-0.0821371,129.4502655,island centroid
+Obi Island Port,Obi Island,South Halmahera,North Maluku,obi_island,Harita Obi Island complex,USGS MYB 2023,-1.53437,127.716559,island centroid
+Bungku Port,Bungku,Morowali,Central Sulawesi,bungku,Morowali regency capital port,OpenStreetMap,-2.5473302,121.9719063,district town
+Kolonodale Port,Kolonodale,North Morowali,Central Sulawesi,kolonodale,GNI / North Morowali smelters,OpenStreetMap,-1.9837014,121.3376454,district town

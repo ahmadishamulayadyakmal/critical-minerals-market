@@ -1,0 +1,12 @@
+# Core analysis (notebook + src/build_data.py)
+pandas>=2.0
+matplotlib>=3.6
+plotly>=5.0
+nbformat>=5.9
+nbconvert>=7.0
+ipykernel>=6.0
+jupyter_client>=8.0
+
+# Interactive app (app/app.py)
+folium>=0.15
+streamlit>=1.30

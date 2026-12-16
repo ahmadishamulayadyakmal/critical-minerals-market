@@ -1,0 +1,5 @@
+region,lfp_pct,nmc_pct,nca_pct,lmfp_pct,naion_pct,status,note
+China,70,12,0,11,7,repo_assumption,Calibrated to IEA: LFP ~75% of China's domestic demand in 2024; LMFP/Na-ion deploy first in China
+Europe,25,58,7,7,3,repo_assumption,"Calibrated to IEA: EU LFP over 10% in 2024/2025, NMC still the most widely used chemistry in Europe"
+United States,10,72,10,5,3,repo_assumption,Calibrated to IEA: US LFP below 10% in 2024 and falling in 2025; NMC the most widely used in the US
+Rest of world,55,30,3,7,5,repo_assumption,Calibrated to IEA: LFP powered two-thirds of electric car sales in EMDE ex-China in 2025

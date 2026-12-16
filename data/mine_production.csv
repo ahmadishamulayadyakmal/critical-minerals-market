@@ -1,0 +1,135 @@
+metal,country,iso3,year,vintage,revision_status,mine_production_t,world_total_t,share_pct,unit,source,notes
+cobalt,Congo (Kinshasa),COD,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,220000,290000,75.86,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate; USGS text: DRC ~76% of world mine production
+cobalt,Indonesia,IDN,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,28000,290000,9.66,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate; USGS text: Indonesia ~10%
+cobalt,Russia,RUS,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,8700,290000,3.0,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Other countries,XXX,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,6200,290000,2.14,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Canada,CAN,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,4500,290000,1.55,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Philippines,PHL,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,3800,290000,1.31,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Australia,AUS,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,3600,290000,1.24,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Cuba,CUB,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,3500,290000,1.21,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Papua New Guinea,PNG,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,2800,290000,0.97,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Turkey,TUR,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,2700,290000,0.93,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,Madagascar,MDG,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,2600,290000,0.9,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,New Caledonia,NCL,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,1500,290000,0.52,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate; overseas territory of France
+cobalt,United States,USA,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,300,290000,0.1,t Co content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Cobalt chapter,2024 estimate
+cobalt,World total,WLD,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,302000,302000,100.0,t Co content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md","world total, 2024 as revised in MCS 2026"
+cobalt,Congo (Kinshasa),COD,2025,USGS MCS 2026 (Feb 2026),current,230000,310000,74.19,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate; USGS text: DRC ~73% of world mine production
+cobalt,Indonesia,IDN,2025,USGS MCS 2026 (Feb 2026),current,44000,310000,14.19,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate; USGS text: Indonesia ~14%
+cobalt,Other countries,XXX,2025,USGS MCS 2026 (Feb 2026),current,9100,310000,2.94,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Russia,RUS,2025,USGS MCS 2026 (Feb 2026),current,7700,310000,2.48,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Madagascar,MDG,2025,USGS MCS 2026 (Feb 2026),current,3900,310000,1.26,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Australia,AUS,2025,USGS MCS 2026 (Feb 2026),current,3700,310000,1.19,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Philippines,PHL,2025,USGS MCS 2026 (Feb 2026),current,3700,310000,1.19,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Canada,CAN,2025,USGS MCS 2026 (Feb 2026),current,3500,310000,1.13,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Papua New Guinea,PNG,2025,USGS MCS 2026 (Feb 2026),current,2800,310000,0.9,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,China,CHN,2025,USGS MCS 2026 (Feb 2026),current,2000,310000,0.65,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Cuba,CUB,2025,USGS MCS 2026 (Feb 2026),current,2000,310000,0.65,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,Turkey,TUR,2025,USGS MCS 2026 (Feb 2026),current,1900,310000,0.61,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+cobalt,United States,USA,2025,USGS MCS 2026 (Feb 2026),current,300,310000,0.1,t Co content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Cobalt chapter,2025 estimate
+graphite,China,CHN,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,1270000,1600000,79.38,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate; USGS text: China ~78% of world production
+graphite,Madagascar,MDG,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,89000,1600000,5.56,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Mozambique,MOZ,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,75000,1600000,4.69,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Brazil,BRA,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,68000,1600000,4.25,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,India,IND,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,27800,1600000,1.74,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Tanzania,TZA,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,25000,1600000,1.56,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Canada,CAN,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,20000,1600000,1.25,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Russia,RUS,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,20000,1600000,1.25,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Korea Republic of,KOR,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,9600,1600000,0.6,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Korea North,PRK,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,8100,1600000,0.51,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Norway,NOR,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,7000,1600000,0.44,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Sri Lanka,LKA,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,3300,1600000,0.21,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Turkey,TUR,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,3100,1600000,0.19,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Vietnam,VNM,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,2000,1600000,0.12,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Ukraine,UKR,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,1200,1600000,0.08,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Mexico,MEX,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,900,1600000,0.06,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Austria,AUT,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,500,1600000,0.03,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,Germany,DEU,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,170,1600000,0.01,t natural graphite,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Graphite (Natural) chapter,2024 estimate
+graphite,World total,WLD,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,1550000,1550000,100.0,t natural graphite,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md","world total, 2024 as revised in MCS 2026"
+graphite,China,CHN,2025,USGS MCS 2026 (Feb 2026),current,1400000,1800000,77.78,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate; USGS text: China ~82% of world production (table implies 77.8% — see SOURCES.md)
+graphite,Madagascar,MDG,2025,USGS MCS 2026 (Feb 2026),current,80000,1800000,4.44,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Tanzania,TZA,2025,USGS MCS 2026 (Feb 2026),current,75000,1800000,4.17,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Brazil,BRA,2025,USGS MCS 2026 (Feb 2026),current,65000,1800000,3.61,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Mozambique,MOZ,2025,USGS MCS 2026 (Feb 2026),current,60000,1800000,3.33,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Russia,RUS,2025,USGS MCS 2026 (Feb 2026),current,25000,1800000,1.39,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,India,IND,2025,USGS MCS 2026 (Feb 2026),current,17000,1800000,0.94,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Canada,CAN,2025,USGS MCS 2026 (Feb 2026),current,8000,1800000,0.44,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Korea North,PRK,2025,USGS MCS 2026 (Feb 2026),current,8000,1800000,0.44,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Norway,NOR,2025,USGS MCS 2026 (Feb 2026),current,6600,1800000,0.37,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Sri Lanka,LKA,2025,USGS MCS 2026 (Feb 2026),current,3200,1800000,0.18,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Turkey,TUR,2025,USGS MCS 2026 (Feb 2026),current,2200,1800000,0.12,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Ukraine,UKR,2025,USGS MCS 2026 (Feb 2026),current,800,1800000,0.04,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Mexico,MEX,2025,USGS MCS 2026 (Feb 2026),current,740,1800000,0.04,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Korea Republic of,KOR,2025,USGS MCS 2026 (Feb 2026),current,500,1800000,0.03,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Vietnam,VNM,2025,USGS MCS 2026 (Feb 2026),current,500,1800000,0.03,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Austria,AUT,2025,USGS MCS 2026 (Feb 2026),current,200,1800000,0.01,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+graphite,Germany,DEU,2025,USGS MCS 2026 (Feb 2026),current,140,1800000,0.01,t natural graphite,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Graphite chapter,2025 estimate
+lithium,Australia,AUS,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,88000,240000,36.67,t Li content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Chile,CHL,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,49000,240000,20.42,t Li content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,China,CHN,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,41000,240000,17.08,t Li content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Zimbabwe,ZWE,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,22000,240000,9.17,t Li content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Argentina,ARG,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,18000,240000,7.5,t Li content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Brazil,BRA,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,10000,240000,4.17,t Li content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Canada,CAN,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,4300,240000,1.79,t Li content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Namibia,NAM,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,2700,240000,1.12,t Li content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,Portugal,PRT,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,380,240000,0.16,t Li content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Lithium chapter,2024 estimate
+lithium,World total,WLD,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,222000,222000,100.0,t Li content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md","world total, 2024 as revised in MCS 2026"
+lithium,Australia,AUS,2025,USGS MCS 2026 (Feb 2026),current,92000,290000,31.72,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,China,CHN,2025,USGS MCS 2026 (Feb 2026),current,62000,290000,21.38,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Chile,CHL,2025,USGS MCS 2026 (Feb 2026),current,56000,290000,19.31,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Zimbabwe,ZWE,2025,USGS MCS 2026 (Feb 2026),current,28000,290000,9.66,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Argentina,ARG,2025,USGS MCS 2026 (Feb 2026),current,23000,290000,7.93,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Brazil,BRA,2025,USGS MCS 2026 (Feb 2026),current,12000,290000,4.14,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Mali,MLI,2025,USGS MCS 2026 (Feb 2026),current,9400,290000,3.24,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Canada,CAN,2025,USGS MCS 2026 (Feb 2026),current,5600,290000,1.93,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+lithium,Portugal,PRT,2025,USGS MCS 2026 (Feb 2026),current,380,290000,0.13,t Li content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Lithium chapter,2025 estimate
+manganese,Malaysia,MYS,2024,USGS MCS 2025 (Jan 2025),dropped_in_mcs2026,410000,20000000,2.05,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,World total,WLD,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,18700000,18700000,100.0,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md","world total, 2024 as revised in MCS 2026"
+manganese,South Africa,ZAF,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,7490000,18700000,40.05,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md",manganese 2024 as revised in MCS 2026
+manganese,Gabon,GAB,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,4640000,18700000,24.81,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md",manganese 2024 as revised in MCS 2026
+manganese,Australia,AUS,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,1600000,18700000,8.56,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md",manganese 2024 as revised in MCS 2026
+manganese,Ghana,GHA,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,1280000,18700000,6.84,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md",manganese 2024 as revised in MCS 2026
+manganese,Other countries,XXX,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,1240000,18700000,6.63,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md",manganese 2024 as revised in MCS 2026
+manganese,India,IND,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,731000,18700000,3.91,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md",manganese 2024 as revised in MCS 2026
+manganese,Brazil,BRA,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,705000,18700000,3.77,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md",manganese 2024 as revised in MCS 2026
+manganese,China,CHN,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,690000,18700000,3.69,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md",manganese 2024 as revised in MCS 2026
+manganese,Cote d'Ivoire,CIV,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,340000,18700000,1.82,t Mn content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md",manganese 2024 as revised in MCS 2026
+manganese,South Africa,ZAF,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,7400000,20000000,37.0,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,Gabon,GAB,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,4600000,20000000,23.0,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,Australia,AUS,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,2800000,20000000,14.0,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,Other countries,XXX,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,1300000,20000000,6.5,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,Ghana,GHA,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,820000,20000000,4.1,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,India,IND,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,800000,20000000,4.0,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,China,CHN,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,770000,20000000,3.85,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,Brazil,BRA,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,590000,20000000,2.95,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,Cote d'Ivoire,CIV,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,360000,20000000,1.8,t Mn content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Manganese chapter,2024 estimate
+manganese,South Africa,ZAF,2025,USGS MCS 2026 (Feb 2026),current,7600000,20000000,38.0,t Mn content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Manganese chapter,2025 estimate
+manganese,Gabon,GAB,2025,USGS MCS 2026 (Feb 2026),current,5000000,20000000,25.0,t Mn content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Manganese chapter,2025 estimate
+manganese,Ghana,GHA,2025,USGS MCS 2026 (Feb 2026),current,2000000,20000000,10.0,t Mn content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Manganese chapter,2025 estimate
+manganese,Australia,AUS,2025,USGS MCS 2026 (Feb 2026),current,1600000,20000000,8.0,t Mn content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Manganese chapter,2025 estimate
+manganese,Other countries,XXX,2025,USGS MCS 2026 (Feb 2026),current,1300000,20000000,6.5,t Mn content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Manganese chapter,2025 estimate
+manganese,Brazil,BRA,2025,USGS MCS 2026 (Feb 2026),current,800000,20000000,4.0,t Mn content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Manganese chapter,2025 estimate
+manganese,India,IND,2025,USGS MCS 2026 (Feb 2026),current,790000,20000000,3.95,t Mn content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Manganese chapter,2025 estimate
+manganese,China,CHN,2025,USGS MCS 2026 (Feb 2026),current,700000,20000000,3.5,t Mn content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Manganese chapter,2025 estimate
+manganese,Cote d'Ivoire,CIV,2025,USGS MCS 2026 (Feb 2026),current,350000,20000000,1.75,t Mn content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Manganese chapter,2025 estimate
+nickel,Philippines,PHL,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,330000,3700000,8.92,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Other countries,XXX,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,300000,3700000,8.11,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Russia,RUS,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,210000,3700000,5.68,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Canada,CAN,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,190000,3700000,5.14,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,China,CHN,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,120000,3700000,3.24,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Australia,AUS,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,110000,3700000,2.97,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,New Caledonia,NCL,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,110000,3700000,2.97,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate; overseas territory of France
+nickel,Brazil,BRA,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,77000,3700000,2.08,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,United States,USA,2024,USGS MCS 2025 (Jan 2025),mcs2025_not_rechecked,8000,3700000,0.22,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,World total,WLD,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,3710000,3710000,100.0,t Ni content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md","world total, 2024 as revised in MCS 2026"
+nickel,Indonesia,IDN,2024,USGS MCS 2026 (Feb 2026),revised_in_mcs2026,2310000,3710000,62.26,t Ni content,"USGS MCS 2026 (Feb 2026), 2024 revision as listed in battery-metals-market/data/SOURCES.md","Indonesia 2024 as revised in MCS 2026 (MCS 2025 had 2,200,000 t of 3,700,000 t)"
+nickel,Indonesia,IDN,2024,USGS MCS 2025 (Jan 2025),superseded_by_mcs2026,2200000,3700000,59.46,t Ni content,USGS Mineral Commodity Summaries 2025 (Jan 2025) — Nickel chapter,2024 estimate
+nickel,Indonesia,IDN,2025,USGS MCS 2026 (Feb 2026),current,2600000,3900000,66.67,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Other countries,XXX,2025,USGS MCS 2026 (Feb 2026),current,290000,3900000,7.44,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Philippines,PHL,2025,USGS MCS 2026 (Feb 2026),current,270000,3900000,6.92,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Russia,RUS,2025,USGS MCS 2026 (Feb 2026),current,200000,3900000,5.13,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Canada,CAN,2025,USGS MCS 2026 (Feb 2026),current,140000,3900000,3.59,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,New Caledonia,NCL,2025,USGS MCS 2026 (Feb 2026),current,140000,3900000,3.59,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate; overseas territory of France
+nickel,China,CHN,2025,USGS MCS 2026 (Feb 2026),current,120000,3900000,3.08,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Brazil,BRA,2025,USGS MCS 2026 (Feb 2026),current,70000,3900000,1.79,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,Australia,AUS,2025,USGS MCS 2026 (Feb 2026),current,45000,3900000,1.15,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate
+nickel,United States,USA,2025,USGS MCS 2026 (Feb 2026),current,10000,3900000,0.26,t Ni content,USGS Mineral Commodity Summaries 2026 (Feb 2026) — Nickel chapter,2025 estimate

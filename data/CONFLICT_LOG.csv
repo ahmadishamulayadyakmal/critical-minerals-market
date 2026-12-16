@@ -1,0 +1,27 @@
+register_id,quantity,key,kept_value,dropped_value,rule
+D11,nickel mine production 2024,Indonesia,2310000,2200000,MCS 2026 revision supersedes MCS 2025 first print
+D11,manganese mine production 2024,Australia,1600000,2800000,MCS 2026 revision supersedes MCS 2025 first print
+D11,manganese mine production 2024,Ghana,1280000,820000,MCS 2026 revision supersedes MCS 2025 first print
+D11,manganese mine production 2024,Brazil,705000,590000,MCS 2026 revision supersedes MCS 2025 first print
+D11,manganese mine production 2024,China,690000,770000,MCS 2026 revision supersedes MCS 2025 first print
+D11,manganese mine production 2024,Gabon,4640000,4600000,MCS 2026 revision supersedes MCS 2025 first print
+D11,manganese mine production 2024,India,731000,800000,MCS 2026 revision supersedes MCS 2025 first print
+D11,manganese mine production 2024,South Africa,7490000,7400000,MCS 2026 revision supersedes MCS 2025 first print
+D11,manganese mine production 2024,Cote d'Ivoire,340000,360000,MCS 2026 revision supersedes MCS 2025 first print
+D11,manganese mine production 2024,Other countries,1240000,1300000,MCS 2026 revision supersedes MCS 2025 first print
+D11,lithium world mine production 2024,world,222000,240000,MCS 2026 revision supersedes MCS 2025
+D11,cobalt world mine production 2024,world,302000,290000,MCS 2026 revision supersedes MCS 2025
+D11,nickel world mine production 2024,world,3710000,3700000,MCS 2026 revision supersedes MCS 2025
+D11,graphite world mine production 2024,world,1550000,1600000,MCS 2026 revision supersedes MCS 2025
+D11,manganese world mine production 2024,world,18700000,20000000,MCS 2026 revision supersedes MCS 2025
+D12,lithium refining share 2025,China,74.0,75,computed from IEA annex tonnes (auditable) over chart reading
+D13,cobalt refining share 2025,China,76.0,75,computed from IEA annex tonnes (auditable) over chart reading
+D13,nickel refining share 2025,Indonesia,45.1,46,computed from IEA annex tonnes (auditable) over chart reading
+D13,nickel refining share 2025,China,31.1,32,computed from IEA annex tonnes (auditable) over chart reading
+D13,graphite refining share 2025,China,94.4,94,computed from IEA annex tonnes (auditable) over chart reading
+D14,IEA GCMO 2026 publication date,all refining rows,16 Jul 2026,Jul 2026 (battery-metals-market) / May 2026 (battery-supply-chain-map),"iea.org report page, news coverage and corrigendum notice give 16 July 2026; 'May 2026' is the GEVO 2026 date"
+D16,nickel annual price,2022-2025,IMF PNICK monthly,USGS LME cash annual (cross-check),"differences below 1.5 percent; both kept, roles labelled"
+D10,Indonesia mined nickel,2020,767000,771000,latest Minerals Yearbook value is canonical; MCS first print kept as vintage history
+D10,Indonesia mined nickel,2021,1069000,1040000,latest Minerals Yearbook value is canonical; MCS first print kept as vintage history
+D10,Indonesia mined nickel,2022,1579000,1580000,latest Minerals Yearbook value is canonical; MCS first print kept as vintage history
+D15,Indonesia HPAL capacity,operating 2023 vs mapped,three named bases in data/indonesia_hpal.csv,210000 vs 390000 both called 'HPAL capacity',"one table, each number tied to a basis and a year"

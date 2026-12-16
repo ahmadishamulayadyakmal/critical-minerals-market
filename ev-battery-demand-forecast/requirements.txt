@@ -1,0 +1,14 @@
+# Tested 2026-12-02 on Python 3.12.
+# The build was verified with pandas 3.1.2, NumPy 2.x and
+# Streamlit 1.68.0 (a sibling project's venv); the pins below are
+# the minimum versions the code needs. NumPy >= 2.0 is required:
+# the pyarrow that Streamlit pulls in needs it (pyarrow 26 +
+# NumPy 1.26 fails at import).
+pandas>=2.2
+numpy>=2.0
+matplotlib>=3.8
+streamlit==1.68.0
+# Notebook execution only (not needed for src/ or the app):
+nbconvert
+ipykernel
+jupyter_client

@@ -1,232 +1,94 @@
-# Global Battery Metals Market Monitor
+# Critical Minerals Market
 
-Five metals that power lithium-ion batteries — nickel, lithium, cobalt,
-natural graphite and manganese — in 2025: who mines them, who refines
-them, how much is left in the ground, what happened to prices, and where
-supply risk is concentrated.
+[![CI](https://github.com/ahmadishamulayadyakmal/critical-minerals-market/actions/workflows/ci.yml/badge.svg)](https://github.com/ahmadishamulayadyakmal/critical-minerals-market/actions/workflows/ci.yml)
 
-**Short answer:** mining is concentrated in one country per metal (except
-lithium), refining is concentrated in China (except nickel, where
-Indonesia now leads), and the riskiest metal in the set is natural
-graphite — China mines 78% of it and refines about 94% of
-battery-grade output. Manganese is the big mover in this edition: it
-now has a published refining share (China ~95% of manganese sulphate),
-so its risk score jumps from Low to High. Prices tell the other half of
-the story: the 2021–2022 boom has not come back — every metal with a
-price series here is still well below its 2022 level, and lithium
-carbonate fell a further 24% in 2025.
+> Data as of 3 December 2026: USGS Mineral Commodity Summaries 2026, IEA Global Critical Minerals Outlook 2026
+> (16 July 2026), IEA Global EV Outlook 2026 (May 2026), IMF prices through October 2026. Data year 2025 (estimates).
 
-## Key findings
+## Question
 
-### 1. One country mines most of each metal — except lithium
+Who mines and refines the metals in electric-car batteries (nickel, lithium, cobalt, graphite, manganese),
+how much of each will batteries need in 2030, what do prices do, and what changed in Indonesia, the largest nickel producer?
 
-| Metal | Top miner, 2025 (est.) | Share | World mine production |
+## Chapters
+
+| Folder | What it answers | Main output |
+|---|---|---|
+| `battery-metals-market/` | Mining, reserves, prices and a supply-risk index for five metals | `data/risk_index_2025.csv`, notebook, Streamlit app |
+| `battery-supply-chain-map/` | Where mining, refining and cell making concentrate; HHI per stage; trade flows | `data/concentration_2025.csv`, notebook, map app |
+| `ev-battery-demand-forecast/` | 2030 metal demand by battery chemistry, five scenarios, recycling, regions | `outputs/metal_demand_2030.csv`, notebook, app |
+| `commodity-price-forecasting/` | 12-month backtested price forecasts for nickel, lithium metal, iron ore | `outputs/metrics_pooled.csv`, notebook, app |
+| `indonesia-nickel-downstream/` | What the 2020 ore export ban changed: output, processing, exports, price | notebook, app |
+| `indonesia-mining-smelter-map/` | Where Indonesian nickel mines, smelters, parks and ports are | `data/smelters.csv`, notebook, map app |
+| `data/` | One canonical table per quantity, with vintage and source (see `data/README.md`) | 8 tables, `CONFLICT_LOG.csv` |
+
+The six chapters were separate repositories. Each was imported with its full git history into its folder
+(`git log -- <folder>` shows the original commits). The old repositories carry a pointer to this one.
+
+## Data
+
+| Data | Source | Vintage | Licence / terms |
 |---|---|---|---|
-| Cobalt | Congo (Kinshasa) | **74.2%** | 310,000 t |
-| Natural graphite | China | **77.8%** | 1,800,000 t |
-| Nickel | Indonesia | **66.7%** | 3,900,000 t |
-| Manganese | South Africa | **38.0%** | 20,000,000 t |
-| Lithium | Australia | **31.7%** | 290,000 t |
+| Mine production, reserves, annual prices | USGS Mineral Commodity Summaries | 2025 and 2026 editions | US government work, public domain |
+| Indonesia production, trade, smelter fleet | USGS Minerals Yearbook, Indonesia chapters | 2019, 2023, 2024 (Aug 2026) | US government work, public domain |
+| Refining shares, downstream shares | IEA Global Critical Minerals Outlook | 2025 (May 2025), 2026 (16 Jul 2026) | IEA terms; repo records "CC BY 4.0" for IEA reports, check the report page before reuse |
+| Battery demand anchors, chemistry shares | IEA Global EV Outlook, IEA Recycling of Critical Minerals | 2025, 2026 (May 2026) | as above |
+| Monthly prices (nickel, lithium metal, iron ore, copper, Brent) | IMF Primary Commodity Price System | downloaded 2026-12-03, through Oct 2026 | IMF data terms: attribution; not re-checked |
+| Dollar index | FRED (DTWEXBGS) | downloaded 2026-12-03 | public data; not re-checked |
+| China crude steel monthly | worldsteel press releases | Jan 2022 - Oct 2026 | reuse terms not checked (unknown) |
+| Facility geocodes | OpenStreetMap Nominatim | accessed 2026-12-03 | ODbL; coordinates are place centroids, not plant gates |
+| Trade query list | UN Comtrade (queries only, no downloaded volumes) | accessed 2026-12-03 | n/a |
 
-Source: USGS Mineral Commodity Summaries 2026. Lithium is the only metal
-whose top miner holds less than 40%; its top three (Australia, China,
-Chile) still supply 72.4% of world output. Indonesia's nickel share
-rose from 59.5% in 2024 to 66.7% in 2025 while world output grew to
-3.9 Mt; Australia's nickel output fell 54% in a single year
-(98,000 t → 45,000 t) as mines closed. World lithium output rose 31%
-(222,000 t → 290,000 t) on new capacity in Mali (770 t → 9,400 t),
-Zimbabwe and China.
+Code is MIT (see `LICENSE`). Full per-file sources are in each chapter's `data/SOURCES.md`.
 
-### 2. Refining is the chokepoint — and it sits in China
+## Results
 
-| Metal | Top refiner, 2025 | Share |
-|---|---|---|
-| Manganese sulphate | China | **~95%** |
-| Natural graphite (battery-grade) | China | **~94%** |
-| Cobalt | China | **~75%** |
-| Lithium chemicals | China | **~75%** |
-| Nickel | Indonesia | **~46%** (China ~32%) |
+| Result | Value | n | File |
+|---|---|---|---|
+| Indonesia share of world mined nickel, 2025e | 66.7% (2.6 Mt of 3.9 Mt) | 1 estimate year | `data/indonesia_nickel_production.csv` |
+| Indonesia share, 2024 (MCS 2026) | 62.3% (2.31 Mt of 3.71 Mt) | 1 year | same |
+| China share of lithium chemicals refining, 2025 | 74.0% (235 of 319 kt) | 1 year, IEA annex | `data/refining_shares.csv` |
+| China share of refined cobalt / graphite, 2025 | 76.0% / 94.4% | 1 year | same |
+| Indonesia share of refined nickel, 2025 | 45.1% (China 31.1%) | 1 year | same |
+| Supply-risk score (0-100), 2025 | graphite 62.4 Critical; cobalt 52.0, manganese 47.0 High; nickel 36.4, lithium 32.6 Moderate | 5 metals | `battery-metals-market/data/risk_index_2025.csv` |
+| 2030 nickel demand from EV batteries, base | 920,910 t (range 711,900 to 1,218,360 across scenarios) | 5 scenarios | `ev-battery-demand-forecast/outputs/summary.csv` |
+| 2030 lithium demand, base | 274,680 t Li (1.46 Mt LCE) | 5 scenarios | same |
+| Nickel 12-month price forecast, best MAPE | naive 10.05% (ARIMA 10.03%, no clear winner) | 48 test months, 4 windows | `commodity-price-forecasting/outputs/metrics_pooled.csv` |
+| Lithium metal forecast, best MAPE | ensemble 25.05%, ETS 25.54%; 80% interval covers 100% | 48 test months, 4 windows | same |
+| Indonesia mined nickel vs nickel price, annual log changes | correlation 0.56 | 6 changes (2019-2025) | `commodity-price-forecasting/outputs/indonesia_nickel_annual.csv` |
+| Indonesia nickel pig iron output | 1.6 Mt Ni in 2024 (USGS estimate) | 6 years | `data/indonesia_nickel_production.csv` |
+| Mapped Indonesian smelters | 24 facilities: 14 RKEF, 7 HPAL, 3 matte | 24 | `indonesia-mining-smelter-map/data/smelters.csv` |
+| HPAL capacity | 210,000 t Ni/yr (3 plants, 2023); 330,000 (4, 2024); 390,000 (7 mapped, 5 with capacity, 2025) | 3 bases | `data/indonesia_hpal.csv` |
 
-Source: IEA Global Critical Minerals Outlook 2026. Nickel is the
-exception: Indonesia's share of refined nickel rose to ~46% in 2025
-after the 2020 ore export ban. The IEA reports the average top-refiner
-share across strategic minerals reached 72% in 2025 (up from 70% in
-2023), and China is the leading refiner for 19 of 20 strategic minerals
-at an average share of ~70%. Downstream, China produced more than 80%
-of the world's battery cells in 2025 (IEA Global EV Outlook 2026); EV
-battery deployment reached 1.2 TWh in 2025, up ~30% on 2024 (950 GWh),
-with ~60% of it in China, and LFP took more than 55% of EV batteries.
-
-### 3. The ground lasts longest where the risk is highest
-
-Reserve life at the 2025 production rate (world reserves ÷ 2025 output,
-a snapshot, not a forecast):
-
-| Metal | World reserves | Reserve life |
-|---|---|---|
-| Natural graphite | 310,000,000 t | **172 years** |
-| Lithium | 37,000,000 t | **128 years** |
-| Manganese | 1,800,000,000 t | **90 years** |
-| Cobalt | 12,000,000 t | **39 years** |
-| Nickel | >140,000,000 t | **36 years** |
-
-Source: USGS MCS 2026. The country holding the most reserves is often
-not the country mining the most: Chile holds the largest lithium
-reserves (9,200,000 t, 24.9% of world) while Australia mines the most;
-Australia holds the largest manganese reserves (580,000,000 t, 32.2%)
-ahead of South Africa (550,000,000 t, 30.6%); Indonesia holds the largest
-nickel reserves (62,000,000 t, 44.3%); DR Congo holds the largest
-cobalt reserves (6,000,000 t, 50.0%).
-
-### 4. Prices: the 2022 boom has not come back
-
-- **Nickel (LME):** annual average USD 25,815/t in 2022 → USD 15,000/t
-  in 2025 (est.), a fall of 42%; monthly peak USD 33,924/t in March
-  2022, USD 15,436/t in October 2026 (IMF PCPS).
-- **Lithium metal (IMF `PLITH`, 99% — see the warning below):** monthly
-  peak USD 490,008/t in April 2022, then a maximum drawdown of −84.3%
-  (trough USD 77,075/t in June 2025); 2025 average USD 85,305/t;
-  USD 132,771/t in October 2026 — a partial rebound, still 73% below
-  the peak.
-- **Lithium carbonate (a different product — see below):** US annual
-  average USD 63,700/t in 2022 → USD 9,000/t in 2025 (est.), a fall of
-  86% (Benchmark Mineral Intelligence via USGS).
-- **Cobalt (LME):** USD 28.83/lb in 2022 → USD 15.00/lb in 2025 (est.),
-  a fall of 48% (USGS). Cobalt rallied in 2025 after DR Congo banned
-  cobalt exports in February 2025 (replaced by export quotas in
-  October 2025); the USGS annual average is still less than half its
-  2022 level.
-- **Graphite flake (US import unit value):** USD 1,340/t in 2020 →
-  USD 1,000/t in 2025 (est.) (USGS).
-- **Manganese:** a price series now exists — manganese ore averaged
-  USD 4.50 per metric ton unit in 2025 (est.), down 19% from USD 5.53
-  in 2024 (CRU Group via USGS). A metric ton unit is 1% Mn per tonne
-  of ore, so 44%-grade ore is about USD 198/t. The 2024 edition of
-  this repo recorded no manganese price series; MCS 2026 publishes
-  one for the first time.
-
-### 5. Supply-risk index, 2025
-
-Composite score (0–100) = 0.45 × mining HHI/100 + 0.35 × refining
-HHI/100 + 0.20 × reserve HHI/100, where HHI is the Herfindahl-Hirschman
-Index of country shares (US DOJ bands: <1,500 unconcentrated,
-1,500–2,500 moderate, >2,500 highly concentrated). Refining HHI is a
-lower bound — the IEA publishes top-country shares only. Manganese now
-has a published refining share (IEA GCMO 2026), so it uses the full
-weights like the other metals; in the 2024 vintage its score was
-reweighted 0.70 mining + 0.30 reserves and flagged in
-`data/risk_index_2024.csv`.
-
-| Metal | Mining HHI | Refining HHI (lower bound) | Reserve HHI | Risk score | Band |
-|---|---|---|---|---|---|
-| Natural graphite | 6,114 | 8,836 | 1,833 | **62.1** | **Critical** |
-| Cobalt | 5,729 | 5,625 | 2,857 | **51.2** | **High** |
-| Manganese | 2,322 | 9,025 | 2,474 | **47.0** | **High** |
-| Nickel | 4,614 | 3,140 | 2,538 | **36.8** | Moderate |
-| Lithium | 2,024 | 5,625 | 1,637 | **32.1** | Moderate |
-
-Graphite is the only Critical metal: China dominates mining, refining
-and (jointly with Brazil) reserves. Cobalt is High on every stage at
-once — DRC mines 74.2% and holds 50.0% of reserves, while China refines
-~75%. Manganese jumps from Low (22.9) in 2024 to High (47.0) in 2025 —
-not because mining changed much, but because the IEA now publishes a
-manganese refining share and China holds ~95% of it.
-
-The score measures **concentration only**. It does not score political
-stability, trade policy, or substitutability. The mitigations are real
-but partial, and USGS documents them: cobalt-free LFP batteries took
-significant market share in China; synthetic graphite competes with
-natural graphite in batteries; low-nickel and nickel-free steels
-substitute for nickel in some uses; lithium compounds can be substituted
-in some battery, ceramic and grease applications.
-
-## Lithium: read this before using the price series
-
-This repo contains **two different lithium prices — do not mix them up**:
-
-- **Lithium metal, 99%** — IMF PCPS indicator `PLITH`, Shanghai Metals
-  Market assessment, monthly, Jan 2015–Oct 2026
-  (`data/prices_monthly.csv`). Used for direction, volatility and
-  co-movement only.
-- **Lithium carbonate, battery-grade** — US annual average, 2020–2025
-  (`data/annual_prices.csv`), price assessments by Benchmark Mineral
-  Intelligence via USGS MCS 2026.
-
-Lithium metal is a further refining step beyond the chemicals and trades
-at a large multiple of their price: battery-grade lithium carbonate
-spot in China was about CNY 85,300/t in early December 2026 (Trading
-Economics), roughly USD 12,000/t — against USD 132,771/t for IMF lithium
-metal in October 2026. Some secondary sites label the IMF series as
-"lithium carbonate"; that is wrong. No monthly carbonate series with
-open access exists (IMF, World Bank Pink Sheet and FRED carry none; the
-China benchmark sits behind CEIC/SMM/Benchmark paywalls).
+With n = 6 the Indonesia correlation cannot support a causal claim. Forecast errors are from four rolling windows.
 
 ## How to run
 
 ```bash
 python -m venv .venv && .venv/bin/pip install -r requirements.txt
-
-# Reproduce the data (IMF prices are downloaded live; USGS/IEA tables
-# are transcribed in data/raw/ and validated by the build script)
-.venv/bin/python -m src.download_data
-.venv/bin/python -m src.build_data
-
-# Notebook (executed, 16 cells, 0 errors)
-.venv/bin/python notebooks/build_notebook.py
-.venv/bin/python -m jupyter nbconvert --to notebook --execute \
-    notebooks/01_market_monitor.ipynb --output 01_market_monitor.ipynb
-
-# Dashboard
-.venv/bin/streamlit run app/app.py
-
-# Monthly refresh check (reports whether a newer USGS/IEA/IMF edition exists)
-.venv/bin/python -m src.refresh_data
+.venv/bin/python data/build_canonical.py          # rebuild canonical tables from data/inputs
+.venv/bin/python -m pytest tests -q               # consistency tests
+cd battery-metals-market && ../.venv/bin/python -m src.build_data       # risk index
+cd ../battery-supply-chain-map && ../.venv/bin/python src/build_data.py # concentration
+cd ../commodity-price-forecasting && ../.venv/bin/python -m src.forecast # about 40 s
+cd ../indonesia-nickel-downstream && ../.venv/bin/python src/validate_data.py
+cd ../indonesia-mining-smelter-map && ../.venv/bin/python src/validate_data.py
+cd ../ev-battery-demand-forecast && ../.venv/bin/python src/forecast.py && ../.venv/bin/python src/validate_data.py
 ```
 
-## Files
+Run a notebook from its chapter folder, for example
+`cd battery-metals-market && python -m jupyter nbconvert --to notebook --execute notebooks/01_market_monitor.ipynb --output 01_market_monitor.ipynb`.
+Each chapter's app: `streamlit run app/app.py` from the chapter folder.
 
-- `data/mine_production_2025.csv` — 2025 mine production by country (59 rows)
-- `data/reserves_2025.csv` — 2025 reserves by country (62 rows)
-- `data/prices_monthly.csv` — IMF monthly prices, Jan 2015–Oct 2026 (284 rows)
-- `data/annual_prices.csv` — USGS annual benchmark prices, 2020–2025 (29 rows)
-- `data/refining_shares_2025.csv` — IEA refining shares (11 rows)
-- `data/risk_index_2025.csv` — HHI per stage + composite risk score
-- `data/raw/` — the transcribed USGS/IEA tables, one source per row
-- `data/SOURCES.md` — exact source, URL and access date per file
-- `docs/REFRESH.md` — monthly refresh procedure and schedule
-- `notebooks/01_market_monitor.ipynb` — executed EDA + risk index
-- `app/app.py` — Streamlit dashboard
+## Limits
 
-The 2024-vintage outputs (`data/*_2024.csv`, built from MCS 2025 /
-IEA GCMO 2025) are retained in `data/` as the archived previous
-vintage; the current tables are the `*_2025.csv` files.
-
-## Limitations
-
-- Latest complete data year is 2025, and 2025 figures are USGS/IEA
-  **estimates** ("2025e"). The 2026 editions of MCS/IEA arrive in
-  early/mid 2027 and will revise them (see `docs/REFRESH.md`).
-- USGS world totals are rounded: listed countries sum to 99.4%
-  (lithium, US output withheld), 101.5% (cobalt), 99.6% (nickel),
-  97.4% (graphite), 100.7% (manganese) of the published total.
-  "Other countries" is kept as one block in the HHI, which slightly
-  overstates mining concentration.
-- Monthly prices exist only for nickel and lithium metal. Cobalt,
-  graphite and lithium carbonate have annual USGS benchmarks only;
-  manganese's annual price is in USD per metric ton unit (1% Mn),
-  with no USD-per-tonne equivalent.
-- Refining HHI is a lower bound; the IEA publishes top-country shares,
-  not a full breakdown. The refining shares are read from IEA chapter
-  text and charts, so they carry a stated range (see
-  `data/raw/refining_shares_2025_raw.csv`).
-- Mine production is measured whatever the end use: only part of nickel
-  and manganese output goes to batteries — stainless and alloy steel
-  account for more than 85% of US nickel consumption (USGS) — while
-  batteries were 88% of lithium use in 2025 (USGS).
-- Reserve life is a snapshot at the 2025 production rate; reserves are
-  revised as deposits are proven and as prices and technology change.
-- Two source inconsistencies are disclosed, not smoothed over — see
-  `data/SOURCES.md`: the MCS 2026 lithium carbonate price series
-  revises the whole 2021–2024 series downwards, and the MCS 2026
-  graphite chapter text (~82% China share) disagrees with its own
-  table (77.8%).
+- Data year 2025 values are USGS and IEA estimates; the 2027 editions will revise them.
+- Refining shares for manganese are a chart reading (range 90-96%). Other metals use annex tonnes.
+- 2024 mine-production country values other than nickel Indonesia and manganese are still MCS 2025 first prints
+  (labelled in `data/mine_production.csv`).
+- Lithium price: the IMF series is lithium metal, not carbonate. Carbonate is annual only (USGS).
+- No price series exist for cobalt, graphite and manganese at monthly frequency in the open sources used.
+- Forecast results come from four rolling windows; a model ranking can change with a different window.
+- Indonesian facility coordinates are place centroids, not plant gates.
+- The IEA July 2026 corrigendum was read but its corrected annex tables were not re-read.
+- Not checked: reuse terms for worldsteel and IMF data; whether the deployed Streamlit apps are live.

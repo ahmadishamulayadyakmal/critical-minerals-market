@@ -1,0 +1,4 @@
+metal,secondary_share_2030_central_pct,secondary_share_2030_low_pct,secondary_share_2030_high_pct,iea_secondary_share_2040_pct,status,note
+li,2,1,4,7,repo_assumption,Central 2% is below the IEA 2040 anchor (~7%) and consistent with the IEA finding that Li secondary share falls 0.5 pp 2024-2030; range 1-4%
+ni,3,2,5,7,repo_assumption,"Central 3%, below the IEA 2040 anchor (~7%); range 2-5%. Battery-nickel recycling only; stainless-steel scrap excluded, as in the IEA"
+co,5,3,8,12,repo_assumption,"Central 5%, below the IEA 2040 anchor (~12%); range 3-8%. Cobalt has the highest secondary share (highest value, falling Co content)"

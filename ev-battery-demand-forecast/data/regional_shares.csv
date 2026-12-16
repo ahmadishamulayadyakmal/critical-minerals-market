@@ -1,0 +1,5 @@
+region,share_2024_pct,share_2030_pct,status,note
+China,60,49,iea_observed_2024_anchor_2030,"IEA GEVO 2025: 60% of demand in 2024, just under 50% by 2030 (modelled as 49%); 60% again in 2025 (GEVO 2026)"
+Europe,14,18,repo_estimate,2024 ~14%: US (~13%) nearly matched the EU in 2024 (IEA); 2025 almost 15% (GEVO 2026). 2030 18% is a repo assumption: IEA says the EU and other advanced economies grow their share
+United States,13,9,iea_observed_2024_anchor_2030,"IEA GEVO 2025: ~13% in 2024, less than 10% by 2030 (modelled as 9%); 10% in 2025 (GEVO 2026)"
+Rest of world,13,24,repo_residual,"Residual so the four regions sum to 100%. Includes UK, Japan, Korea and EMDE ex-China, which the IEA says doubles from ~5% (2024) to 10% (2030)"
