@@ -129,16 +129,19 @@ the derivation is stated in the file's `note` column and in
 ## 3. USGS — Indonesia context
 
 - Source: USGS Minerals Yearbook, Indonesia chapter, and Mineral
-  Commodity Summaries 2026, as compiled in the sibling repos
-  `indonesia-nickel-downstream` (mined nickel 2,310,000 t in 2024;
-  MHP nickel 290,000 t in 2024) and
-  `indonesia-mining-smelter-map` (HPAL capacity 210,000 t Ni/yr).
+  Commodity Summaries 2026, read from the canonical table
+  `../data/indonesia_nickel_production.csv` (mined nickel 2,310,000 t in 2024;
+  MHP nickel 290,000 t in 2024). HPAL capacity and the refined-nickel share are
+  not inputs of this repo; their canonical tables are `../data/indonesia_hpal.csv`
+  (210,000 t Ni/yr for the 3 plants operating in 2023; other bases are listed
+  there) and `../data/refining_shares.csv`.
 - MCS 2026 also reports 2025 estimates: world nickel mine output
   3.9 Mt; Indonesia 2.6 Mt (67% of world, +13% vs 2024). Not used as
   the comparison basis — see the vintage log above.
-- IEA Global Critical Minerals Outlook 2025 for Indonesia's ~45%
-  share of world refined nickel in 2024 (see `battery-supply-chain-map`).
-  The 2026 edition (July 2026) keeps Indonesia as the top nickel
+- Indonesia's share of world refined nickel (not a model input): 45% for 2024
+  (IEA GCMO 2025) and 45.1% for 2025 (IEA GCMO 2026, computed from the annex
+  tonnes), both in `../data/refining_shares.csv`. The older text below is kept
+  for the vintage record: the 2026 edition (16 July 2026) keeps Indonesia as the top nickel
   refiner in 2025 at roughly 43–46% (secondary summaries differ);
   the repo keeps the 2024 figure of ~45%.
 

@@ -45,10 +45,14 @@ Run: python -m src.forecast  (from the repo root)
 import csv
 from pathlib import Path
 
+import sys
+
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT.parent / "data"))  # repository-level canonical tables
+import canonical  # noqa: E402
 OUT = ROOT / "outputs"
 LCE_FACTOR = 5.323  # kg LCE per kg elemental Li (molar masses)
 BASE_MIX = {"LFP": 48.0, "NMC": 44.0, "NCA": 8.0, "LMFP": 0.0,
@@ -191,9 +195,9 @@ def main():
     # 2024 implied metals (base mix) for the README
     m2024 = (md[(md.year == 2024) & (md.scenario == "base")]
              .set_index("metal")["tonnes"])
-    ctx = pd.read_csv(DATA / "indonesia_context.csv", index_col="indicator")
-    mined_ni = float(ctx.loc["mined_nickel", "value"])
-    mhp_ni = float(ctx.loc["mhp_nickel", "value"])
+    # Indonesia 2024 mined nickel and MHP nickel: repository-level canonical table.
+    mined_ni = canonical.indonesia_value("Mined nickel", 2024)
+    mhp_ni = canonical.indonesia_value("Mixed hydroxide precipitate", 2024)
     rec_piv = (pd.DataFrame(rec_rows)
                .set_index(["scenario", "metal"])["primary_t_central"]
                .unstack())

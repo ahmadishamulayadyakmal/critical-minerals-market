@@ -276,7 +276,7 @@ streamlit run app/app.py     # dashboard: pick a scenario, see the metals
 | `data/recycling_assumptions.csv` | 2030 secondary-supply shares (repo assumptions bounded by IEA 2040 anchors) |
 | `data/regional_shares.csv` | Regional share of global EV battery demand, 2024 and 2030 |
 | `data/regional_mix_2030.csv` | Regional chemistry mix in 2030 (repo assumptions, IEA-calibrated) |
-| `data/indonesia_context.csv` | Indonesia mined Ni, MHP Ni, refined share, HPAL capacity |
+| `../data/indonesia_nickel_production.csv` | Indonesia mined Ni and MHP Ni (canonical, shared by all chapters; used for the 2030-vs-2024 comparison) |
 | `outputs/scenario_forecast.csv` | GWh by chemistry, 2024–2030, per scenario |
 | `outputs/metal_demand.csv` | Implied metal demand (tonnes), per year/scenario/metal |
 | `outputs/metal_demand_2030.csv` | 2030 metal demand by scenario |

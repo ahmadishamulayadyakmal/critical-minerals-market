@@ -388,29 +388,8 @@ def main():
         ],
     )
 
-    # --- 7. Indonesia context (USGS, via sibling repo) ------------------
-    write_csv(
-        "indonesia_context.csv",
-        ["indicator", "year", "value", "unit", "source"],
-        [
-            {"indicator": "mined_nickel", "year": 2024,
-             "value": 2310000, "unit": "t Ni content",
-             "source": "USGS Minerals Yearbook / MCS 2026 (see "
-                       "indonesia-nickel-downstream)"},
-            {"indicator": "mhp_nickel", "year": 2024, "value": 290000,
-             "unit": "t Ni in MHP (HPAL)",
-             "source": "USGS Minerals Yearbook Indonesia chapter "
-                       "(see indonesia-nickel-downstream)"},
-            {"indicator": "refined_nickel_share", "year": 2024,
-             "value": 45, "unit": "% of world refined nickel",
-             "source": "IEA Global Critical Minerals Outlook 2025 "
-                       "(see battery-supply-chain-map)"},
-            {"indicator": "hpal_capacity_ni", "year": 2024,
-             "value": 210000, "unit": "t Ni/yr (3 plants, 2023)",
-             "source": "USGS 2023 fleet (see "
-                       "indonesia-mining-smelter-map)"},
-        ],
-    )
+    # --- 7. Indonesia context: no longer a file here. Mined and MHP nickel are read
+    # from the repository-level data/indonesia_nickel_production.csv (see forecast.py).
 
     # --- cross-checks ----------------------------------------------------
     assert sum([48, 44, 8]) == 100
