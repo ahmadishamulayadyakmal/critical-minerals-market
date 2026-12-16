@@ -3,3 +3,6 @@ __pycache__/
 *.pyc
 .ipynb_checkpoints/
 .streamlit/
+
+battery-supply-chain-map/outputs/
+*.ipynb_checkpoints

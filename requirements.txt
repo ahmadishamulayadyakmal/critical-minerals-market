@@ -1,0 +1,15 @@
+# Shared by every chapter. Chapter requirements stay in each folder for stand-alone use.
+pandas>=2.2,<2.3
+numpy>=2.0
+matplotlib>=3.8
+plotly>=5.0
+folium>=0.15
+scipy>=1.14
+statsmodels
+scikit-learn
+streamlit
+nbformat
+nbconvert
+ipykernel
+jupyter_client
+pytest
