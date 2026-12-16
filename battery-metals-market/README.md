@@ -1,5 +1,7 @@
 # Global Battery Metals Market Monitor
 
+> **Data as of 3 December 2026: USGS MCS 2026, IEA GCMO 2026 (16 Jul 2026), IMF PCPS through Oct 2026. Data year 2025 (estimates).**
+
 Five metals that power lithium-ion batteries — nickel, lithium, cobalt,
 natural graphite and manganese — in 2025: who mines them, who refines
 them, how much is left in the ground, what happened to prices, and where

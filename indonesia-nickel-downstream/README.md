@@ -1,5 +1,7 @@
 # Indonesia Nickel Downstream: What the 2020 Ore Export Ban Actually Changed
 
+> **Data as of 3 December 2026: USGS Minerals Yearbook Indonesia 2024 chapter and MCS 2026. Latest full year 2024; 2025 is an estimate.**
+
 A business-insight analysis of Indonesia's nickel industry, 2015–2025.
 It asks one question: **after Indonesia banned nickel ore exports on
 1 January 2020, did the value move onshore — and what did it cost in

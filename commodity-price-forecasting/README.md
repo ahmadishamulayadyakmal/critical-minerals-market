@@ -1,5 +1,7 @@
 # Commodity Price Forecasting — Nickel, Lithium, Iron Ore
 
+> **Data as of 3 December 2026: IMF PCPS monthly prices through October 2026; USGS annual Indonesia series to 2025 (estimate).**
+
 Can monthly commodity prices be forecast 12 months ahead — and what
 actually moves them: macro drivers, or their own momentum?
 

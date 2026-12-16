@@ -1,5 +1,7 @@
 # EV Battery Demand Forecast by Chemistry — What LFP vs NMC Means for Nickel
 
+> **Data as of 3 December 2026: IEA Global EV Outlook 2026 (May 2026) anchors, USGS 2024 Indonesia values. Forecast horizon 2030.**
+
 Can the chemistry of the batteries in electric cars change how much
 nickel the world needs — and what does that mean for Indonesia, the
 country that mines most of it?

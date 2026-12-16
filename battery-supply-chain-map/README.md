@@ -1,5 +1,7 @@
 # Global Battery Supply Chain Map
 
+> **Data as of 3 December 2026: USGS MCS 2026, IEA GCMO 2026 (16 Jul 2026), IEA GEVO 2026 (May 2026). Data year 2025 (estimates).**
+
 Where does geographic concentration create the biggest supply risk in the
 battery chain — at the mine, at the refinery, or at the cell plant — and
 which countries hold the leverage at each stage?

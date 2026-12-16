@@ -1,5 +1,7 @@
 # Indonesia Nickel Mining & Smelter Map: Where the Ore Becomes Metal
 
+> **Data as of 3 December 2026: USGS Minerals Yearbook 2024 Indonesia chapter (Aug 2026), fleet counts from the 2023 chapter.**
+
 An interactive map of Indonesia's nickel mining areas, smelters, industrial
 parks, and ports in the three provinces that carry the industry —
 **Central Sulawesi, Southeast Sulawesi, and North Maluku** — built from
