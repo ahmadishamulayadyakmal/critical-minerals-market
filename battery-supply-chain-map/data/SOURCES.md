@@ -41,7 +41,7 @@ Notes:
   residual (47,120 t) is unlisted production — the MCS 2026 graphite
   table has no "Other countries" row.
 
-### 2. IEA Global Critical Minerals Outlook 2026 (May 2026) — refining
+### 2. IEA Global Critical Minerals Outlook 2026 (16 July 2026) — refining
 Publisher: International Energy Agency.
 Used for: refining shares in `data/raw/refining_shares_2025_raw.csv`
 and `data/refining_shares_2025.csv`, the average top-refiner share
@@ -53,7 +53,11 @@ downstream file.
   372-page report at
   https://elettricomagazine.it/wp-content/uploads/2026/07/GlobalCriticalMineralsOutlook2026_compressed.pdf
   (verified: IEA title page, "Global Critical Minerals Outlook 2026",
-  May 2026)
+  the IEA report page and press coverage date the release 16 July 2026; an earlier
+  version of this file said May 2026, which is the Global EV Outlook date. The IEA
+  corrigendum notice of July 2026 corrects a chart on p.34, graphite mining 2025 (annex
+  p.360) and 2030 STEPS lithium demand (annex p.350); it does not touch the refining
+  tonnes used here, but the corrected tables were not re-read)
 
 Notes:
 - The 2026 Annex publishes full supply tables by country (Annex,
@@ -329,7 +333,7 @@ recorded so the two vintages are not mixed silently.
   Notebook, app and README updated to match the new CSVs.
 
 - **2026-12-03** — Full vintage upgrade 2024 → 2025: USGS MCS 2026
-  (Feb 2026), IEA GCMO 2026 (May 2026), IEA GEVO 2026 (May 2026,
+  (Feb 2026), IEA GCMO 2026 (16 Jul 2026), IEA GEVO 2026 (May 2026,
   revised version). New raw files `*_2025_raw.csv`, new cleaned files
   `*_2025.csv`, `src/build_data.py` / notebook / app / README updated
   to the 2025 vintage; 2024 files retained. Monthly check from now on

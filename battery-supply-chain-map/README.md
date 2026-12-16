@@ -146,7 +146,7 @@ Requires Python 3.10+ and the packages in `requirements.txt`
 - **Mining:** USGS Mineral Commodity Summaries 2026 (February 2026),
   data year 2025 (estimates). See `data/SOURCES.md` for the chapter PDFs.
 - **Refining and downstream:** IEA Global Critical Minerals Outlook 2026
-  and IEA Global EV Outlook 2026 (both May 2026), data year 2025.
+  (published 16 July 2026) and IEA Global EV Outlook 2026 (May 2026), data year 2025.
 - **Map points are documented where possible, centroids otherwise.**
   14 of 24 nodes are documented facility locations with a published
   source per node (`documentation_status = documented` in

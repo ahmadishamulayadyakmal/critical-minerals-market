@@ -44,8 +44,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 
 # (label, url) — the editions that would supersede the current vintage.
-# Current vintage: USGS MCS 2026 (Feb 2026) + IEA GCMO 2026 / GEVO 2026
-# (both May 2026), data year 2025.
+# Current vintage: USGS MCS 2026 (Feb 2026) + IEA GCMO 2026 (16 Jul 2026)
+# / GEVO 2026 (May 2026), data year 2025.
 NEXT_EDITIONS = [
     ("USGS MCS 2027, Lithium chapter",
      "https://pubs.usgs.gov/periodicals/mcs2027/mcs2027-lithium.pdf"),
