@@ -1,4 +1,4 @@
-﻿"""Build the canonical tables in data/ from the as-transcribed chapter inputs.
+"""Build the canonical tables in data/ from the as-transcribed chapter inputs.
 
 Every table has one row per (quantity, year, vintage) and carries `vintage`
 and `source` columns. Unknown values stay empty; they are never filled.
@@ -22,7 +22,7 @@ BSC = ROOT / "battery-supply-chain-map" / "data"
 CPF = ROOT / "commodity-price-forecasting" / "data"
 IND = ROOT / "indonesia-nickel-downstream" / "data"
 SMT = ROOT / "indonesia-mining-smelter-map" / "data"
-HIST = OUT / "vintage_history"
+INP = OUT / "inputs"
 
 IEA_GCMO_2026 = "IEA Global Critical Minerals Outlook 2026 (16 Jul 2026)"
 IEA_GCMO_2025 = "IEA Global Critical Minerals Outlook 2025 (May 2025)"
@@ -44,8 +44,8 @@ def build_mine_production():
     frames = []
     for year, vint in ((2024, "USGS MCS 2025 (Jan 2025)"),
                        (2025, "USGS MCS 2026 (Feb 2026)")):
-        a = pd.read_csv(BMM / "raw" / f"mine_production_{year}_raw.csv")
-        b = pd.read_csv(BSC / "raw" / f"mining_production_{year}_raw.csv")
+        a = pd.read_csv(INP / f"bmm__mine_production_{year}_raw.csv")
+        b = pd.read_csv(INP / f"bsc__mining_production_{year}_raw.csv")
         m = a.merge(b, on=["metal", "iso3"], suffixes=("_a", "_b"))
         assert (m["mine_production_t_a"] == m["mine_production_t_b"]).all()
         assert (m["world_total_t_a"] == m["world_total_t_b"]).all()
@@ -132,8 +132,8 @@ def build_mine_production():
 def build_refining():
     frames = []
     for year in (2024, 2025):
-        b = pd.read_csv(BSC / "raw" / f"refining_shares_{year}_raw.csv")
-        a = pd.read_csv(BMM / "raw" / f"refining_shares_{year}_raw.csv")
+        b = pd.read_csv(INP / f"bsc__refining_shares_{year}_raw.csv")
+        a = pd.read_csv(INP / f"bmm__refining_shares_{year}_raw.csv")
         b["year"] = year
         b["vintage"] = IEA_GCMO_2026 if year == 2025 else IEA_GCMO_2025
         b["method"] = np.where(b["notes"].str.contains(r"\d+ kt of \d+ kt", regex=True),
@@ -174,14 +174,14 @@ def build_refining():
 
 # ------------------------------------------------------------- prices
 def build_annual_prices():
-    p = pd.read_csv(BMM / "raw" / "annual_prices_raw.csv")
+    p = pd.read_csv(INP / "bmm__annual_prices_raw.csv")
     p["price_usd_per_t"] = p.apply(
         lambda r: r["price"] * 2204.6226 if r["unit"] == "USD per pound"
         else (np.nan if r["unit"] == "USD per metric ton unit" else r["price"]),
         axis=1)
     p["vintage"] = p["source"].str.extract(r"(USGS Mineral Commodity Summaries \d{4})")[0]
     # Nickel 2015-2019 from the Indonesia chapter transcription (other MCS editions)
-    ni = pd.read_csv(IND / "nickel_price.csv")
+    ni = pd.read_csv(INP / "ind__nickel_price.csv")
     old = ni[ni.year < 2020]
     ed = {2015: "MCS 2017", 2016: "MCS 2017", 2017: "MCS 2022",
           2018: "MCS 2022", 2019: "MCS 2022"}
@@ -204,9 +204,9 @@ def build_annual_prices():
 
 
 def build_prices_monthly():
-    a = pd.read_csv(BMM / "prices_monthly.csv")
-    n = pd.read_csv(CPF / "nickel_lme_monthly.csv")
-    li = pd.read_csv(CPF / "lithium_metal_monthly.csv")
+    a = pd.read_csv(INP / "bmm__prices_monthly.csv")
+    n = pd.read_csv(INP / "cpf__nickel_lme_monthly.csv")
+    li = pd.read_csv(INP / "cpf__lithium_metal_monthly.csv")
     for c, d in (("nickel", n), ("lithium_metal", li)):
         m = a[a.commodity == c].merge(d, on="date")
         assert len(m) == len(d) and (m.price_x - m.price_y).abs().max() < 1e-6
@@ -239,7 +239,7 @@ def build_nickel_price_crosscheck(monthly, annual):
 
 # ------------------------------------------------------------ Indonesia
 def build_indonesia_production():
-    mine = pd.read_csv(IND / "nickel_mine_production.csv")
+    mine = pd.read_csv(INP / "ind__nickel_mine_production.csv")
     rows = []
     for _, r in mine.iterrows():
         y = int(r.year)
@@ -257,6 +257,7 @@ def build_indonesia_production():
                      "value": int(r.indonesia_mine_t), "world_total_t": int(r.world_mine_t),
                      "share_of_world_pct": r.indonesia_share_pct,
                      "is_estimate": bool(r.is_estimate), "vintage": v,
+                     "reserves_t": r.indonesia_reserves_t,
                      "world_total_vintage": wv, "source": "indonesia-nickel-downstream/data (USGS)"})
     prod = pd.read_csv(SMT / "production_2019_2024.csv")
     mined = prod[prod["product"] == "Mined nickel"].iloc[0]
@@ -283,7 +284,7 @@ def build_indonesia_production():
 
 
 def build_indonesia_vintage_history(canon):
-    h = pd.read_csv(CPF / "indonesia_nickel_annual.csv")
+    h = pd.read_csv(INP / "cpf__indonesia_nickel_annual.csv")
     c = canon[canon["product"] == "Mined nickel"].set_index("year")["value"]
     h["canonical_t"] = h["year"].map(c)
     h["diff_t"] = h["production_t"] - h["canonical_t"]

@@ -7,6 +7,13 @@ except the derived columns documented in `src/build_clean_data.py`
 Access date for every source: **3 December 2026** (first accessed
 2 December 2026; re-verified 3 December 2026 — see Refresh log).
 
+## Where the transcribed tables live now
+
+The mine-production and nickel-price tables were moved to the repository-level canonical tables
+`../data/indonesia_nickel_production.csv` (vintage and source per row) and `../data/annual_prices.csv`.
+The file names below refer to the original transcriptions, kept as
+`../data/inputs/ind__nickel_mine_production.csv` and `../data/inputs/ind__nickel_price.csv`.
+
 ## Primary sources
 
 ### 1. USGS Minerals Yearbook — Indonesia chapters (production tables)
@@ -47,7 +54,7 @@ README — they are not USGS figures and are not in the CSVs.
 
 ## Per-file notes
 
-### `nickel_mine_production.csv`
+### `nickel_mine_production.csv` (now `../data/indonesia_nickel_production.csv`, product `Mined nickel`)
 - Units: metric tons of nickel content. `is_estimate` is true only for
   2025 (USGS MCS 2026 estimate).
 - `indonesia_reserves_t` is carried only for 2019 (21 Mt, MCS 2020),
@@ -80,7 +87,7 @@ README — they are not USGS figures and are not in the CSVs.
   processed exports is therefore 2020 (US$5.0 bn ferronickel/NPI,
   US$0.8 bn intermediates).
 
-### `nickel_price.csv`
+### `nickel_price.csv` (now `../data/annual_prices.csv`, metal `nickel`)
 - LME nickel cash price, annual average, US$ per metric ton (USGS MCS).
   2025 is a USGS estimate (US$15,000/t). The World Bank Pink Sheet
   publishes a slightly different annual average (US$15,162/t for 2025);

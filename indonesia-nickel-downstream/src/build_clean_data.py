@@ -30,39 +30,19 @@ year (e.g. the 2023 Indonesia chapter's revised 2019 NPI figure of
 179,000 t). See data/SOURCES.md for the full revision log.
 """
 
+import sys
 from pathlib import Path
 
 import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT.parent / "data"))  # repository-level canonical tables
+import canonical  # noqa: E402
 DATA = ROOT / "data"
 
-# ---------------------------------------------------------------------------
-# 1. Mine production: Indonesia and the world, metric tons of Ni content.
-# Indonesia series: USGS Minerals Yearbook Indonesia chapters
-# (2019 ch. for 2015-2019; 2024 ch. for 2020-2024; MCS 2026 for 2025e).
-# World series: MCS 2017 (2015); Nickel Yearbook 2020 Table 1 revised
-# series (2016-2020); Nickel Yearbook Table 10, Nov 2024 vintage
-# (2021-2023); MCS 2026 (2024-2025).
-# Reserves: MCS 2020 (2019), MCS 2025 (2024), MCS 2026 (2025).
-# Blank reserves = not taken from a citable edition for that year; the
-# reserves series is heavily revised between editions, so only the
-# three anchored values are carried.
-# ---------------------------------------------------------------------------
-MINE = [
-    # year, indonesia_t, world_t, reserves_t
-    (2015, 129_600, 2_280_000, None),
-    (2016, 204_000, 2_000_000, None),
-    (2017, 355_000, 2_190_000, None),
-    (2018, 606_000, 2_380_000, None),
-    (2019, 853_000, 2_590_000, 21_000_000),
-    (2020, 767_000, 2_510_000, None),
-    (2021, 1_069_000, 2_810_000, None),
-    (2022, 1_579_000, 3_250_000, None),
-    (2023, 2_030_000, 3_750_000, None),
-    (2024, 2_310_000, 3_710_000, 55_000_000),
-    (2025, 2_600_000, 3_900_000, 62_000_000),
-]
+# 1. Mine production and 4. LME price are not transcribed here any more: they live in
+# the repository-level canonical tables (<repo>/data/indonesia_nickel_production.csv and
+# annual_prices.csv; vintages per row, built by <repo>/data/build_canonical.py).
 
 # ---------------------------------------------------------------------------
 # 2. Domestic processing, metric tons.
@@ -103,37 +83,8 @@ EXPORTS = [
     (2024, 14.1, None, None, None),
 ]
 
-# ---------------------------------------------------------------------------
-# 4. LME nickel cash price, annual average, US$ per metric ton.
-# USGS MCS Nickel chapters: MCS 2020 (2015-2016), MCS 2022 (2017-2019),
-# MCS 2025 (2020), MCS 2026 (2021-2025; 2025 is an estimate).
-# ---------------------------------------------------------------------------
-PRICE = [
-    (2015, 11_831),
-    (2016, 9_594),
-    (2017, 10_403),
-    (2018, 13_114),
-    (2019, 13_903),
-    (2020, 13_772),
-    (2021, 18_476),
-    (2022, 25_815),
-    (2023, 21_495),
-    (2024, 16_812),
-    (2025, 15_000),
-]
-
-
 def build_mine() -> pd.DataFrame:
-    df = pd.DataFrame(
-        MINE, columns=["year", "indonesia_mine_t", "world_mine_t", "indonesia_reserves_t"]
-    )
-    df["indonesia_share_pct"] = (
-        df["indonesia_mine_t"] / df["world_mine_t"] * 100
-    ).round(1)
-    df["indonesia_yoy_pct"] = df["indonesia_mine_t"].pct_change() * 100
-    df["indonesia_yoy_pct"] = df["indonesia_yoy_pct"].round(1)
-    df["is_estimate"] = df["year"] == 2025
-    return df
+    return canonical.indonesia_mine_production()
 
 
 def build_processing() -> pd.DataFrame:
@@ -172,10 +123,7 @@ def build_exports() -> pd.DataFrame:
 
 
 def build_price() -> pd.DataFrame:
-    df = pd.DataFrame(PRICE, columns=["year", "lme_cash_usd_per_t"])
-    df["yoy_pct"] = (df["lme_cash_usd_per_t"].pct_change() * 100).round(1)
-    df["is_estimate"] = df["year"] == 2025
-    return df
+    return canonical.nickel_price()
 
 
 def cross_checks(mine: pd.DataFrame, proc: pd.DataFrame) -> None:
@@ -208,14 +156,10 @@ def main() -> None:
     exports = build_exports()
     price = build_price()
     cross_checks(mine, proc)
-    mine.to_csv(DATA / "nickel_mine_production.csv", index=False)
     proc.to_csv(DATA / "nickel_processing.csv", index=False)
     exports.to_csv(DATA / "nickel_exports.csv", index=False)
-    price.to_csv(DATA / "nickel_price.csv", index=False)
-    print(f"Wrote {len(mine)} rows to nickel_mine_production.csv")
     print(f"Wrote {len(proc)} rows to nickel_processing.csv")
     print(f"Wrote {len(exports)} rows to nickel_exports.csv")
-    print(f"Wrote {len(price)} rows to nickel_price.csv")
     print("Cross-checks passed.")
 
 

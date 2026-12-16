@@ -130,10 +130,10 @@ documented in [`src/build_clean_data.py`](src/build_clean_data.py).
 
 | Path | Contents |
 |---|---|
-| `data/nickel_mine_production.csv` | Indonesia + world mine production, world share, reserves, 2015–2025 |
+| `../data/indonesia_nickel_production.csv` (canonical, read via `../data/canonical.py`) | Indonesia + world mine production, world share, reserves, 2015–2025 |
 | `data/nickel_processing.csv` | NPI, ferronickel, matte, MHP, mined cobalt, raw steel, 2019–2024 |
 | `data/nickel_exports.csv` | Ferronickel/NPI and intermediate exports, nickel ore exports, 2019–2024 |
-| `data/nickel_price.csv` | LME nickel cash price, annual average, 2015–2025 |
+| `../data/annual_prices.csv` (nickel rows, canonical) | LME nickel cash price, annual average, 2015–2025 |
 | `data/SOURCES.md` | Exact source, URL, access date, and licence note per file; revision log |
 | `notebooks/01_eda_nickel_downstream.ipynb` | Executed EDA notebook with charts |
 | `app/app.py` | Streamlit dashboard (KPIs, trends, pre/post-2020 comparison, processing mix) |

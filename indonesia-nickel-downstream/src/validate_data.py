@@ -18,6 +18,8 @@ import pandas as pd
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT.parent / "data"))  # repository-level canonical tables
+import canonical  # noqa: E402
 
 
 def fail(msg: str) -> None:
@@ -26,10 +28,10 @@ def fail(msg: str) -> None:
 
 
 def main() -> None:
-    mine = pd.read_csv(DATA / "nickel_mine_production.csv")
+    mine = canonical.indonesia_mine_production()
     proc = pd.read_csv(DATA / "nickel_processing.csv")
     exports = pd.read_csv(DATA / "nickel_exports.csv")
-    price = pd.read_csv(DATA / "nickel_price.csv")
+    price = canonical.nickel_price()
 
     # Shape / coverage
     assert list(mine["year"]) == list(range(2015, 2026)), mine["year"].tolist()

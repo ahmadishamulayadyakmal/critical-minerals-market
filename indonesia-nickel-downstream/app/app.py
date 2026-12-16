@@ -8,6 +8,7 @@ hard-coded in this app except labels; every KPI is computed from the
 CSVs at startup, so the dashboard and the README cannot drift apart.
 """
 
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -15,6 +16,8 @@ import streamlit as st
 
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
+sys.path.insert(0, str(ROOT.parent / "data"))  # repository-level canonical tables
+import canonical  # noqa: E402
 
 st.set_page_config(page_title="Indonesia Nickel Downstream", layout="wide")
 st.title("Indonesia Nickel Downstream: What the 2020 Ore Export Ban Changed")
@@ -27,10 +30,10 @@ st.caption(
 
 @st.cache_data
 def load():
-    mine = pd.read_csv(DATA / "nickel_mine_production.csv")
+    mine = canonical.indonesia_mine_production()
     proc = pd.read_csv(DATA / "nickel_processing.csv")
     exports = pd.read_csv(DATA / "nickel_exports.csv")
-    price = pd.read_csv(DATA / "nickel_price.csv")
+    price = canonical.nickel_price()
     return mine, proc, exports, price
 
 
